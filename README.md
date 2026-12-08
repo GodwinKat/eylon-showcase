@@ -9,7 +9,7 @@
 ![local-first](https://img.shields.io/badge/local--first-yes-3ddc97?style=flat-square)
 ![source](https://img.shields.io/badge/source-private-64748b?style=flat-square)
 
-**Live theme lab:** [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) — click through the HUD themes and watch the sound-on tour.
+**Live theme lab:** [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) — click through the HUD themes and watch the ad.
 
 > **Status: private beta.** This repository is a **showcase**: screenshots, product tour and documentation.
 > The application source is private and is not included here. There is no download yet.
@@ -19,6 +19,12 @@
 > [**Join the founder waitlist →**](https://godwinkat.github.io/eylon-showcase/)
 
 ![E.Y.L.O.N product tour](assets/demo.gif)
+
+## Watch the 32-second ad
+
+[![E.Y.L.O.N ad](assets/ad-preview.gif)](assets/eylon-ad.mp4)
+
+**[▶ Watch with sound →](assets/eylon-ad.mp4)** · 1080p · music only · every frame captured from the running app.
 
 ---
 
@@ -67,8 +73,8 @@ available in Settings.
 
 ![HUD theme showcase](assets/theme-lab.gif)
 
-**Sound-on theme tour:** [watch the 12-second MP4](assets/theme-demo.mp4) — synthesized
-ambient audio, no third-party music. The live theme switcher is on the waitlist site.
+**Theme tour:** the [32-second ad](assets/eylon-ad.mp4) cycles through the HUD themes with the
+synthesized soundtrack. The live theme switcher is on the waitlist site.
 
 ## A 3D world, not a flat map
 
