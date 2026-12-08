@@ -1,0 +1,24 @@
+Showcase content licence
+=======================
+
+This repository is a showcase for the E.Y.L.O.N application. It does NOT contain the
+application source or binaries.
+
+Unless otherwise stated, the original text and original artwork in this repository are
+licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt this material for any purpose, including commercially, provided you
+give appropriate credit, link to the licence, and indicate if changes were made.
+
+Exceptions:
+- The E.Y.L.O.N name, logo/mascot and application UI are trademarks/designs of the project
+  author. The CC BY licence covers reuse of the showcase material, not the right to represent
+  a modified application as E.Y.L.O.N or to imply endorsement.
+- Third-party content visible in screenshots (for example Wikipedia/Wikivoyage text) remains
+  under its own licence, including CC BY-SA; see README credits.
+- The application source, binaries and private components are proprietary and are not
+  licensed by this file.
+
+The material is provided "as is", without warranties of any kind.
