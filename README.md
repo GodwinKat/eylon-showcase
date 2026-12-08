@@ -4,6 +4,11 @@
 
 **Local chat · offline knowledge with citations · phone approvals · CAD · security tools · automation**
 
+![private beta](https://img.shields.io/badge/status-private%20beta-f5b642?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9?style=flat-square)
+![local-first](https://img.shields.io/badge/local--first-yes-3ddc97?style=flat-square)
+![source](https://img.shields.io/badge/source-private-64748b?style=flat-square)
+
 > **Status: private beta.** This repository is a **showcase**: screenshots, product tour and documentation.
 > The application source is private and is not included here. There is no download yet.
 >
@@ -43,6 +48,47 @@ E.Y.L.O.N is a desktop cockpit for people who actually use their machine:
 | ![command bar](assets/screenshots/command-bar.png) | ![first run](assets/screenshots/first-run.png) |
 
 The GIF above is a **static product tour** built from real screenshots of the current private beta.
+
+## Theme gallery
+
+The HUD is not one fixed look. Switch between tactical amber, frosted glass, a light control
+room, pink pixel-glass and a green terminal without changing how the app works. Aero is also
+available in Settings.
+
+| Obsidian | Aurora | Daylight |
+|---|---|---|
+| ![Obsidian theme](assets/screenshots/theme-obsidian.png) | ![Aurora theme](assets/screenshots/theme-aurora.png) | ![Daylight theme](assets/screenshots/theme-daylight.png) |
+
+| Sakura | CRT | |
+|---|---|---|
+| ![Sakura theme](assets/screenshots/theme-sakura.png) | ![CRT theme](assets/screenshots/theme-crt.png) | *Click the theme cards on the site to recolor it live.* |
+
+![HUD theme showcase](assets/theme-lab.gif)
+
+**Sound-on theme tour:** [watch the 12-second MP4](assets/theme-demo.mp4) — synthesized
+ambient audio, no third-party music. The live theme switcher is on the waitlist site.
+
+## A 3D world, not a flat map
+
+Drag the globe, zoom into a city, switch layers, then drop to satellite ground view with 3D
+buildings and routes.
+
+| Global 3D telemetry | Satellite ground view |
+|---|---|
+| ![3D globe with flights and day/night](assets/screenshots/map-3d-daynight.png) | ![Satellite ground view with 3D buildings](assets/screenshots/map-3d-satellite.png) |
+
+*Map imagery © Esri, Maxar, Earthstar Geographics; labels © CARTO / OpenStreetMap
+contributors. Layers shown from the private beta.*
+
+## More from the cockpit
+
+| Satellite ground view | One offline library |
+|---|---|
+| ![Satellite ground view over Hong Kong](assets/screenshots/live-satellite-ground.png) | ![Offline library with ask, trip and study](assets/screenshots/live-offline-library.png) |
+
+The ground view is the same map stack from orbit to street level, with 3D buildings and nearby
+places. The offline library is the whole local knowledge workflow: catalogue, ask with
+citations, plan a trip, study cards.
 
 ## What makes it different
 
@@ -132,6 +178,8 @@ assets/screenshots/     real app screenshots
 - Wikipedia/Wikivoyage screenshot content © Wikimedia contributors, licensed under
   [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). The app itself is not
   affiliated with or endorsed by Wikimedia.
+- Map imagery in the 3D screenshots © Esri, Maxar, Earthstar Geographics; labels © CARTO /
+  OpenStreetMap contributors. The app is not affiliated with or endorsed by them.
 - The E.Y.L.O.N mascot and UI screenshots are original work by the project author.
 - This repository's own text and original artwork are licensed under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) unless stated otherwise.
