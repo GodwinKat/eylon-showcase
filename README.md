@@ -14,9 +14,9 @@
 > **Status: private beta.** This repository is a **showcase**: screenshots, product tour and documentation.
 > The application source is private and is not included here. There is no download yet.
 >
-> **Watch this repository** for beta invitations — the public waitlist is opening soon.
+> **The waitlist is live.** Join the founder beta — no payment, no download yet.
 >
-> [**Watch for beta updates →**](https://github.com/GodwinKat/eylon-showcase)
+> [**Join the founder waitlist →**](https://godwinkat.github.io/eylon-showcase/)
 
 ![E.Y.L.O.N product tour](assets/demo.gif)
 
@@ -141,12 +141,12 @@ privacy controls. You can see, edit or forget what it remembers.
 
 ## Join the beta
 
-The first cohort is invite-only. The **waitlist will be announced here first**; watch this
-repository so you don't miss it. When it opens, joining will be free and no payment will be
-collected.
+The first cohort is invite-only. The waitlist is live now — free to join, no payment:
 
-1. **Watch** this repository (Watch → Custom → Releases/Discussions).
-2. Wait for the waitlist announcement.
+**[Join the founder waitlist →](https://godwinkat.github.io/eylon-showcase/)**
+
+1. Join the waitlist.
+2. Watch for an invite email.
 3. Try it, break it, tell me what is missing.
 
 Product invitations are separate from any optional support.
@@ -189,6 +189,6 @@ assets/screenshots/     real app screenshots
 
 ## Contact
 
-- Watch this repository for the waitlist announcement.
+- [Join the founder waitlist](https://godwinkat.github.io/eylon-showcase/).
 - Use **Discussions** for product questions or feedback.
 - Security reports: GitHub **Security → Report a vulnerability** only.
