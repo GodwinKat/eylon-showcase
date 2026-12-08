@@ -494,3 +494,59 @@ html[data-site-theme] .site-preview-banner {
 html[data-site-theme] .site-preview-banner b { color: var(--site-accent-2); font-weight: 700; }
 html[data-site-theme] .site-preview-banner a { color: var(--site-accent); text-decoration: none; white-space: nowrap; }
 html[data-site-theme] .site-preview-banner a:hover { text-decoration: underline; }
+
+/* New ad film block. */
+html[data-site-theme] .film { padding: 34px 0 12px; }
+html[data-site-theme] .film-stage {
+  position: relative;
+  max-width: 1060px;
+  margin: 20px auto 0;
+  border: 1px solid var(--site-line-2);
+  border-radius: 6px;
+  background: #02050a;
+  padding: 10px;
+  box-shadow: 0 28px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(var(--site-accent-rgb), .06);
+}
+html[data-site-theme] .film-stage video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 3px;
+}
+html[data-site-theme] .film-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1060px;
+  margin: 10px auto 0;
+  font-family: "Cascadia Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--site-dim);
+}
+html[data-site-theme] .film-meta b { color: var(--site-accent-2); font-weight: 700; }
+html[data-site-theme] .theme-film-link {
+  display: inline-flex;
+  margin-top: 12px;
+  align-items: center;
+  gap: 7px;
+  font-family: "Cascadia Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--site-accent-2);
+  text-decoration: none;
+  border: 1px solid rgba(var(--site-accent-rgb), .42);
+  background: rgba(var(--site-accent-rgb), .07);
+  border-radius: 3px;
+  padding: 7px 10px;
+}
+html[data-site-theme] .theme-film-link:hover { background: rgba(var(--site-accent-rgb), .14); }
+@media (max-width: 720px) {
+  html[data-site-theme] .film { padding-top: 20px; }
+  html[data-site-theme] .film-stage { padding: 6px; }
+}
