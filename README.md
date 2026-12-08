@@ -9,6 +9,8 @@
 ![local-first](https://img.shields.io/badge/local--first-yes-3ddc97?style=flat-square)
 ![source](https://img.shields.io/badge/source-private-64748b?style=flat-square)
 
+**Live theme lab:** [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) — click through the HUD themes and watch the sound-on tour.
+
 > **Status: private beta.** This repository is a **showcase**: screenshots, product tour and documentation.
 > The application source is private and is not included here. There is no download yet.
 >
