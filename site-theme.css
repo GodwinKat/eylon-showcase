@@ -1,0 +1,496 @@
+/* Website theme layer — the marketing site follows the app's HUD palettes.
+   Keeps the dark-first layout readable while switching accent, atmosphere and canvas art. */
+
+:root,
+html[data-site-theme="obsidian"] {
+  --site-bg: #05080f;
+  --site-bg-2: #09111d;
+  --site-panel: #0a1220;
+  --site-panel-2: #0d1728;
+  --site-line: #1b2940;
+  --site-line-2: #2a3b56;
+  --site-text: #e8eff9;
+  --site-muted: #8798b0;
+  --site-dim: #63748b;
+  --site-accent: #f5b642;
+  --site-accent-2: #ffd278;
+  --site-accent-rgb: 245, 182, 66;
+  --site-green: #3ddc97;
+  --site-cyan: #72d8ff;
+  --site-glow: rgba(245, 182, 66, .14);
+  --site-name: OBSIDIAN;
+}
+
+html[data-site-theme="aurora"] {
+  --site-bg: #070a18;
+  --site-bg-2: #0d1028;
+  --site-panel: #0d1024;
+  --site-panel-2: #121734;
+  --site-line: #242952;
+  --site-line-2: #394078;
+  --site-text: #edf0ff;
+  --site-muted: #a4acd0;
+  --site-dim: #7079a8;
+  --site-accent: #a78bfa;
+  --site-accent-2: #67e8f9;
+  --site-accent-rgb: 167, 139, 250;
+  --site-green: #5eead4;
+  --site-cyan: #22d3ee;
+  --site-glow: rgba(167, 139, 250, .16);
+  --site-name: AURORA;
+}
+
+html[data-site-theme="sakura"] {
+  --site-bg: #12060f;
+  --site-bg-2: #1b0917;
+  --site-panel: #1a0715;
+  --site-panel-2: #260b1e;
+  --site-line: #432039;
+  --site-line-2: #63304f;
+  --site-text: #fff0fa;
+  --site-muted: #d2a3c2;
+  --site-dim: #9e708e;
+  --site-accent: #ff8fc7;
+  --site-accent-2: #c9a7ff;
+  --site-accent-rgb: 255, 143, 199;
+  --site-green: #ffd1e8;
+  --site-cyan: #b9a4ff;
+  --site-glow: rgba(255, 143, 199, .15);
+  --site-name: SAKURA;
+}
+
+html[data-site-theme="crt"] {
+  --site-bg: #010401;
+  --site-bg-2: #020a04;
+  --site-panel: #030b05;
+  --site-panel-2: #061209;
+  --site-line: #13351c;
+  --site-line-2: #20542d;
+  --site-text: #d8ffdd;
+  --site-muted: #7db787;
+  --site-dim: #4f7f58;
+  --site-accent: #39ff5a;
+  --site-accent-2: #c8ff7a;
+  --site-accent-rgb: 57, 255, 90;
+  --site-green: #b6ffbf;
+  --site-cyan: #39ff5a;
+  --site-glow: rgba(57, 255, 90, .12);
+  --site-name: CRT;
+}
+
+/* Map the page's existing custom properties to the active theme. Loaded after the page
+   styles, so this wins without rewriting every component. */
+html[data-site-theme] {
+  --bg: var(--site-bg);
+  --panel: var(--site-panel);
+  --panel2: var(--site-panel-2);
+  --line: var(--site-line);
+  --line2: var(--site-line-2);
+  --text: var(--site-text);
+  --muted: var(--site-muted);
+  --dim: var(--site-dim);
+  --amber: var(--site-accent);
+  --amber2: var(--site-accent-2);
+  --green: var(--site-green);
+  --cyan: var(--site-cyan);
+}
+
+html[data-site-theme],
+html[data-site-theme] body {
+  background: transparent !important;
+  color: var(--site-text);
+}
+
+#site-theme-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+html[data-site-theme] .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-site-theme] .site-theme-dock {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px 5px 9px;
+  border: 1px solid var(--site-line-2);
+  border-radius: 999px;
+  background: rgba(3, 7, 13, .82);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(10px);
+  font-family: "Cascadia Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--site-dim);
+}
+
+html[data-site-theme="sakura"] .site-theme-dock,
+html[data-site-theme="crt"] .site-theme-dock {
+  background: rgba(4, 8, 5, .82);
+}
+
+.site-theme-dock .site-theme-label {
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.site-theme-dock button {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--site-line-2);
+  background: var(--swatch, var(--site-accent));
+  cursor: pointer;
+  opacity: .62;
+  transition: opacity .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.site-theme-dock button:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.site-theme-dock button[aria-pressed="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--site-bg), 0 0 0 3px var(--site-accent);
+}
+
+/* Subtle theme-aware wash over the page. The canvas supplies the movement. */
+html[data-site-theme] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 500px at 50% -10%, var(--site-glow), transparent 62%),
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .16) 100%);
+}
+
+html[data-site-theme="crt"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: .22;
+  background: repeating-linear-gradient(0deg, rgba(57, 255, 90, .10) 0 1px, transparent 1px 3px);
+}
+
+/* Mascot: same cat, gently alive on the marketing pages too. */
+img[src*="mascot-cat"],
+img[src*="mascot.png"] {
+  animation: site-mascot-bob 4.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes site-mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[src*="mascot-cat"],
+  img[src*="mascot.png"] {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-site-theme] .site-theme-dock {
+    left: 9px;
+    bottom: 9px;
+    padding: 4px 6px;
+    font-size: 0;
+    gap: 4px;
+  }
+  .site-theme-dock .site-theme-label { display: none; }
+  .site-theme-dock button { width: 15px; height: 15px; }
+}
+
+/* -------------------------------------------------------------------------------------------------
+   Motion layer — attention without turning the page into a slot machine.
+   Every effect is disabled by prefers-reduced-motion and runs only on the marketing canvas.
+   ------------------------------------------------------------------------------------------------- */
+
+.site-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--site-accent), var(--site-accent-2));
+  box-shadow: 0 0 12px rgba(var(--site-accent-rgb), .7);
+  pointer-events: none;
+}
+
+.site-cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 440px;
+  height: 440px;
+  margin: -220px 0 0 -220px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .8;
+  background: radial-gradient(circle, rgba(var(--site-accent-rgb), .11) 0%, rgba(var(--site-accent-rgb), .035) 38%, transparent 68%);
+  will-change: transform;
+}
+
+/* H1 shimmer + entrance */
+.hero h1 span {
+  background: linear-gradient(100deg, var(--site-accent-2) 10%, var(--site-accent) 42%, #ffffff 52%, var(--site-accent-2) 64%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: site-text-shimmer 7s ease-in-out infinite;
+}
+@keyframes site-text-shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+
+.hero .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--site-green);
+  box-shadow: 0 0 10px var(--site-green);
+  vertical-align: 2px;
+  animation: site-dot-pulse 2.4s ease-in-out infinite;
+}
+@keyframes site-dot-pulse {
+  0%, 100% { opacity: .55; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Hero mockup: gentle float + pointer parallax */
+.hero-visual { perspective: 1200px; }
+.hero .browser {
+  transform: rotate(-1.2deg) translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0);
+  animation: site-hero-float 7.5s ease-in-out infinite;
+  transition: transform .3s ease-out;
+  will-change: transform;
+}
+.hero .phone {
+  transform: rotate(3deg) translate3d(calc(var(--hero-px, 0px) * -0.5), calc(var(--hero-py, 0px) * -0.5), 0);
+  animation: site-phone-float 6.2s ease-in-out infinite;
+  transition: transform .35s ease-out;
+  will-change: transform;
+}
+.hero .floatchip { animation: site-chip-float 5s ease-in-out infinite; }
+@keyframes site-hero-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes site-phone-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+@keyframes site-chip-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+/* Primary CTA: moving sheen */
+.button.primary { position: relative; overflow: hidden; isolation: isolate; }
+.button.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 48%, transparent 64%);
+  transform: translateX(-140%);
+  animation: site-button-sheen 4.8s ease-in-out infinite;
+}
+@keyframes site-button-sheen {
+  0%, 55% { transform: translateX(-140%); }
+  72%, 100% { transform: translateX(140%); }
+}
+
+/* Cards feel alive without moving under the cursor */
+.shot, .feature, .channel, .card, .privacy, .who > div, .alloc-row {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.shot:hover, .feature:hover, .channel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--site-accent-rgb), .5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28), 0 0 0 1px rgba(var(--site-accent-rgb), .08);
+}
+.shot .img img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.shot:hover .img img { transform: scale(1.04); }
+
+/* Scroll reveal — only applied by JS, so no-JS content stays visible */
+.site-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.site-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Quick proof strip */
+.site-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+  margin-bottom: 4px;
+}
+.site-stats > div {
+  border: 1px solid var(--site-line);
+  background: rgba(7, 12, 20, .45);
+  border-radius: 4px;
+  padding: 12px 14px;
+  backdrop-filter: blur(6px);
+}
+.site-stats b {
+  display: block;
+  color: var(--site-accent-2);
+  font-family: "Cascadia Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 23px;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.site-stats span {
+  display: block;
+  margin-top: 5px;
+  color: var(--site-dim);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* CRT gets a moving scan sweep */
+html[data-site-theme="crt"] .hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(57, 255, 90, .08), transparent);
+  height: 30%;
+  animation: site-crt-sweep 6s linear infinite;
+}
+@keyframes site-crt-sweep {
+  from { transform: translateY(-120%); }
+  to { transform: translateY(420%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-scroll-progress, .site-cursor-glow { display: none; }
+  .hero h1 span, .hero .browser, .hero .phone, .hero .floatchip,
+  .button.primary::after, .hero .eyebrow::before, html[data-site-theme="crt"] .hero-visual::after {
+    animation: none;
+  }
+  .site-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 720px) {
+  .site-stats { grid-template-columns: 1fr 1fr; }
+  .site-cursor-glow { display: none; }
+}
+
+html[data-site-theme] .shot[data-site-theme-card].is-theme-active {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 1px rgba(var(--site-accent-rgb), .35), 0 16px 34px rgba(0, 0, 0, .25);
+}
+html[data-site-theme] .shot[data-site-theme-card].is-theme-active .tag {
+  border-color: var(--site-accent);
+  color: var(--site-accent-2);
+}
+
+/* Theme reel: a short sound-on tour using the same HUD screenshots. */
+.theme-reel {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 18px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid var(--site-line);
+  border-radius: 5px;
+  background: rgba(6, 11, 18, .55);
+}
+.theme-reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 12 / 7;
+  border-radius: 3px;
+  background: #000;
+  border: 1px solid var(--site-line-2);
+}
+.theme-reel .reel-copy b {
+  display: block;
+  font-size: 13px;
+  color: var(--site-text);
+}
+.theme-reel .reel-copy span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--site-muted);
+}
+.theme-reel .reel-copy a {
+  display: inline-flex;
+  margin-top: 10px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(var(--site-accent-rgb), .45);
+  background: rgba(var(--site-accent-rgb), .08);
+  color: var(--site-accent-2);
+  border-radius: 3px;
+  padding: 6px 9px;
+  text-decoration: none;
+  font-family: "Cascadia Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+@media (max-width: 720px) {
+  .theme-reel { grid-template-columns: 1fr; }
+}
+
+/* Honest preview state while the waitlist form endpoint is not configured. */
+html[data-site-theme] .site-preview-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px auto 0;
+  max-width: var(--max);
+  padding: 9px 12px;
+  border: 1px solid rgba(var(--site-accent-rgb), .35);
+  border-radius: 4px;
+  background: rgba(6, 11, 18, .58);
+  font-family: "Cascadia Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: var(--site-muted);
+}
+html[data-site-theme] .site-preview-banner b { color: var(--site-accent-2); font-weight: 700; }
+html[data-site-theme] .site-preview-banner a { color: var(--site-accent); text-decoration: none; white-space: nowrap; }
+html[data-site-theme] .site-preview-banner a:hover { text-decoration: underline; }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{document.documentElement.dataset.siteTheme=localStorage.getItem("eylon_site_theme")||"obsidian";}catch(e){document.documentElement.dataset.siteTheme="obsidian";}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E.Y.L.O.N — pricing concept</title>
+<style>
+  :root{
+    --bg:#060a12; --panel:#0b1220; --panel2:#0d1627; --line:#1e2a40;
+    --text:#e5edf8; --muted:#8294ad; --amber:#f5b642; --amber2:#ffcf74;
+    --green:#3ddc97; --cyan:#6bd8ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+    radial-gradient(900px 500px at 50% -10%, rgba(245,182,66,.14), transparent 65%),
+    radial-gradient(700px 400px at 90% 20%, rgba(107,216,255,.07), transparent 60%),
+    var(--bg);
+    color:var(--text);font-family:Inter,Segoe UI,system-ui,-apple-system,sans-serif;line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  .top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .brand{color:var(--amber);font-weight:800;letter-spacing:.24em;font-size:13px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+  .hero{text-align:center;margin:54px auto 34px;max-width:820px}
+  .eyebrow{color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 14px}
+  h1 span{color:var(--amber2)}
+  .sub{color:var(--muted);font-size:16px;max-width:640px;margin:0 auto}
+  .note{margin:22px auto 0;max-width:760px;border:1px solid #3a2c12;background:rgba(245,182,66,.06);color:#d8bd86;border-radius:12px;padding:10px 14px;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+  .card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;min-height:520px}
+  .card.featured{border-color:rgba(245,182,66,.7);box-shadow:0 0 0 1px rgba(245,182,66,.12), 0 24px 70px rgba(0,0,0,.45)}
+  .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--amber);color:#1a1204;font-size:10px;font-weight:800;letter-spacing:.12em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .tier{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  .price{display:flex;align-items:baseline;gap:8px;margin:14px 0 2px}
+  .price b{font-size:42px;letter-spacing:-.04em}
+  .price small{color:var(--muted);font-size:12px}
+  .founder{color:var(--green);font-size:12px;font-weight:700;margin-bottom:18px}
+  .desc{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+  ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:13px;color:#c7d3e3}
+  li{display:flex;gap:9px;align-items:flex-start}
+  li i{color:var(--green);font-style:normal;line-height:1.4}
+  li.off{color:#64748b}
+  li.off i{color:#526175}
+  .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;border-radius:11px;padding:12px 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .btn.outline{border:1px solid #33435d;color:var(--text);background:#0a1322}
+  .btn.primary{background:linear-gradient(180deg,#ffd278,#f0a92b);color:#1b1203;border:1px solid #f8c45c}
+  .team{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;border:1px solid var(--line);background:#0a1320;border-radius:14px;padding:16px 20px;margin-top:16px}
+  .team b{font-size:14px}.team span{color:var(--muted);font-size:12px}
+  .teamprice{color:var(--amber2);font-size:20px;font-weight:800}
+  .footgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
+  h2{font-size:16px;letter-spacing:.04em;margin:0 0 14px}
+  .faq{display:grid;gap:12px}
+  .faq div{background:#0a1220;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--muted)}
+  .faq strong{display:block;color:var(--text);margin-bottom:3px;font-size:12px}
+  .small{color:#66758d;font-size:11px;margin-top:26px;text-align:center}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}.card{min-height:0}.footgrid{grid-template-columns:1fr}.hero{margin-top:34px}}
+</style>
+<link rel="stylesheet" href="site-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">E.Y.L.O.N</span>
+    <span>PRIVATE AI COCKPIT</span>
+    <span class="pill">PRICING CONCEPT</span>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Own your AI. Not a subscription.</div>
+    <h1>One licence. Your machine. <span>Your data.</span></h1>
+    <p class="sub">A local-first AI cockpit for people who actually use their computer: chat, offline knowledge, automation, CAD, security and a phone companion — built to stay private.</p>
+    <div class="note">Concept preview — not a live offer. The commercial edition requires licensed data/voice providers and a completed legal review before it can be sold.</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="tier">Explorer</div>
+      <div class="price"><b>$0</b><small>forever</small></div>
+      <div class="founder">Personal use</div>
+      <p class="desc">For trying Eylon and using it privately on one machine.</p>
+      <ul>
+        <li><i>✓</i> Local AI chat &amp; calm HUD</li>
+        <li><i>✓</i> Offline wiki: read, ask, trip, study</li>
+        <li><i>✓</i> Core desktop tools</li>
+        <li><i>✓</i> BYO API keys or local Ollama</li>
+        <li class="off"><i>—</i> Phone companion</li>
+        <li class="off"><i>—</i> Commercial-use licence</li>
+        <li class="off"><i>—</i> Priority support</li>
+      </ul>
+      <a class="btn outline" href="#faq">START FREE</a>
+    </section>
+
+    <section class="card featured">
+      <div class="badge">MOST POPULAR</div>
+      <div class="tier">Operator</div>
+      <div class="price"><b>$79</b><small>one-time</small></div>
+      <div class="founder">Founder price $49 · first cohort</div>
+      <p class="desc">For the one-person power user, consultant or creator who wants the full cockpit.</p>
+      <ul>
+        <li><i>✓</i> Everything in Explorer</li>
+        <li><i>✓</i> Phone companion + approvals</li>
+        <li><i>✓</i> Full local tools &amp; automation</li>
+        <li><i>✓</i> Commercial-use licence (1 person)</li>
+        <li><i>✓</i> 12 months of updates</li>
+        <li><i>✓</i> Email support</li>
+        <li class="off"><i>—</i> Priority support / team seats</li>
+      </ul>
+      <a class="btn primary" href="#faq">GET OPERATOR</a>
+    </section>
+
+    <section class="card">
+      <div class="tier">Studio</div>
+      <div class="price"><b>$169</b><small>one-time</small></div>
+      <div class="founder">Founder price $129</div>
+      <p class="desc">For heavy users and small studios who need a professional, supportable setup.</p>
+      <ul>
+        <li><i>✓</i> Everything in Operator</li>
+        <li><i>✓</i> Commercial use for 2 people</li>
+        <li><i>✓</i> Commercial-safe provider setup</li>
+        <li><i>✓</i> 24 months of updates</li>
+        <li><i>✓</i> Priority email support</li>
+        <li><i>✓</i> Early access to new packs</li>
+        <li class="off"><i>—</i> Dedicated onboarding call</li>
+      </ul>
+      <a class="btn outline" href="#faq">GET STUDIO</a>
+    </section>
+  </main>
+
+  <div class="team">
+    <div><b>Team</b> <span>— one invoice, no cloud account required</span></div>
+    <div><span class="teamprice">$69</span> <span>/ seat / year · minimum 5 seats</span></div>
+  </div>
+
+  <div class="footgrid">
+    <section>
+      <h2>The honest small print</h2>
+      <div class="faq">
+        <div><strong>One-time means one-time.</strong>The app keeps working without renewing. Updates are included for 12/24 months; after that an optional update plan is $29/year.</div>
+        <div><strong>Bring your own keys.</strong>Cloud AI is optional. Use local models/offline knowledge with no account; connect Gemini/DeepSeek/Azure with your own keys if you want.</div>
+        <div><strong>Phone without the cloud.</strong>The companion uses your own paired connection, not a vendor cloud account.</div>
+        <div><strong>Commercial licence matters.</strong>Explorer is personal use only. Operator/Studio include a commercial-use licence for the stated people.</div>
+      </div>
+    </section>
+    <section>
+      <h2>What changes before launch</h2>
+      <div class="faq">
+        <div><strong>Licensed data providers.</strong>The commercial edition replaces non-commercial providers (flights, market, some maps/weather) so you are not exposed.</div>
+        <div><strong>Commercial-safe voices.</strong>XTTS/Edge/Piper are out of the paid build; Azure Speech or local commercial-compatible voices remain.</div>
+        <div><strong>Legal review.</strong>EULA, privacy policy and third-party notices are finalized before any payment is accepted.</div>
+      </div>
+      <p class="small">Prices in USD. Concept page — features and pricing may change before release.</p>
+    </section>
+  </div>
+</div>
+<script src="site-theme.js" defer></script>
+</body>
+</html>

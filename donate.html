@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{document.documentElement.dataset.siteTheme=localStorage.getItem("eylon_site_theme")||"obsidian";}catch(e){document.documentElement.dataset.siteTheme="obsidian";}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Support the independent development of E.Y.L.O.N — the private, local-first AI cockpit. Voluntary support, not a pre-order.">
+<link rel="icon" href="assets/app-icon.png">
+<title>E.Y.L.O.N // operator support</title>
+<style>
+  :root{
+    --bg:#05080d;--panel:#08101c;--panel2:#0b1524;--line:#1b2a3d;--line2:#2b3f5a;
+    --text:#e6eef8;--muted:#8598ad;--dim:#61748a;
+    --amber:#f5b642;--amber2:#ffd278;--green:#4ade80;--cyan:#67d9ff;--red:#f87171;
+    --mono:"Cascadia Mono","JetBrains Mono","Share Tech Mono",ui-monospace,Consolas,monospace;
+    --sans:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--text);font-family:var(--sans);line-height:1.55;
+    background:
+      linear-gradient(rgba(245,182,66,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,182,66,.025) 1px, transparent 1px),
+      radial-gradient(900px 500px at 50% -14%,rgba(245,182,66,.13),transparent 65%),
+      var(--bg);
+    background-size:32px 32px,32px 32px,auto,auto;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  .mono{font-family:var(--mono)}
+  .nav{display:flex;align-items:center;gap:12px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .nav img{width:22px;height:22px;image-rendering:pixelated}
+  .brand{color:var(--amber);font-family:var(--mono);font-weight:800;letter-spacing:.26em;font-size:13px;text-decoration:none;white-space:nowrap}
+  .nav .tag{color:var(--dim);white-space:nowrap}
+  .nav .links{margin-left:auto;display:flex;gap:15px;align-items:center}
+  .nav .links a{color:var(--muted);text-decoration:none}
+  .nav .links a:hover{color:var(--text)}
+  .nav .wait{color:var(--amber2);border:1px solid rgba(245,182,66,.45);border-radius:3px;padding:6px 9px;background:rgba(245,182,66,.08);text-decoration:none;font-weight:700;letter-spacing:.08em}
+  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center;padding:56px 0 42px}
+  .eyebrow{color:var(--amber);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+  h1{font-size:clamp(36px,4.8vw,58px);line-height:1.04;letter-spacing:-.04em;margin:12px 0 16px;font-weight:750}
+  h1 span{color:var(--amber2)}
+  .lede{color:var(--muted);font-size:15px;max-width:540px;margin:0 0 22px}
+  .lede strong{color:#cbd8e8;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:3px;padding:12px 17px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .button.primary{background:linear-gradient(180deg,#ffd278,#eaa321);color:#181004;border-color:#f8c45c;box-shadow:0 10px 26px rgba(245,182,66,.18)}
+  .button.ghost{border-color:#2b3d55;background:#091321;color:#d2dfed}
+  .button.ghost:hover{border-color:#46617f;color:#fff}
+  .micro{margin-top:15px;display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--dim);font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+  .micro span{display:inline-flex;gap:6px;align-items:center}
+  .micro i{width:5px;height:5px;border-radius:50%;background:var(--green);font-style:normal;box-shadow:0 0 8px rgba(74,222,128,.6)}
+  .notice{display:inline-block;margin-top:16px;border:1px solid #3a2d17;background:rgba(245,182,66,.06);color:#d9bf88;border-radius:3px;padding:7px 10px;font-size:10.5px;font-family:var(--mono)}
+
+  /* operator terminal */
+  .terminal{position:relative;background:var(--panel);border:1px solid #2b3f59;border-radius:4px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .terminal::before,.terminal::after{content:"";position:absolute;width:12px;height:12px;border-color:var(--amber);pointer-events:none;z-index:2}
+  .terminal::before{left:-1px;top:-1px;border-left:2px solid var(--amber);border-top:2px solid var(--amber)}
+  .terminal::after{right:-1px;bottom:-1px;border-right:2px solid var(--amber);border-bottom:2px solid var(--amber)}
+  .term-top{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#070e18;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .term-top img{width:17px;height:17px;image-rendering:pixelated}
+  .term-top .live{margin-left:auto;color:var(--green);display:inline-flex;align-items:center;gap:5px;font-size:8px}
+  .term-top .live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 7px rgba(74,222,128,.7)}
+  .term-shot{position:relative;background:#060c15;border-bottom:1px solid var(--line);overflow:hidden;aspect-ratio:1.55/1}
+  .term-shot img{width:100%;height:100%;object-fit:cover;display:block;object-position:center}
+  .term-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(5,8,13,.8));pointer-events:none}
+  .term-tag{position:absolute;left:10px;bottom:9px;z-index:1;border:1px solid #2b3d56;background:rgba(5,10,17,.8);color:#a9bcd0;font-family:var(--mono);font-size:8px;letter-spacing:.1em;padding:4px 6px;text-transform:uppercase;backdrop-filter:blur(4px)}
+  .term-data{padding:12px}
+  .datarow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em}
+  .datarow:last-child{border:0;padding-bottom:0}
+  .datarow span{color:var(--dim)}.datarow b{color:#c8d6e7;font-weight:500;text-align:right}
+  .datarow b.ok{color:var(--green)}.datarow b.warn{color:var(--amber2)}
+  .term-foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px;color:var(--dim);font-family:var(--mono);font-size:8px;letter-spacing:.08em}
+  .term-foot img{width:20px;height:20px;image-rendering:pixelated;margin-left:auto}
+
+  .strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 0;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .strip b{color:#aebdd0;font-weight:500}
+  .strip .sep{color:#2f425a}
+
+  section{padding:48px 0}
+  .section-head{max-width:720px;margin-bottom:20px}
+  .kicker{color:var(--amber);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+  h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.12;margin:7px 0 8px;font-weight:750}
+  .section-head p{color:var(--muted);font-size:13px;margin:0}
+
+  .channels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .channel{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;min-height:190px}
+  .channel.primary{border-color:rgba(245,182,66,.5);background:linear-gradient(180deg,rgba(245,182,66,.075),var(--panel2))}
+  .channel::before{content:"";position:absolute;left:-1px;top:-1px;width:10px;height:10px;border-left:1px solid var(--amber);border-top:1px solid var(--amber)}
+  .channel .cnum{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+  .channel h3{font-size:15px;margin:5px 0 3px}
+  .channel p{margin:0;color:var(--muted);font-size:11.5px;max-width:330px}
+  .channel .amounts{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .channel .amounts span{border:1px solid #283c55;background:#08111e;color:#b9c8da;font-family:var(--mono);font-size:9px;padding:4px 7px;border-radius:2px}
+  .channel .amounts b{color:var(--amber2);font-weight:700}
+  .channel .go{margin-top:auto;padding-top:14px}
+  .channel .go a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;background:#0a1624;border:1px solid #2b4059;color:#d7e4f2;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:10px 11px;border-radius:2px}
+  .channel.primary .go a{background:linear-gradient(180deg,#ffd278,#eaa321);border-color:#f8c45c;color:#181004}
+  .channel .go a:hover{filter:brightness(1.06)}
+  .setup{display:none;margin-top:10px;border:1px solid #3b2f17;background:rgba(245,182,66,.06);color:#d8bd86;border-radius:3px;padding:8px 10px;font-size:10px}
+  .setup.show{display:block}
+  .platform-note{margin-top:12px;color:var(--dim);font-size:10px;font-family:var(--mono);letter-spacing:.02em}
+
+  .alloc{display:grid;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel)}
+  .alloc-row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.055)}
+  .alloc-row:last-child{border:0}
+  .alloc-row .id{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.08em}
+  .alloc-row b{display:block;font-size:12.5px;margin-bottom:1px}
+  .alloc-row p{margin:0;color:var(--muted);font-size:10.5px}
+  .alloc-row .prio{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#7990a6;border:1px solid #253a51;border-radius:2px;padding:3px 6px;text-transform:uppercase;white-space:nowrap}
+
+  .warning{border:1px solid rgba(245,182,66,.33);background:rgba(245,182,66,.045);border-radius:4px;padding:16px 17px;display:flex;gap:12px}
+  .warning .icon{color:var(--amber);font-family:var(--mono);font-size:16px;line-height:1.2}
+  .warning b{display:block;font-size:12.5px;margin-bottom:3px}
+  .warning p{margin:0;color:#a7b3c2;font-size:11.5px}
+  .warning .mono{color:#d8bd86}
+
+  .wait-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:4px;padding:16px 17px;background:linear-gradient(90deg,rgba(245,182,66,.05),transparent)}
+  .wait-cta b{display:block;font-size:13px}.wait-cta span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .wait-cta a{color:var(--amber2);border:1px solid rgba(245,182,66,.45);background:rgba(245,182,66,.08);padding:9px 12px;border-radius:3px;text-decoration:none;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+  .faq{border-top:1px solid var(--line);margin-top:8px}
+  details{border-bottom:1px solid var(--line);padding:12px 0}
+  summary{cursor:pointer;list-style:none;font-size:12.5px;color:#d9e5f3;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--amber);font-family:var(--mono);font-size:14px;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);font-size:11.5px;margin:7px 0 0;max-width:840px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:18px 0 32px;color:#5b6d84;font-size:9.5px;font-family:var(--mono);letter-spacing:.02em}
+  .foot a{color:#8294ad;text-decoration:none}.foot a:hover{color:var(--text)}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;gap:26px;padding-top:42px}
+    .terminal{max-width:620px}
+    .channels{grid-template-columns:1fr}
+    .nav .tag{display:none}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 15px}.nav .links a:not(.wait){display:none}.term-shot{aspect-ratio:1.3/1}
+    .alloc-row{grid-template-columns:36px 1fr}.alloc-row .prio{display:none}
+    .strip{justify-content:flex-start;gap:7px 13px}
+  }
+</style>
+<link rel="stylesheet" href="site-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <img src="assets/mascot-cat.png" alt="">
+    <a class="brand" href="waitlist.html">E.Y.L.O.N</a>
+    <span class="tag">// OPERATOR SUPPORT</span>
+    <div class="links">
+      <a href="waitlist.html">Waitlist</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="wait" href="waitlist.html">Join waitlist</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">// Independent build · no ads · no data broker</div>
+      <h1>Keep the cockpit <span>independent.</span></h1>
+      <p class="lede">E.Y.L.O.N is a private, local-first AI cockpit built by one person. <strong>No ad network, no investor roadmap, no data business.</strong> If you want to see it ship, you can support the build — voluntary, no strings.</p>
+      <div class="actions">
+        <a class="button primary" href="#" data-link="kofi">Support on Ko-fi →</a>
+        <a class="button ghost" href="#" data-link="github">GitHub Sponsors</a>
+      </div>
+      <div class="micro">
+        <span><i></i> No product entitlement</span>
+        <span><i></i> Not a pre-order</span>
+        <span><i></i> Direct support</span>
+      </div>
+      <div class="notice">NOT TAX-DEDUCTIBLE · NOT A PURCHASE · CURRENT BUILD NOT DISTRIBUTED HERE</div>
+    </div>
+
+    <aside class="terminal" aria-label="Build status">
+      <div class="term-top"><img src="assets/mascot-cat.png" alt="">E.Y.L.O.N // BUILD TELEMETRY<span class="live">LIVE</span></div>
+      <div class="term-shot">
+        <img src="screenshots/waitlist-command.png" alt="E.Y.L.O.N command cockpit">
+        <span class="term-tag">COCKPIT // COMMAND CHANNEL</span>
+      </div>
+      <div class="term-data">
+        <div class="datarow"><span>Build status</span><b class="warn">PRIVATE BETA</b></div>
+        <div class="datarow"><span>Commercial cleanup</span><b class="warn">IN PROGRESS</b></div>
+        <div class="datarow"><span>This channel</span><b class="ok">VOLUNTARY</b></div>
+        <div class="datarow"><span>Product access</span><b>WAITLIST ONLY</b></div>
+      </div>
+      <div class="term-foot"><span>LOCAL-FIRST // NO CLOUD ACCOUNT</span><img src="assets/mascot-cat.png" alt=""></div>
+    </aside>
+  </header>
+</div>
+
+<div class="strip">
+  <span><b>LOCAL-FIRST</b></span><span class="sep">//</span>
+  <span><b>NO ADS</b></span><span class="sep">//</span>
+  <span><b>NO VENDOR CLOUD</b></span><span class="sep">//</span>
+  <span><b>ONE OPERATOR</b></span><span class="sep">//</span>
+  <span><b>DIRECT FEEDBACK</b></span>
+</div>
+
+<main class="wrap">
+  <section>
+    <div class="section-head">
+      <div class="kicker">Support channels</div>
+      <h2>Fund the unglamorous parts.</h2>
+      <p>Choose a platform. Amounts are set on the platform, not here.</p>
+    </div>
+    <div class="channels">
+      <div class="channel primary">
+        <div class="cnum">CHANNEL 01 // ONE-TIME OR MONTHLY</div>
+        <h3>Ko-fi</h3>
+        <p>Simple support, no account required to view. Good for one-off tips or a small monthly contribution.</p>
+        <div class="amounts"><span><b>$5</b> coffee</span><span><b>$15</b> test credits</span><span><b>$50</b> toward signing</span></div>
+        <div class="go"><a href="#" data-link="kofi">Support on Ko-fi <span>→</span></a></div>
+        <div class="setup" id="setup">DEMO MODE // set DONATE_LINKS in this file before publishing. Nothing can be paid here.</div>
+      </div>
+      <div class="channel">
+        <div class="cnum">CHANNEL 02 // RECURRING</div>
+        <h3>GitHub Sponsors</h3>
+        <p>For developers who prefer monthly support. Best if you already live in GitHub and want to follow build updates.</p>
+        <div class="amounts"><span>MONTHLY</span><span>DEV-FRIENDLY</span><span>NO LOCK-IN</span></div>
+        <div class="go"><a href="#" data-link="github">Sponsor on GitHub <span>→</span></a></div>
+      </div>
+    </div>
+    <div class="platform-note">// Donations are handled by the platform. This page never asks for card details.</div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="kicker">Support allocation</div>
+      <h2>Where it goes.</h2>
+      <p>No complex tiers. The money buys time and removes blockers.</p>
+    </div>
+    <div class="alloc">
+      <div class="alloc-row"><span class="id">A1</span><div><b>Licensed data &amp; voice replacements</b><p>Replace non-commercial APIs and models so the commercial build is clean and supportable.</p></div><span class="prio">Priority</span></div>
+      <div class="alloc-row"><span class="id">A2</span><div><b>Code signing &amp; clean releases</b><p>A Windows certificate and fresh test machines so releases don't start with an unknown-publisher warning.</p></div><span class="prio">Priority</span></div>
+      <div class="alloc-row"><span class="id">A3</span><div><b>Legal &amp; paperwork</b><p>EULA/privacy review, third-party notices and the boring work that makes selling software legitimate.</p></div><span class="prio">Required</span></div>
+      <div class="alloc-row"><span class="id">A4</span><div><b>Time in the cockpit</b><p>More hours on reliability, docs and the five features that matter — not more half-finished panels.</p></div><span class="prio">Ongoing</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="warning">
+      <span class="icon">!</span>
+      <div>
+        <b>What this is not</b>
+        <p>Not a purchase. Not a pre-order. Not tax-deductible. Donations do not buy the product, a licence, early access, a feature vote or the current build. If you want the product, join the waitlist. <span class="mono">// DONOR STATUS ≠ CUSTOMER STATUS</span></p>
+      </div>
+    </div>
+    <div class="wait-cta" style="margin-top:14px">
+      <div><b>Want the product, not a donation link?</b><span>Join the founder waitlist — no payment collected.</span></div>
+      <a href="waitlist.html">Join the waitlist →</a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="section-head">
+      <div class="kicker">Support FAQ</div>
+      <h2>Before you contribute.</h2>
+    </div>
+    <details open><summary>What happens to the money?</summary><p>It goes toward the build: licensed replacements, code signing, test hardware, legal review and time. There is no company, ad network or investor behind this. I'll post short build updates; the work is visible in the repo and release notes.</p></details>
+    <details><summary>Do donors get the app or early access?</summary><p>No. Support is voluntary and does not entitle you to the product, a licence or early access. Product invitations go through the waitlist, independent of donations.</p></details>
+    <details><summary>Is my contribution tax-deductible?</summary><p>No. This is not a registered charity. Depending on your jurisdiction, the platform may issue tax documents; keep your receipt and ask an accountant.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Contributions are generally non-refundable. If a payment went wrong or you sent a duplicate by mistake, contact the platform and email me — I'll try to help.</p></details>
+    <details><summary>Why not just sell the app?</summary><p>Because the commercial build is not ready yet. Some data and voice components are still being replaced and the legal paperwork is in progress. I'm not going to sell a build that isn't clean.</p></details>
+  </section>
+
+  <footer class="foot">
+    <span>E.Y.L.O.N // VOLUNTARY SUPPORT · NOT PAYMENT FOR GOODS · NOT A CHARITY</span>
+    <span><a href="waitlist.html">WAITLIST</a> · <a href="privacy.html">PRIVACY</a></span>
+  </footer>
+</main>
+
+<script>
+/*
+ * Fill these with your real platform URLs before publishing.
+ * Ko-fi: https://ko-fi.com/yourname
+ * GitHub Sponsors: https://github.com/sponsors/yourname
+ * Leave empty for demo mode; no payment can happen here.
+ */
+const DONATE_LINKS = { kofi: '', github: '' };
+
+const setup = document.getElementById('setup');
+document.querySelectorAll('[data-link]').forEach((anchor) => {
+  const url = DONATE_LINKS[anchor.dataset.link];
+  if (url) {
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    return;
+  }
+  anchor.addEventListener('click', (event) => {
+    event.preventDefault();
+    setup.classList.add('show');
+  });
+});
+</script>
+<script src="site-theme.js" defer></script>
+</body>
+</html>
