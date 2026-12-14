@@ -101,8 +101,9 @@ The GIF above is a **static product tour** built from real screenshots of the cu
 ## Theme gallery
 
 The HUD is not one fixed look. Switch between tactical amber, frosted glass, a light control
-room, pink pixel-glass and a green terminal without changing how the app works. Aero is also
-available in Settings.
+room, pink pixel-glass and a green terminal without changing how the app works. Aero,
+Cyber-Doll and Pixel OS live in Settings too - every theme is available to every profile,
+independent of companion mode.
 
 | Obsidian | Aurora | Daylight |
 |---|---|---|
