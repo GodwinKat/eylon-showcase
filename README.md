@@ -30,7 +30,7 @@
 
 ## What's new in the beta
 
-The last cycle connected *asking* to *making*, added a visible goals and autonomy loop, and moved privacy from a promise to an enforced default.
+The last cycle connected *asking* to *making*, added a Make studio window and a visible goals/autonomy loop, and moved privacy from a promise to an enforced default.
 
 | | |
 |---|---|
@@ -39,10 +39,15 @@ The last cycle connected *asking* to *making*, added a visible goals and autonom
 
 ### Inside the new interface
 
+| Make studio | Plate composer |
+|---|---|
+| ![Make / Print Studio](assets/screenshots/interface-make.png) | ![Plate composer in the Make studio](assets/screenshots/interface-make-plate.png) |
+| **From a sentence to a printable build.** Describe a terrain or pick a preset; the studio runs Blender, renders a preview, composes the plate and asks PrusaSlicer for a real estimate. | **Two parts, one bed, one estimate.** Pick generated parts, set the bed and gap, slice once; rotation-to-fit and overflow are reported. |
+
 | Goals & autonomy | Dawn Brief |
 |---|---|
 | ![Mind window with goals and autonomy](assets/screenshots/interface-mind.png) | ![Dawn Brief](assets/screenshots/interface-dawn.png) |
-| **Goals and the autonomy ladder, in the Mind window.** Add goals, edit the next step, and see what the night shift prepared - each action with an undo button. | **The morning brief** reports what happened while you slept, including the prepared action and its undo id. |
+| **Goals and the autonomy ladder, in the Mind window.** Add goals, edit the next step, mark done or delete, and see what the night shift prepared - each action with an undo button. | **The morning brief** reports what happened while you slept; run the shift on demand and undo the prepared action with its undo button. |
 
 | Security & memory | 13 themes, every profile |
 |---|---|
@@ -53,6 +58,8 @@ The last cycle connected *asking* to *making*, added a visible goals and autonom
 
 ### 3D printing, end to end
 
+- **Make / Print Studio** - the same pipeline as a HUD window: terrain presets, preview render, plate composer,
+  real slicer estimate, job history and open-folder.
 - **Plate composer** - packs several parts on one bed, rotates parts that only fit sideways, reports
   anything left over instead of dropping it, and passes the plate to PrusaSlicer.
 - **Blender headless** - terrain generation (hills, mountains, dunes, canyon, islands), model renders,
