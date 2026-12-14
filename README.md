@@ -56,6 +56,21 @@ The last cycle connected *asking* to *making*, added a Make studio window and a 
 
 *Theme reel as video: [interface-themes.mp4](assets/interface-themes.mp4).*
 
+### A guided way to add an online brain
+
+Bring-your-own-key is now a menu, not a scavenger hunt. **Keys → Get online AI** (or Settings → AI Link →
+Get a key) walks through:
+
+- choosing a provider — **DeepSeek** (best value: Flash from $0.15/$0.60 per 1M tokens off-peak, 1M context,
+  tools and vision), **Gemini** (free tier to start), **OpenRouter** (one key, many models), **OpenAI**
+  (flagship GPT models) or **Local GPU** (no key, no bill);
+- direct buttons to the provider's own sign-up, top-up and API-key pages, with a pricing snapshot;
+- pasting the key (saved only to this PC's `.env`, never returned to the UI);
+- a real test — model list plus balance where the provider exposes it (DeepSeek balance, OpenRouter credits);
+- picking a model and switching the active brain, then sending a test message.
+
+E.Y.L.O.N takes no cut and never sees the card or the key. Prices checked 14 Dec 2026 — providers change them.
+
 ### 3D printing, end to end
 
 - **Make / Print Studio** - the same pipeline as a HUD window: terrain presets, preview render, plate composer,
@@ -96,7 +111,7 @@ Most AI apps are a chat box that sends your work to someone else's cloud.
 
 E.Y.L.O.N is a desktop cockpit for people who actually use their machine:
 
-- **Local-first chat** — run local models with Ollama, or bring your own cloud API keys.
+- **Local-first chat** — run local models with Ollama, or bring your own cloud API keys. A guided setup (**Keys → Get online AI**) walks through buying provider credit, creating a key, testing it and switching; DeepSeek is the best value, Gemini has a free tier, and nothing is uploaded unless you configure and use that provider.
 - **Offline knowledge that answers** — ask installed Wikipedia/Wikivoyage/medical archives and get an answer with **numbered sources**.
 - **Trip & study modes** — build a cited Wikivoyage itinerary, or turn reference material into study cards.
 - **Phone companion** — pair the PWA and approve sensitive desktop actions from your phone.
