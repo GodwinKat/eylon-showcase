@@ -30,12 +30,26 @@
 
 ## What's new in the beta
 
-The last cycle connected *asking* to *making* - and moved privacy from a promise to an enforced default.
+The last cycle connected *asking* to *making*, added a visible goals and autonomy loop, and moved privacy from a promise to an enforced default.
 
 | | |
 |---|---|
 | ![printable terrain](assets/screenshots/feature-terrain.png) | ![plate composer](assets/screenshots/feature-plate.png) |
 | **Ask for an object, get a printable file.** A terrain generated in Blender, exported as a solid STL, previewed and ready for a slicer. | **One plate, not one part at a time.** Multiple parts are packed on one bed, rotated to fit, and handed to the slicer - the example above sliced to 2h 02m · 52.5 g · 99 layers. |
+
+### Inside the new interface
+
+| Goals & autonomy | Dawn Brief |
+|---|---|
+| ![Mind window with goals and autonomy](assets/screenshots/interface-mind.png) | ![Dawn Brief](assets/screenshots/interface-dawn.png) |
+| **Goals and the autonomy ladder, in the Mind window.** Add goals, edit the next step, and see what the night shift prepared - each action with an undo button. | **The morning brief** reports what happened while you slept, including the prepared action and its undo id. |
+
+| Security & memory | 13 themes, every profile |
+|---|---|
+| ![Security and memory settings](assets/screenshots/interface-settings.png) | ![HUD theme cycle](assets/screenshots/interface-themes.gif) |
+| **Launch PIN, consent and privacy controls** in one place. | **Obsidian, Aurora, Sakura and Cyber-Doll** shown; all 13 styles are independent of companion mode. |
+
+*Theme reel as video: [interface-themes.mp4](assets/interface-themes.mp4).*
 
 ### 3D printing, end to end
 
@@ -109,9 +123,11 @@ independent of companion mode.
 |---|---|---|
 | ![Obsidian theme](assets/screenshots/theme-obsidian.png) | ![Aurora theme](assets/screenshots/theme-aurora.png) | ![Daylight theme](assets/screenshots/theme-daylight.png) |
 
-| Sakura | CRT | |
+| Sakura | CRT | Cyber-Doll |
 |---|---|---|
-| ![Sakura theme](assets/screenshots/theme-sakura.png) | ![CRT theme](assets/screenshots/theme-crt.png) | *Click the theme cards on the site to recolor it live.* |
+| ![Sakura theme](assets/screenshots/theme-sakura.png) | ![CRT theme](assets/screenshots/theme-crt.png) | ![Cyber-Doll theme](assets/screenshots/theme-cyberdoll.png) |
+
+*Click the theme cards on the site to recolor it live; all 13 styles are in Settings for every profile.*
 
 ![HUD theme showcase](assets/theme-lab.gif)
 
