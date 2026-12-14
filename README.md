@@ -28,6 +28,47 @@
 
 ---
 
+## What's new in the beta
+
+The last cycle connected *asking* to *making* - and moved privacy from a promise to an enforced default.
+
+| | |
+|---|---|
+| ![printable terrain](assets/screenshots/feature-terrain.png) | ![plate composer](assets/screenshots/feature-plate.png) |
+| **Ask for an object, get a printable file.** A terrain generated in Blender, exported as a solid STL, previewed and ready for a slicer. | **One plate, not one part at a time.** Multiple parts are packed on one bed, rotated to fit, and handed to the slicer - the example above sliced to 2h 02m · 52.5 g · 99 layers. |
+
+### 3D printing, end to end
+
+- **Plate composer** - packs several parts on one bed, rotates parts that only fit sideways, reports
+  anything left over instead of dropping it, and passes the plate to PrusaSlicer.
+- **Blender headless** - terrain generation (hills, mountains, dunes, canyon, islands), model renders,
+  and a guarded script runner, all offline on the local GPU.
+- **Make-and-print** - one sentence becomes a generated mesh, a preview, a composed plate and a real
+  print estimate. Failed stages report themselves; a failed slice keeps the plate.
+
+### Autonomy, with a budget and an undo
+
+A night shift may climb one rung per run: observe, suggest, or prepare a reversible artifact (a plan
+or a terrain study). It is capped by a daily budget and a per-goal cooldown, reports in the morning
+brief, and every prepared action carries an undo id. There is no setting that lets it act
+irreversibly, message people, or change config on its own.
+
+### Privacy and security, enforced
+
+- The local API binds to **loopback only** unless phone access is explicitly enabled.
+- Model traffic is checked against a **destination allowlist** before a request is built.
+- Sensitive stores are **DPAPI-encrypted** at rest; screenshots and logs have a retention sweep.
+- A launch PIN, an audit trail, and a release checker that refuses a package still carrying owner
+  configuration or data.
+- No API keys, `.env` files, personal profiles or app data are published in this repository.
+
+### A voice that performs
+
+Local Kokoro speech with expression-aware pacing, word-boundary breaths, close-mic delivery for
+optional modes, loudness normalisation, and per-persona expressiveness that learns from which lines
+you replay or interrupt - offline, no cloud TTS.
+
+
 ## What it is
 
 Most AI apps are a chat box that sends your work to someone else's cloud.
@@ -142,6 +183,10 @@ privacy controls. You can see, edit or forget what it remembers.
 | Offline wiki Q&A + citations | working |
 | Trip / study modes | working |
 | Phone approvals | working |
+| 3D printing pipeline (plate composer + Blender) | working in this beta |
+| Approval-gated autonomy + goals | working in this beta |
+| Privacy/security hardening | working in this beta |
+| Voice engine | working in this beta |
 | Commercial edition | in progress |
 | Public download | not yet |
 
@@ -178,7 +223,7 @@ LICENSE                 showcase content licence
 PUBLISHING.md           how to publish this repo safely
 assets/demo.gif         product tour
 assets/social-preview.png
-assets/screenshots/     real app screenshots
+assets/screenshots/     real app screenshots (including printing previews)
 ```
 
 ## Credits
