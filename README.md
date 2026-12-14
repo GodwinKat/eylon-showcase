@@ -72,7 +72,7 @@ irreversibly, message people, or change config on its own.
 - The local API binds to **loopback only** unless phone access is explicitly enabled.
 - Model traffic is checked against a fixed **destination allowlist** before a request is built.
 - Sensitive stores are **DPAPI-encrypted** at rest; screenshots and logs have a retention sweep.
-- A launch PIN, an audit trail, and a release checker that refuses a package still carrying owner
+- A launch PIN, an audit trail, and a release checker that refuses a package still carrying private
   configuration or data.
 - No API keys, `.env` files, personal profiles or app data are published in this repository.
 
