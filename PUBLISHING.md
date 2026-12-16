@@ -5,14 +5,15 @@ the private app, API keys or personal data.
 
 ## Before you publish
 
-1. Keep the live links current. The README now reflects the **public beta** (16 Dec 2026):
-   - iPhone PWA v4.0.0 — <https://eylon-iphone.netlify.app>
-   - Android APK v0.15.0 — <https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk>
-   - 15-film reel — <https://eylon-showcase.netlify.app/#demos>
-   - theme lab — <https://godwinkat.github.io/eylon-showcase/>
-   - The PC desktop build is still private beta; the waitlist is for PC invites and updates.
-   - When a new version ships, update the version badge, "What's new" sections, the APK hash
-     and the status table together.
+1. Keep the live links current. The README and Pages site reflect the **closed beta showcase**
+   (16 Dec 2026):
+   - showcase site / theme lab — <https://godwinkat.github.io/eylon-showcase/>
+   - 32-second ad — `assets/eylon-ad.mp4` (poster + preview GIF in `assets/`)
+   - app builds (PC, iPhone PWA, Android APK) are **closed beta, invite-only**: never link public
+     APK/PWA/installer downloads or the old Netlify download pages from this repo.
+   - When a new version ships, update the version badge, "What's new" sections and the status
+     table together; keep distribution details private.
+   - Never commit app binaries (APK, EXE, ZIP, PWA bundle) to this repository.
 2. Check every screenshot for personal data. Current files use QA captures with
    synthetic/demo fixtures (sample bracket, smartwatch PCB, public test phrases, seeded demo
    memories). Inspect new images before publishing; never add real memories, chats, Us
@@ -27,7 +28,8 @@ the private app, API keys or personal data.
    ```
 
    It scans the showcase text for API-key patterns, `.env`, personal paths, emails and data
-   files. Also scan the `gh-pages` branch text and the filenames under `assets/` / `screenshots/`.
+   files. Also scan the `gh-pages` branch text and the filenames under `assets/` / `screenshots/`,
+   and confirm no app download URLs (`netlify`, `downloads/`, `.apk`, installers) are present.
 5. Optionally run:
 
    ```powershell
@@ -68,8 +70,8 @@ the private app, API keys or personal data.
 - Add repository **topics**: `local-first`, `local-ai`, `offline`, `privacy`, `electron`,
   `knowledge-base`, `personal-ai`, `windows`, `pwa`.
 - Edit the **About** description:
-  “A private, local-first AI cockpit for your PC — and now your phone. Public beta: iPhone PWA
-  v4, Android APK v0.15, 15-film demo reel; source private.”
+  “A private, local-first AI cockpit for your PC and phone. Closed beta showcase: 32s ad, real
+  UI captures, CAD/PCB/Make review, Voice Lab, Co-Play & Us. App builds invite-only; source private.”
 - Turn on **Discussions** if you want suggestions without noisy issues.
 - Add a GitHub Sponsors link in Settings → Sponsors (optional; secondary to the waitlist).
 - Do **not** enable “Source code” expectations: README says source is private; keep the
@@ -77,9 +79,10 @@ the private app, API keys or personal data.
 
 ## For Hacker News / Product Hunt
 
-- Lead with the **usable public beta**: iPhone PWA v4, Android APK v0.15 and the 15-film demo reel.
-- Keep the waitlist for **PC desktop invites and release updates** — the phone apps are free and live.
-- Be explicit that the source is private, the PC build is still in private beta, and limits are listed honestly.
+- Lead with the **public showcase**: the 32-second ad, real UI captures and honest feature notes.
+- Be explicit that app builds (PC, iPhone PWA, Android) are **closed beta, invite-only** — no public
+  downloads — and that the waitlist is for invites and release updates.
+- State that the source and builds are private, and limits are listed honestly.
 
 ## If you later open-source anything
 

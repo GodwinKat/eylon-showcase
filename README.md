@@ -4,35 +4,34 @@
 
 **Local chat · offline knowledge with citations · CAD / PCB / Make review · Voice Lab · Co-Play & Us · phone companion**
 
-![public beta](https://img.shields.io/badge/status-public%20beta-3ddc97?style=flat-square)
+![closed beta](https://img.shields.io/badge/status-closed%20beta%20%C2%B7%20showcase-ffc46b?style=flat-square)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%2B%20iPhone%20PWA%20%2B%20Android-0ea5e9?style=flat-square)
 ![local-first](https://img.shields.io/badge/local--first-yes-3ddc97?style=flat-square)
 ![source](https://img.shields.io/badge/source-private-64748b?style=flat-square)
 ![latest](https://img.shields.io/badge/latest-v0.31%20Phone%20Upgrade%20%2B%20v0.30%20Craft%20%26%20Speed-f5b642?style=flat-square)
 
-**Public beta — live now:**
-[iPhone PWA v4.0.1](https://eylon-iphone.netlify.app) ·
-[Android APK v0.15.0](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk) ·
-[15-film demo reel](https://eylon-showcase.netlify.app/#demos) ·
-[theme lab](https://godwinkat.github.io/eylon-showcase/)
+**Closed beta showcase — public now; app builds are invite-only:**
+[32-second ad](#watch-the-new-32-second-ad) ·
+[what's new](#whats-new) ·
+[theme lab](https://godwinkat.github.io/eylon-showcase/) ·
+[waitlist](https://godwinkat.github.io/eylon-showcase/#join)
 
 > **This repository is a showcase.** Screenshots, product tour and documentation only — the
 > application source is private and is not included here. No API keys, `.env` files, personal
 > profiles, chat history or app data are published here.
 >
-> **What is downloadable today:** the **iPhone PWA v4.0.1** (installable from Safari — no Apple
-> developer fee) and the signed **Android APK v0.15.0** (beta, 7,075,931 B, SHA-256
-> `e2362b60…8279`). Both are free during the public beta. The **Windows desktop build** is in
-> private beta and is not publicly downloadable yet — the
-> [founder waitlist](https://godwinkat.github.io/eylon-showcase/#join) is for PC invites and
-> release updates.
+> **Closed beta — no public downloads.** The Windows desktop app, iPhone PWA and Android APK are
+> in private closed beta and shared only with invited testers. Nothing in this repository or on
+> the showcase site is an app download: builds, installers, APKs and PWA links are not posted
+> publicly. The [founder waitlist](https://godwinkat.github.io/eylon-showcase/#join) is for
+> invites and release updates.
 >
-> **Two releases shipped on 16 December 2026:** **v0.31 “Phone Upgrade”** (iPhone PWA v4.0.1 +
-> Android v0.15.0) and **v0.30 “Craft & Speed”** (CAD/PCB/Make 2.0, Voice Lab 2.0, Co-Play & Us 2.0,
+> **16 December 2026 showcase update:** **v0.31 “Phone Upgrade”** (iPhone PWA v4.0.1 + Android
+> v0.15.0) and **v0.30 “Craft & Speed”** (CAD/PCB/Make 2.0, Voice Lab 2.0, Co-Play & Us 2.0,
 > Memory & Data 2.0, Ideas & Coach 2.0, Performance Center, Academy 2.2 and the 15-film reel).
 > iPhone **v4.0.1** makes **English the default** (廣東話 and 简体中文 remain one tap away) and ships
 > service worker v9. v0.31 adds no new demo films — the reel stays at 15 films (7 v0.30 + 8 v0.29);
-> there is a **new 32-second ad** below.
+> there is a **new 32-second ad** below. The builds themselves are invite-only.
 
 ![E.Y.L.O.N product tour](assets/demo.gif)
 
@@ -57,20 +56,12 @@ real voice pipeline, search and read the web safely, run curated PC tools, and s
 replies — on top of the v0.30 desktop cockpit. A new additive `/phone/*` PC API backs the phone
 features; old routes and paired-PC flows are untouched.
 
-| Try it on iPhone | Get it on Android | Watch the reel |
+> **Closed beta:** the iPhone PWA and Android APK are shared privately with invited testers —
+> there are no public download links here. The captures below are from the current builds.
+
+| iPhone showcase | Android showcase | Watch the ad |
 |---|---|---|
-| [**Open iPhone PWA v4 →**](https://eylon-iphone.netlify.app)<br>Open in Safari → Add to Home Screen. No Apple developer fee, no App Store. English-first, 3 locales, SW v9, Learn 12. | [**Download Android APK v0.15.0 →**](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)<br>Signed beta APK · 7,075,931 B · install manually. Learn 13, 4 themes. | [**Watch the 15-film reel →**](https://eylon-showcase.netlify.app/#demos)<br>v0.30 + v0.29, captured from the real apps. |
-
-**Android APK v0.15.0** — `Eylon-Mobile-v0.15.0-android-beta.apk` · 7,075,931 B · SHA-256:
-
-```text
-e2362b60c05670f5963c5ed7d8edc200c91c0dcfbd76fab890113cf1c11a8279
-```
-
-Signed with the same keystore as v0.7–v0.14 (APK Signature Scheme v2 + v3), `versionCode` 15 /
-`versionName` 0.15.0, permissions identical to v0.14 (no new dangerous permissions),
-`allowBackup=false`, no keys or keystore in the APK. `v0.14` remains archived at
-[downloads/Eylon-Mobile-v0.14.0-android-beta.apk](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.14.0-android-beta.apk).
+| [Voice Studio](assets/screenshots/v031-iphone-voice-studio.jpg) · [Chat](assets/screenshots/v031-iphone-chat.jpg) | [Voice Studio](assets/screenshots/v031-android-voice-studio.jpg) · [Web](assets/screenshots/v031-android-web.jpg) | [32-second ad →](assets/eylon-ad.mp4) |
 
 #### Voices as good as the PC
 
@@ -171,12 +162,13 @@ tokens appear.
   iPhone/Android hardware testing (audio route, TTS voices, blob save) is still device-pending.
 - **No new demo films or ZIP rebuild** for v0.31 — tokens went into the apps. iPhone/Android
   Learn lessons use static stills only.
-- **No Apple fee** and no App Store submission; the APK is a signed beta install, not a Play
-  Store release. Tester's own AI provider key stays on the device; backups exclude secrets.
+- **No Apple fee** and no App Store submission; the Android build is a signed beta APK shared
+  privately with testers, not a Play Store release. Tester's own AI provider key stays on the device;
+  backups exclude secrets.
 - **No offensive tooling**: Blue-Team remains detection-only, market tools stay paper-only, and
   nothing on the phone can print, order or trade.
 
-*Deeper detail: [phone upgrade notes](https://eylon-showcase.netlify.app/phone-upgrade.md) and the [demo runbook](https://eylon-showcase.netlify.app/runbook.md).*
+*Deeper detail: the v0.31 feature notes above; the screen captures below are from the same builds.*
 
 ---
 
@@ -328,8 +320,9 @@ measurements; caches are short-TTL and never cache user-state writes; no CDN or 
   14 silent walkthrough videos.
 - **15-film showcase** — 7 new v0.30 films (CAD Studio 2.0, PCB Studio 2.0, Make Studio 2.0,
   Voice Lab 2.0, Co-Play & Us 2.0, Performance Center, Memory & Data 2.0) + 8 v0.29 films, all
-  captured from the real local apps with synthetic/demo data labelled. **[Watch the reel →](https://eylon-showcase.netlify.app/#demos)**
-  · [runbook](https://eylon-showcase.netlify.app/runbook.md).
+  captured from the real local apps with synthetic/demo data labelled. The full 15-film reel is
+  shared with invited closed-beta testers; this public showcase carries the 32-second ad and the
+  current captures.
 - **Verification (current v0.31 tree)** — full backend suite: **3,020 passed, 7 expected guard
   failures, 4 skipped** in 376 s; v0.31 adds **87 new backend tests**; independent QA: qa-v4
   **224/224**, iPhone live **41/41**, PWA/SW v9 **9/9**, Android v15 **57/57**, APK audits
@@ -344,22 +337,20 @@ measurements; caches are short-TTL and never cache user-state writes; no CDN or 
 
 ---
 
-## Try it now
+## Showcase now, invites later
 
-The phone apps are in **public beta**, free, no signup:
+E.Y.L.O.N is in **private closed beta** — the Windows desktop app, iPhone PWA v4.0.1 and Android
+v0.15.0 are shared only with invited testers. There are **no public downloads or install links** here.
 
-| | Link | Notes |
+| What | Where | Notes |
 |---|---|---|
-| **iPhone PWA v4.0.1** | <https://eylon-iphone.netlify.app> | Open in Safari → **Add to Home Screen**. Installable PWA; no Apple fee, no App Store. |
-| **Android APK v0.15.0** | <https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk> | Signed beta · 7,075,931 B · SHA-256 `e2362b60c05670f5963c5ed7d8edc200c91c0dcfbd76fab890113cf1c11a8279`. Install manually. |
-| **15-film demo reel** | <https://eylon-showcase.netlify.app/#demos> | v0.30 + v0.29 films, release filters, honest source labels, runbook, APK download. |
-| **Theme lab & GitHub Pages** | <https://godwinkat.github.io/eylon-showcase/> | Click through the HUD themes, watch the ad, read the v0.31/v0.30 tour, join the PC waitlist. |
-| **Phone upgrade notes** | <https://eylon-showcase.netlify.app/phone-upgrade.md> | v0.31 feature list, API summary and limits. |
+| **32-second ad** | [assets/eylon-ad.mp4](assets/eylon-ad.mp4) | Latest cut; poster and preview GIF above. |
+| **Showcase site / theme lab** | <https://godwinkat.github.io/eylon-showcase/> | Screenshots, HUD themes, feature tour, ad and waitlist. |
+| **Founder waitlist** | <https://godwinkat.github.io/eylon-showcase/#join> | Invites and release updates for PC, iPhone PWA and Android. Free, no payment, no spam. |
+| **Screenshots** | [`assets/screenshots/`](assets/screenshots/) | Real UI captures for v0.30 desktop and v0.31 phones. |
 
-**The PC desktop build is still in private beta** — it is not publicly downloadable yet. The
-v0.30 and v0.31 features above are in the PC HUD / local backend used for the demo captures. To
-get a PC invite and release updates, [join the founder waitlist](https://godwinkat.github.io/eylon-showcase/#join)
-(no payment, no spam, leave anytime).
+The captures in this README come from the PC HUD, local backend and private-beta phone builds.
+To request an invite and release updates, [join the founder waitlist](https://godwinkat.github.io/eylon-showcase/#join).
 
 ---
 
@@ -527,14 +518,15 @@ remembers.
 - **Not open source.** This repo is a showcase; the app source is private.
 - **Not a cloud service.** There is no account, no subscription and no hosted data store.
 - **Not on sale.** The commercial edition is not available; the build and legal paperwork are
-  still being cleaned up. The phone apps are a free public beta, not a paid product.
+  still being cleaned up. The app builds are in private closed beta — not sold and not publicly
+  downloadable.
 - **Not finished.** The Windows desktop build is still in private beta; some advanced
   integrations are being rebuilt. Features shown may change before the commercial release.
 - **Not a fab, broker or print service.** CAD/PCB/Make tools review locally and never order,
   upload, print or certify; market tools are paper-only; Blue-Team is detection-only.
 - **No physical-phone QA yet.** v0.31 phone QA is browser/Playwright plus desktop phone
   viewports; real-device testing is pending. **Windows first**; the phone companion is a PWA and
-  a signed Android beta APK.
+  a signed Android beta shared privately with testers.
 
 ## Privacy
 
@@ -550,11 +542,11 @@ remembers.
 
 | Area | State |
 |---|---|
-| iPhone PWA | **public beta — v4.0.1 live** (free, Safari install, no Apple fee) |
-| Android app | **public beta — v0.15.0 signed beta APK live** (free, manual install) |
-| 15-film demo reel | **live** at [eylon-showcase.netlify.app](https://eylon-showcase.netlify.app/#demos) (v0.30 + v0.29) |
-| Theme lab / GitHub Pages | **live** at [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) |
-| PC desktop HUD (v0.30 + v0.31 phone API) | private beta — not publicly downloadable; waitlist for invites |
+| PC desktop HUD (v0.30 + v0.31 phone API) | **private closed beta** — invite only, no public downloads |
+| iPhone PWA | v4.0.1 in **private closed beta** — invite only; captures public in this showcase |
+| Android app | v0.15.0 in **private closed beta** — invite only; captures public in this showcase |
+| 15-film demo reel | shared with invited testers; 32-second ad public in this repo |
+| Showcase site / theme lab | **live** at [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) |
 | Local chat / Ollama / BYO keys | working |
 | Offline wiki Q&A + citations | working |
 | Trip / study modes | working |
@@ -566,19 +558,17 @@ remembers.
 | Academy 2.2 (30 lessons) + showcase | working in v0.30 |
 | Backend suite | 3,020 passing / 7 expected guard tests / 4 skipped |
 | Commercial edition | in progress |
-| Public PC download | not yet |
+| Public app download | **none — closed beta, invite only** |
 
-## Get updates + PC waitlist
+## Get updates + invites
 
-The **phone apps are live now** — no waitlist needed for iPhone PWA v4 or Android APK v0.15.
-The founder waitlist is for **PC desktop invites and release updates**: free to join, no
-payment, no spam, leave anytime.
+The app builds are not publicly downloadable. The founder waitlist is for **closed-beta invites
+(PC, iPhone PWA, Android) and release updates**: free to join, no payment, no spam, leave anytime.
 
 **[Join the founder waitlist →](https://godwinkat.github.io/eylon-showcase/#join)**
 
-1. Try the [iPhone PWA](https://eylon-iphone.netlify.app) or [Android APK](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)
-   and the [15-film reel](https://eylon-showcase.netlify.app/#demos).
-2. Join the waitlist for PC desktop invites.
+1. Explore the [public showcase](https://godwinkat.github.io/eylon-showcase/) — ad, screenshots and feature notes.
+2. Join the waitlist for invites and release updates.
 3. Tell me what is missing — [Discussions](https://github.com/GodwinKat/eylon-showcase/discussions).
 
 Product invitations are separate from any optional support.
@@ -596,10 +586,10 @@ offer.
   vulnerability** (private advisory).
 - The screenshots are real UI captures from the QA runs; fixtures, demo records and test
   phrases are synthetic/demo data, and no real memories, chats, Us records, cases, backups, keys
-  or tokens appear. The Android APK is a signed beta build; the signing key and keystore are not
-  in this repository.
-- App source and binaries remain proprietary; only the showcase text, images and the published
-  phone beta builds are distributed here.
+  or tokens appear. The Android APK is a signed beta shared privately; the signing key and keystore
+  are not in this repository.
+- App source and binaries remain proprietary; this repository contains only showcase text, images
+  and videos — no app builds, installers, APKs or PWA packages are published here.
 
 ## Repository contents
 
@@ -612,6 +602,7 @@ assets/demo.gif         earlier product tour
 assets/eylon-ad.mp4     new 32-second ad (v0.31 cut; poster + preview GIF; original synth score)
 assets/social-preview.png
 assets/screenshots/     real app captures: v0.30 desktop, v0.31 phones, themes, maps, cockpit
+                        (no app binaries: no APK, installer, ZIP or PWA bundle is published here)
 ```
 
 ## Credits
@@ -628,8 +619,7 @@ assets/screenshots/     real app captures: v0.30 desktop, v0.31 phones, themes, 
 
 ## Contact
 
-- Try the [iPhone PWA v4](https://eylon-iphone.netlify.app), [Android APK v0.15](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)
-  and the [15-film reel](https://eylon-showcase.netlify.app/#demos).
-- [Theme lab / founder waitlist](https://godwinkat.github.io/eylon-showcase/).
+- Explore the [public showcase](https://godwinkat.github.io/eylon-showcase/) — 32-second ad, screenshots and feature notes.
+- [Founder waitlist](https://godwinkat.github.io/eylon-showcase/#join) for closed-beta invites and release updates.
 - Use **Discussions** for product questions or feedback.
 - Security reports: GitHub **Security → Report a vulnerability** only.
