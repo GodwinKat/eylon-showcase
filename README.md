@@ -11,7 +11,7 @@
 ![latest](https://img.shields.io/badge/latest-v0.31%20Phone%20Upgrade%20%2B%20v0.30%20Craft%20%26%20Speed-f5b642?style=flat-square)
 
 **Public beta — live now:**
-[iPhone PWA v4.0.0](https://eylon-iphone.netlify.app) ·
+[iPhone PWA v4.0.1](https://eylon-iphone.netlify.app) ·
 [Android APK v0.15.0](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk) ·
 [15-film demo reel](https://eylon-showcase.netlify.app/#demos) ·
 [theme lab](https://godwinkat.github.io/eylon-showcase/)
@@ -20,27 +20,31 @@
 > application source is private and is not included here. No API keys, `.env` files, personal
 > profiles, chat history or app data are published here.
 >
-> **What is downloadable today:** the **iPhone PWA v4.0.0** (installable from Safari — no Apple
+> **What is downloadable today:** the **iPhone PWA v4.0.1** (installable from Safari — no Apple
 > developer fee) and the signed **Android APK v0.15.0** (beta, 7,075,931 B, SHA-256
 > `e2362b60…8279`). Both are free during the public beta. The **Windows desktop build** is in
 > private beta and is not publicly downloadable yet — the
 > [founder waitlist](https://godwinkat.github.io/eylon-showcase/#join) is for PC invites and
 > release updates.
 >
-> **Two releases shipped on 16 December 2026:** **v0.31 “Phone Upgrade”** (iPhone PWA v4.0.0 +
+> **Two releases shipped on 16 December 2026:** **v0.31 “Phone Upgrade”** (iPhone PWA v4.0.1 +
 > Android v0.15.0) and **v0.30 “Craft & Speed”** (CAD/PCB/Make 2.0, Voice Lab 2.0, Co-Play & Us 2.0,
 > Memory & Data 2.0, Ideas & Coach 2.0, Performance Center, Academy 2.2 and the 15-film reel).
-> v0.31 adds no new demo films — the reel stays at 15 films (7 v0.30 + 8 v0.29).
+> iPhone **v4.0.1** makes **English the default** (廣東話 and 简体中文 remain one tap away) and ships
+> service worker v9. v0.31 adds no new demo films — the reel stays at 15 films (7 v0.30 + 8 v0.29);
+> there is a **new 32-second ad** below.
 
 ![E.Y.L.O.N product tour](assets/demo.gif)
 
 *Static product tour from an earlier build; the v0.30 desktop and v0.31 phone captures below are current.*
 
-## Watch the 32-second ad
+## Watch the new 32-second ad
 
 [![E.Y.L.O.N ad](assets/ad-preview.gif)](assets/eylon-ad.mp4)
 
-**[▶ Watch with sound →](assets/eylon-ad.mp4)** · 1080p · music only · every frame captured from the running app.
+**[▶ Watch with sound →](assets/eylon-ad.mp4)** · 32s · 1080p · original synthesized score · kinetic type over real UI captures from the running apps. No paid TTS, no licensed audio, no cloud.
+
+*New for v0.31: a faster, more cinematic cut — your PC and your pocket on one screen, from “one mind, two screens” to “all yours.”*
 
 ---
 
@@ -48,14 +52,14 @@
 
 ### v0.31 — Phone Upgrade (no new demo)
 
-The phones catch up with the PC. **iPhone PWA v4.0.0** and **Android v0.15.0** now call the PC's
+The phones catch up with the PC. **iPhone PWA v4.0.1** (English-first default; 廣東話 + 简体中文 selectable) and **Android v0.15.0** now call the PC's
 real voice pipeline, search and read the web safely, run curated PC tools, and stream chat
 replies — on top of the v0.30 desktop cockpit. A new additive `/phone/*` PC API backs the phone
 features; old routes and paired-PC flows are untouched.
 
 | Try it on iPhone | Get it on Android | Watch the reel |
 |---|---|---|
-| [**Open iPhone PWA v4 →**](https://eylon-iphone.netlify.app)<br>Open in Safari → Add to Home Screen. No Apple developer fee, no App Store. 3 locales, SW v8, Learn 12. | [**Download Android APK v0.15.0 →**](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)<br>Signed beta APK · 7,075,931 B · install manually. Learn 13, 4 themes. | [**Watch the 15-film reel →**](https://eylon-showcase.netlify.app/#demos)<br>v0.30 + v0.29, captured from the real apps. |
+| [**Open iPhone PWA v4 →**](https://eylon-iphone.netlify.app)<br>Open in Safari → Add to Home Screen. No Apple developer fee, no App Store. English-first, 3 locales, SW v9, Learn 12. | [**Download Android APK v0.15.0 →**](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)<br>Signed beta APK · 7,075,931 B · install manually. Learn 13, 4 themes. | [**Watch the 15-film reel →**](https://eylon-showcase.netlify.app/#demos)<br>v0.30 + v0.29, captured from the real apps. |
 
 **Android APK v0.15.0** — `Eylon-Mobile-v0.15.0-android-beta.apk` · 7,075,931 B · SHA-256:
 
@@ -112,8 +116,9 @@ Signed with the same keystore as v0.7–v0.14 (APK Signature Scheme v2 + v3), `v
 
 #### Overall phone upgrade
 
-- **iPhone PWA v4.0.0**: SSE streaming chat with Stop, 400 fallback and linkified URLs;
-  refreshed visual system; Voice Studio, Web/Reader and Tools hub; **service worker v8** (caches
+- **iPhone PWA v4.0.1 (English-first)**: English default on fresh installs with 廣東話 and 简体中文 still
+  selectable and remembered; SSE streaming chat with Stop, 400 fallback and linkified URLs;
+  refreshed visual system; Voice Studio, Web/Reader and Tools hub; **service worker v9** (caches
   only the app shell — never PC/auth/live responses); **Learn 12** lessons (3 new static-only);
   backup includes new prefs and excludes tokens; 3 locales; installable from Safari. Also served
   from the PC at `/pwa/`.
@@ -124,18 +129,18 @@ Signed with the same keystore as v0.7–v0.14 (APK Signature Scheme v2 + v3), `v
 
 #### Phone captures — real UI, synthetic/demo data
 
-The iPhone captures are from the PWA's Traditional Chinese (`zh-HK`) locale — one of three
-shipped languages; Android is shown in English. No real memories, chats, Us records, keys or
+The iPhone captures are from the PWA's **English default** (English-first; 廣東話 and 简体中文 are
+selectable), and Android is shown in English. No real memories, chats, Us records, keys or
 tokens appear.
 
-| iPhone v4 · Voice Studio | iPhone v4 · Streaming chat |
+| iPhone v4.0.1 · Voice Studio | iPhone v4.0.1 · Streaming chat |
 |---|---|
-| ![iPhone PWA v4 Voice Studio with 26 PC voices loaded](assets/screenshots/v031-iphone-voice-studio.jpg) | ![iPhone PWA v4 streaming chat reply with a linkified URL and retry actions](assets/screenshots/v031-iphone-chat.jpg) |
-| **Voices as good as the PC.** 26 PC voices loaded live, the overclock note in plain language, per-voice preview and the honest Sin-ji fallback. | **Streaming chat.** SSE deltas render as they arrive, links are tappable, and copy / remember / share / retry / read-aloud stay one tap away. |
+| ![iPhone PWA v4.0.1 Voice Studio with PC profiles loaded](assets/screenshots/v031-iphone-voice-studio.jpg) | ![iPhone PWA v4.0.1 streaming chat reply with a linkified URL and retry actions](assets/screenshots/v031-iphone-chat.jpg) |
+| **Voices as good as the PC.** PC profiles loaded, the overclock note in plain language, per-voice preview and the honest Sin-ji fallback. | **Streaming chat.** SSE deltas render as they arrive, links are tappable, and copy / remember / share / retry / read-aloud stay one tap away. |
 
-| iPhone v4 · Web & Reader | iPhone v4 · Tools |
+| iPhone v4.0.1 · Web & Reader | iPhone v4.0.1 · Tools |
 |---|---|
-| ![iPhone PWA v4 Web search results with safe reader actions](assets/screenshots/v031-iphone-web.jpg) | ![iPhone PWA v4 Tools hub with offline toolbox and read-only PC cards](assets/screenshots/v031-iphone-tools.jpg) |
+| ![iPhone PWA v4.0.1 Web Reader showing a clean article](assets/screenshots/v031-iphone-web.jpg) | ![iPhone PWA v4.0.1 Tools hub with offline toolbox and read-only PC cards](assets/screenshots/v031-iphone-tools.jpg) |
 | **Search → read → ask → save.** PC-backed results with Read, open, bookmark and "Ask Eylon"; the safe Reader returns plain text. | **PC tools + an offline toolbox.** Curated PC actions, read-only PC data cards and a calculator that never leaves the phone. |
 
 | Android v0.15 · Voice Studio | Android v0.15 · Web |
@@ -327,7 +332,7 @@ measurements; caches are short-TTL and never cache user-state writes; no CDN or 
   · [runbook](https://eylon-showcase.netlify.app/runbook.md).
 - **Verification (current v0.31 tree)** — full backend suite: **3,020 passed, 7 expected guard
   failures, 4 skipped** in 376 s; v0.31 adds **87 new backend tests**; independent QA: qa-v4
-  **224/224**, iPhone live **41/41**, PWA/SW v8 **9/9**, Android v15 **57/57**, APK audits
+  **224/224**, iPhone live **41/41**, PWA/SW v9 **9/9**, Android v15 **57/57**, APK audits
   **29/29**; v0.30 UI smokes incl. CAD/Make 110/110, Voice Lab 104/104, Memory/Data 64/64,
   Co-Play/Us 79/79, Ideas/Coach 91/91, Academy 180/180, Perf 52/52, Gallery 23/23. The 7 failures
   are the 7 expected guard tests, not product failures — **0 non-guard failures**.
@@ -345,7 +350,7 @@ The phone apps are in **public beta**, free, no signup:
 
 | | Link | Notes |
 |---|---|---|
-| **iPhone PWA v4.0.0** | <https://eylon-iphone.netlify.app> | Open in Safari → **Add to Home Screen**. Installable PWA; no Apple fee, no App Store. |
+| **iPhone PWA v4.0.1** | <https://eylon-iphone.netlify.app> | Open in Safari → **Add to Home Screen**. Installable PWA; no Apple fee, no App Store. |
 | **Android APK v0.15.0** | <https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk> | Signed beta · 7,075,931 B · SHA-256 `e2362b60c05670f5963c5ed7d8edc200c91c0dcfbd76fab890113cf1c11a8279`. Install manually. |
 | **15-film demo reel** | <https://eylon-showcase.netlify.app/#demos> | v0.30 + v0.29 films, release filters, honest source labels, runbook, APK download. |
 | **Theme lab & GitHub Pages** | <https://godwinkat.github.io/eylon-showcase/> | Click through the HUD themes, watch the ad, read the v0.31/v0.30 tour, join the PC waitlist. |
@@ -472,8 +477,7 @@ companion mode.
 
 ![HUD theme showcase](assets/theme-lab.gif)
 
-**Theme tour:** the [32-second ad](assets/eylon-ad.mp4) cycles through the HUD themes with the
-synthesized soundtrack. The live theme switcher is on the [theme lab](https://godwinkat.github.io/eylon-showcase/).
+**Theme tour:** watch the HUD themes in [interface-themes.mp4](assets/interface-themes.mp4) and [theme-demo.mp4](assets/theme-demo.mp4). The live theme switcher is on the [theme lab](https://godwinkat.github.io/eylon-showcase/); the new [32-second ad](assets/eylon-ad.mp4) is a fast product story spanning PC + phone.
 
 ## A 3D world, not a flat map
 
@@ -546,7 +550,7 @@ remembers.
 
 | Area | State |
 |---|---|
-| iPhone PWA | **public beta — v4.0.0 live** (free, Safari install, no Apple fee) |
+| iPhone PWA | **public beta — v4.0.1 live** (free, Safari install, no Apple fee) |
 | Android app | **public beta — v0.15.0 signed beta APK live** (free, manual install) |
 | 15-film demo reel | **live** at [eylon-showcase.netlify.app](https://eylon-showcase.netlify.app/#demos) (v0.30 + v0.29) |
 | Theme lab / GitHub Pages | **live** at [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) |
@@ -605,7 +609,7 @@ SECURITY.md             how to report vulnerabilities
 LICENSE                 showcase content licence
 PUBLISHING.md           how to publish this repo safely
 assets/demo.gif         earlier product tour
-assets/eylon-ad.mp4     32-second ad (with poster + preview GIF)
+assets/eylon-ad.mp4     new 32-second ad (v0.31 cut; poster + preview GIF; original synth score)
 assets/social-preview.png
 assets/screenshots/     real app captures: v0.30 desktop, v0.31 phones, themes, maps, cockpit
 ```
