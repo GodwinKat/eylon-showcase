@@ -5,21 +5,29 @@ the private app, API keys or personal data.
 
 ## Before you publish
 
-1. The README currently uses **“watch this repo / waitlist coming soon”** so it can be
-   published without dead links. When the waitlist is live:
-   - add the waitlist URL to the top status block and the “Join the beta” section
-   - optionally add Ko-fi/GitHub Sponsors links in the support section
-2. Check every screenshot for personal data. Current files use demo/synthetic content, but
-   inspect them yourself before publishing.
+1. Keep the live links current. The README now reflects the **public beta** (16 Dec 2026):
+   - iPhone PWA v4.0.0 — <https://eylon-iphone.netlify.app>
+   - Android APK v0.15.0 — <https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk>
+   - 15-film reel — <https://eylon-showcase.netlify.app/#demos>
+   - theme lab — <https://godwinkat.github.io/eylon-showcase/>
+   - The PC desktop build is still private beta; the waitlist is for PC invites and updates.
+   - When a new version ships, update the version badge, "What's new" sections, the APK hash
+     and the status table together.
+2. Check every screenshot for personal data. Current files use QA captures with
+   synthetic/demo fixtures (sample bracket, smartwatch PCB, public test phrases, seeded demo
+   memories). Inspect new images before publishing; never add real memories, chats, Us
+   records, cases, keys, tokens or personal paths.
 3. If your GitHub username or repository name is not `GodwinKat/eylon-showcase`, update the
-   two GitHub links in `README.md` with your real repo URL.
-4. Run the safety check from the main repo:
+   GitHub links in `README.md` and on the gh-pages site with your real repo URL.
+4. Run the safety check. The main repo's script scans its own `showcase/` folder, so point its
+   `SHOWCASE`/`ROOT` at this checkout (or run the same regex list over this repo):
 
    ```powershell
    python scripts\check_showcase.py
    ```
 
-   It scans the showcase text for API-key patterns, `.env`, personal paths and data files.
+   It scans the showcase text for API-key patterns, `.env`, personal paths, emails and data
+   files. Also scan the `gh-pages` branch text and the filenames under `assets/` / `screenshots/`.
 5. Optionally run:
 
    ```powershell
@@ -60,8 +68,8 @@ the private app, API keys or personal data.
 - Add repository **topics**: `local-first`, `local-ai`, `offline`, `privacy`, `electron`,
   `knowledge-base`, `personal-ai`, `windows`, `pwa`.
 - Edit the **About** description:
-  “A private, local-first AI cockpit for your PC — local chat, offline knowledge with
-  citations, and a phone companion.”
+  “A private, local-first AI cockpit for your PC — and now your phone. Public beta: iPhone PWA
+  v4, Android APK v0.15, 15-film demo reel; source private.”
 - Turn on **Discussions** if you want suggestions without noisy issues.
 - Add a GitHub Sponsors link in Settings → Sponsors (optional; secondary to the waitlist).
 - Do **not** enable “Source code” expectations: README says source is private; keep the
@@ -69,9 +77,9 @@ the private app, API keys or personal data.
 
 ## For Hacker News / Product Hunt
 
-- Use a **usable beta or a strong demo video**, not the showcase alone.
-- Link the waitlist only after people can see value.
-- Be explicit that the source is private and the build is early.
+- Lead with the **usable public beta**: iPhone PWA v4, Android APK v0.15 and the 15-film demo reel.
+- Keep the waitlist for **PC desktop invites and release updates** — the phone apps are free and live.
+- Be explicit that the source is private, the PC build is still in private beta, and limits are listed honestly.
 
 ## If you later open-source anything
 

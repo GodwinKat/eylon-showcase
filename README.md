@@ -1,24 +1,40 @@
 # E.Y.L.O.N
 
-### A private, local-first AI cockpit for your PC.
+### A private, local-first AI cockpit for your PC — and now your phone.
 
-**Local chat · offline knowledge with citations · phone approvals · CAD · security tools · automation**
+**Local chat · offline knowledge with citations · CAD / PCB / Make review · Voice Lab · Co-Play & Us · phone companion**
 
-![private beta](https://img.shields.io/badge/status-private%20beta-f5b642?style=flat-square)
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9?style=flat-square)
+![public beta](https://img.shields.io/badge/status-public%20beta-3ddc97?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%2B%20iPhone%20PWA%20%2B%20Android-0ea5e9?style=flat-square)
 ![local-first](https://img.shields.io/badge/local--first-yes-3ddc97?style=flat-square)
 ![source](https://img.shields.io/badge/source-private-64748b?style=flat-square)
+![latest](https://img.shields.io/badge/latest-v0.31%20Phone%20Upgrade%20%2B%20v0.30%20Craft%20%26%20Speed-f5b642?style=flat-square)
 
-**Live theme lab:** [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) — click through the HUD themes and watch the ad.
+**Public beta — live now:**
+[iPhone PWA v4.0.0](https://eylon-iphone.netlify.app) ·
+[Android APK v0.15.0](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk) ·
+[15-film demo reel](https://eylon-showcase.netlify.app/#demos) ·
+[theme lab](https://godwinkat.github.io/eylon-showcase/)
 
-> **Status: private beta.** This repository is a **showcase**: screenshots, product tour and documentation.
-> The application source is private and is not included here. There is no download yet.
+> **This repository is a showcase.** Screenshots, product tour and documentation only — the
+> application source is private and is not included here. No API keys, `.env` files, personal
+> profiles, chat history or app data are published here.
 >
-> **The waitlist is live.** Join the founder beta — no payment, no download yet.
+> **What is downloadable today:** the **iPhone PWA v4.0.0** (installable from Safari — no Apple
+> developer fee) and the signed **Android APK v0.15.0** (beta, 7,075,931 B, SHA-256
+> `e2362b60…8279`). Both are free during the public beta. The **Windows desktop build** is in
+> private beta and is not publicly downloadable yet — the
+> [founder waitlist](https://godwinkat.github.io/eylon-showcase/#join) is for PC invites and
+> release updates.
 >
-> [**Join the founder waitlist →**](https://godwinkat.github.io/eylon-showcase/)
+> **Two releases shipped on 16 December 2026:** **v0.31 “Phone Upgrade”** (iPhone PWA v4.0.0 +
+> Android v0.15.0) and **v0.30 “Craft & Speed”** (CAD/PCB/Make 2.0, Voice Lab 2.0, Co-Play & Us 2.0,
+> Memory & Data 2.0, Ideas & Coach 2.0, Performance Center, Academy 2.2 and the 15-film reel).
+> v0.31 adds no new demo films — the reel stays at 15 films (7 v0.30 + 8 v0.29).
 
 ![E.Y.L.O.N product tour](assets/demo.gif)
+
+*Static product tour from an earlier build; the v0.30 desktop and v0.31 phone captures below are current.*
 
 ## Watch the 32-second ad
 
@@ -28,94 +44,395 @@
 
 ---
 
-## What's new in the beta
+## What's new
 
-The last cycle connected *asking* to *making*, added a Make studio window and a visible goals/autonomy loop, and moved privacy from a promise to an enforced default.
+### v0.31 — Phone Upgrade (no new demo)
 
-| | |
+The phones catch up with the PC. **iPhone PWA v4.0.0** and **Android v0.15.0** now call the PC's
+real voice pipeline, search and read the web safely, run curated PC tools, and stream chat
+replies — on top of the v0.30 desktop cockpit. A new additive `/phone/*` PC API backs the phone
+features; old routes and paired-PC flows are untouched.
+
+| Try it on iPhone | Get it on Android | Watch the reel |
+|---|---|---|
+| [**Open iPhone PWA v4 →**](https://eylon-iphone.netlify.app)<br>Open in Safari → Add to Home Screen. No Apple developer fee, no App Store. 3 locales, SW v8, Learn 12. | [**Download Android APK v0.15.0 →**](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)<br>Signed beta APK · 7,075,931 B · install manually. Learn 13, 4 themes. | [**Watch the 15-film reel →**](https://eylon-showcase.netlify.app/#demos)<br>v0.30 + v0.29, captured from the real apps. |
+
+**Android APK v0.15.0** — `Eylon-Mobile-v0.15.0-android-beta.apk` · 7,075,931 B · SHA-256:
+
+```text
+e2362b60c05670f5963c5ed7d8edc200c91c0dcfbd76fab890113cf1c11a8279
+```
+
+Signed with the same keystore as v0.7–v0.14 (APK Signature Scheme v2 + v3), `versionCode` 15 /
+`versionName` 0.15.0, permissions identical to v0.14 (no new dangerous permissions),
+`allowBackup=false`, no keys or keystore in the APK. `v0.14` remains archived at
+[downloads/Eylon-Mobile-v0.14.0-android-beta.apk](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.14.0-android-beta.apk).
+
+#### Voices as good as the PC
+
+- Phones call the **PC's actual voice pipeline** instead of a one-size bridge: full delivery
+  shaping, persona/style, lexicon, and the **PC's effective rate/pitch including overclock —
+  ≈ 1.4948 / 1.1286** (base config × persona ≈ 1.1155 / 0.99; raw 1.15 / 1.0). Profiles expose
+  base vs effective so you can choose.
+- **Profiles**: PC default, GPT-SoVITS clones, Windows SAPI, Kokoro/Piper where available,
+  Voice Lab profiles, and **opt-in PC Cantonese neural (Edge online)** — clearly labelled online
+  and off by default. No cloud TTS by default.
+- **Streaming**: sentences are rendered as they finish and streamed as prefetch-friendly chunks;
+  audio unlock, no-gap queue, stop/barge-in and per-voice preview. Fallback chain: PC stream →
+  single PC TTS → legacy bridge → local **Sin-ji** on iPhone (Cantonese kept; no Mandarin
+  substitution) / **native Android TTS**, now language, rate, pitch and voice aware with a
+  `zh-HK` guard.
+- **No intimacy/ASMR/whisper modes** on the phone voice endpoints, and no config writes from a
+  preview.
+
+#### Real web on your phone — search + safe Reader
+
+- **PC-powered search** (DuckDuckGo HTML → Bing RSS → Wikipedia fallback) with sanitized
+  results, rate limits and no key or AI call.
+- **Safe Reader**: public `http(s)` only; every redirect hop is validated (max 4); private,
+  loopback, link-local, CGNAT, metadata and user-info URLs are blocked; content-type, size and
+  time caps; plain text only — no cookies, scripts, forms or cache.
+- **Open in browser · copy/share · Ask Eylon** (prefills the page as chat context) · **Save to
+  Memory**, plus local history and bookmarks on the phone. iPhone also falls back to
+  Wikipedia/Safari search; Android keeps its standalone search fallback.
+- **No browser agent on phones**: the PC's Gemini computer-use browser view is not exposed to
+  v0.31 phones. Browser parity here means search + read + open, safely.
+
+#### PC tools in your pocket
+
+- **PC Tools hub** on both phones: **42 curated PC actions** (10 manual + 32 utilities —
+  calculator, password, energy, system, HK Observatory, bus ETA, deals, DNS, UUID, unit
+  conversion, …), strictly allowlisted; no generic tool runner.
+- **Offline 10-tool toolbox** that runs on the phone with no PC and no network.
+- **Read-only PC cards**: Memory/Data overview, Ideas board, Coach tracks/plans, Voice Lab
+  profiles/leaderboard, Fabrication review jobs + pack downloads, and a searchable read-only
+  **556-tool catalog** (source paths stripped).
+- Existing Companion / Insights / Play / Us / Capture flows stay. **Pro surfaces are read-only**
+  on phones: nothing there can print, order, trade, edit cases, change keys or clean caches.
+
+#### Overall phone upgrade
+
+- **iPhone PWA v4.0.0**: SSE streaming chat with Stop, 400 fallback and linkified URLs;
+  refreshed visual system; Voice Studio, Web/Reader and Tools hub; **service worker v8** (caches
+  only the app shell — never PC/auth/live responses); **Learn 12** lessons (3 new static-only);
+  backup includes new prefs and excludes tokens; 3 locales; installable from Safari. Also served
+  from the PC at `/pwa/`.
+- **Android v0.15.0**: upgraded native TTS plugin (language/rate/pitch/voice, start/done/error
+  events, `zh-HK` guard, no new dangerous permissions), Voice Studio with PC stream + fallback,
+  Web screen, PC Tools hub, **4 themes**, reduced-motion support, 44 px targets, **Learn 13**
+  lessons (3 new static-only).
+
+#### Phone captures — real UI, synthetic/demo data
+
+The iPhone captures are from the PWA's Traditional Chinese (`zh-HK`) locale — one of three
+shipped languages; Android is shown in English. No real memories, chats, Us records, keys or
+tokens appear.
+
+| iPhone v4 · Voice Studio | iPhone v4 · Streaming chat |
 |---|---|
-| ![printable terrain](assets/screenshots/feature-terrain.png) | ![plate composer](assets/screenshots/feature-plate.png) |
-| **Ask for an object, get a printable file.** A terrain generated in Blender, exported as a solid STL, previewed and ready for a slicer. | **One plate, not one part at a time.** Multiple parts are packed on one bed, rotated to fit, and handed to the slicer - the example above sliced to 2h 02m · 52.5 g · 99 layers. |
+| ![iPhone PWA v4 Voice Studio with 26 PC voices loaded](assets/screenshots/v031-iphone-voice-studio.jpg) | ![iPhone PWA v4 streaming chat reply with a linkified URL and retry actions](assets/screenshots/v031-iphone-chat.jpg) |
+| **Voices as good as the PC.** 26 PC voices loaded live, the overclock note in plain language, per-voice preview and the honest Sin-ji fallback. | **Streaming chat.** SSE deltas render as they arrive, links are tappable, and copy / remember / share / retry / read-aloud stay one tap away. |
 
-### Inside the new interface
-
-| Make studio | Plate composer |
+| iPhone v4 · Web & Reader | iPhone v4 · Tools |
 |---|---|
-| ![Make / Print Studio](assets/screenshots/interface-make.png) | ![Plate composer in the Make studio](assets/screenshots/interface-make-plate.png) |
-| **From a sentence to a printable build.** Describe a terrain or pick a preset; the studio runs Blender, renders a preview, composes the plate and asks PrusaSlicer for a real estimate. | **Two parts, one bed, one estimate.** Pick generated parts, set the bed and gap, slice once; rotation-to-fit and overflow are reported. |
+| ![iPhone PWA v4 Web search results with safe reader actions](assets/screenshots/v031-iphone-web.jpg) | ![iPhone PWA v4 Tools hub with offline toolbox and read-only PC cards](assets/screenshots/v031-iphone-tools.jpg) |
+| **Search → read → ask → save.** PC-backed results with Read, open, bookmark and "Ask Eylon"; the safe Reader returns plain text. | **PC tools + an offline toolbox.** Curated PC actions, read-only PC data cards and a calculator that never leaves the phone. |
 
-| Goals & autonomy | Dawn Brief |
+| Android v0.15 · Voice Studio | Android v0.15 · Web |
 |---|---|
-| ![Mind window with goals and autonomy](assets/screenshots/interface-mind.png) | ![Dawn Brief](assets/screenshots/interface-dawn.png) |
-| **Goals and the autonomy ladder, in the Mind window.** Add goals, edit the next step, mark done or delete, and see what the night shift prepared - each action with an undo button. | **The morning brief** reports what happened while you slept; run the shift on demand and undo the prepared action with its undo button. |
+| ![Android v0.15 Voice Studio showing PC profiles with effective rate and pitch](assets/screenshots/v031-android-voice-studio.jpg) | ![Android v0.15 Web search with PC-powered results](assets/screenshots/v031-android-web.jpg) |
+| **PC-effective values, per-voice preview.** GPT-SoVITS, SAPI, Kokoro/Piper, Voice Lab and opt-in Edge profiles, with native TTS fallback. | **Real search results, safe Reader.** DuckDuckGo/Bing/Wikipedia via the PC; Read here, Ask in chat, share, copy, open; history stays on the phone. |
 
-| Security & memory | 13 themes, every profile |
+| Android v0.15 · PC Tools | Android v0.15 · Toolbox hub |
 |---|---|
-| ![Security and memory settings](assets/screenshots/interface-settings.png) | ![HUD theme cycle](assets/screenshots/interface-themes.gif) |
-| **Launch PIN, consent and privacy controls** in one place. | **Obsidian, Aurora, Sakura and Cyber-Doll** shown; all 13 styles are independent of companion mode. |
+| ![Android v0.15 PC Tools hub with read-only Ideas board](assets/screenshots/v031-android-pc-tools.jpg) | ![Android v0.15 Toolbox hub linking Voice Studio, Web, PC Tools and Learn](assets/screenshots/v031-android-toolbox.jpg) |
+| **Read-only PC data.** Actions, Memory & Data, Ideas, Coach and more — the phone never writes keys, config, caches, trades, cases or fab state. | **One hub for the new tools.** Voice Studio, Web, PC Tools and Learn 13 in one place — plus the offline toolbox that needs no PC. |
 
-*Theme reel as video: [interface-themes.mp4](assets/interface-themes.mp4).*
+#### Honest limits (v0.31)
 
-### A guided way to add an online brain
+- **PC features need the PC awake, paired and reachable** (same network, or PC-hosted `/pwa/` /
+  an HTTPS tunnel where required). When it is off, phones fall back to device TTS, standalone
+  search and clear "needs PC" states.
+- **Read-only Pro surfaces** on phones; only curated actions can run on the PC. **iPhone's full
+  PC-brain socket** (556-tool execution) is a documented v0.32 follow-up — Android keeps its
+  existing PC socket. The **Gemini browser agent** is not exposed to phones.
+- **Edge Cantonese is online and opt-in**; it needs internet and is labelled. GPT-SoVITS
+  Cantonese clones use English reference audio and sound accented; local Sin-ji / native TTS
+  remain the offline fallback.
+- **Reader limits**: no JS-rendered SPAs, no cookies/forms/auth, 4 redirect hops, ~2 MB / ~6k
+  chars, 10 s timeout, text only; no hidden AI summarisation. Search backend availability
+  varies.
+- **Device QA**: v0.31 QA is browser/Playwright plus desktop Chromium phone viewports; physical
+  iPhone/Android hardware testing (audio route, TTS voices, blob save) is still device-pending.
+- **No new demo films or ZIP rebuild** for v0.31 — tokens went into the apps. iPhone/Android
+  Learn lessons use static stills only.
+- **No Apple fee** and no App Store submission; the APK is a signed beta install, not a Play
+  Store release. Tester's own AI provider key stays on the device; backups exclude secrets.
+- **No offensive tooling**: Blue-Team remains detection-only, market tools stay paper-only, and
+  nothing on the phone can print, order or trade.
 
-Bring-your-own-key is now a menu, not a scavenger hunt. **Keys → Get online AI** (or Settings → AI Link →
-Get a key) walks through:
+*Deeper detail: [phone upgrade notes](https://eylon-showcase.netlify.app/phone-upgrade.md) and the [demo runbook](https://eylon-showcase.netlify.app/runbook.md).*
 
-- choosing a provider — **DeepSeek** (best value: Flash from $0.15/$0.60 per 1M tokens off-peak, 1M context,
-  tools and vision), **Gemini** (free tier to start), **OpenRouter** (one key, many models), **OpenAI**
-  (flagship GPT models) or **Local GPU** (no key, no bill);
-- direct buttons to the provider's own sign-up, top-up and API-key pages, with a pricing snapshot;
-- pasting the key (saved only to this PC's `.env`, never returned to the UI);
-- a real test — model list plus balance where the provider exposes it (DeepSeek balance, OpenRouter credits);
-- picking a model and switching the active brain, then sending a test message.
+---
 
-E.Y.L.O.N takes no cut and never sees the card or the key. Prices checked 14 Dec 2026 — providers change them.
+### v0.30 — Craft & Speed
+
+v0.30 turned the workspace into a **review desk**, a **voice lab**, a **co-play planner**, a
+**local-data steward** and a **performance center** — and made the app measurably faster. Every
+review surface is deterministic and local; heuristics are labelled as heuristics, and nothing is
+ordered, printed, uploaded or certified.
+
+#### Fabrication Suite 2.0 — CAD Studio, PCB Studio, Make Studio
+
+- **CAD Studio 2.0** — REVIEW / DRAWING / EXPORT modes beside the 3D workspace: mesh checks
+  (watertight, manifold, degenerate triangles, components, bbox, volume, area), mass & material
+  cost across PLA/PETG/ABS/TPU/Al/Steel, estimate or **real PrusaSlicer** slice, DFM checks (bed
+  fit, overhang area, thin-feature hints, stability, spec holes), score/grade with “Ready for
+  review” / “Needs attention”, an **A3 engineering drawing** (third-angle front/top/right +
+  isometric HLR, dimensions, title block, “not for manufacture without review” watermark;
+  SVG/PDF/DXF), and an **export pack** with STL/STEP/drawing/settings/review + SHA-256 manifest.
+  Sample bracket = **88/B** (62° overhang, 11.34 % overhang area); terrain = **100/A**.
+- **PCB Studio 2.0** — REVIEW workspace (Overview / DRC-ERC / Stackup / BOM / Pick & Place /
+  Export / Panelisation / History) beside the board workspace: readiness score/grade and
+  category sub-scores, findings with recommendations, **real KiCad 10 DRC** where installed,
+  2L/4L stackup table with microstrip-impedance heuristic + ampacity, grouped BOM with cost
+  overrides and CSV, centroid map + CSV, Gerber/drill validation with SHA-256 manifest +
+  `pack.zip`, deterministic panelisation. Real fixtures: `smartwatch` **100/A** (KiCad clean),
+  `rp2040` **88/B** (missing QSPI_SCLK net), `usb_buck` **88/B** (12 real KiCad collisions),
+  `demo_sensor` **88/B** (6 real KiCad collisions).
+- **Make / Print Studio 2.0** — PREFLIGHT mode: mesh preflight, overhang/base area/layer count,
+  material & print estimates (PLA/PETG/ABS/TPU; **REAL SLICE** only when PrusaSlicer actually
+  ran, otherwise **ESTIMATE**), **G-code safety review** (nozzle/bed max, bounds, filament,
+  heater-off checklist — never prints or uploads), **auto-pack** multi-plate planning with
+  rotation, utilisation and overflow, print sheet, export pack and job history.
+- **Honest boundaries**: DFM/DRC checks are deterministic heuristics for a human reviewer — not
+  FEA, not certification, not a fab sign-off. Costs are estimates, not quotes. Nothing is sent
+  to a printer, fab, cloud or broker.
+
+| CAD Studio 2.0 — review deck | CAD Studio 2.0 — A3 engineering drawing |
+|---|---|
+| ![CAD Studio 2.0 design review dashboard for the sample bracket](assets/screenshots/v030-cad-review.jpg) | ![CAD Studio 2.0 A3 engineering drawing sheet with title block and watermark](assets/screenshots/v030-cad-drawing.jpg) |
+| **Review before you make.** Mesh checks, mass & cost matrix, DFM findings with a score/grade — the synthetic `bracket` fixture scores **88/B** with an 11.3 % overhang area warning. | **A drawing you can hand over.** Third-angle front/top/right views, isometric HLR, dimensions and a title block — watermarked “NOT FOR MANUFACTURE WITHOUT REVIEW”; SVG/PDF/DXF. |
+
+| PCB Studio 2.0 — design review | PCB Studio 2.0 — stackup & microstrip estimate |
+|---|---|
+| ![PCB Studio 2.0 design review overview for the smartwatch board](assets/screenshots/v030-pcb-review.jpg) | ![PCB Studio 2.0 2-layer stackup table with controlled-impedance microstrip estimate](assets/screenshots/v030-pcb-stackup.jpg) |
+| **Score, then dig in.** The synthetic `smartwatch` fixture scores **100/A** with real KiCad DRC clean; checks are grouped by Electrical / Geometry / Manufacturing / BOM. | **A stackup you can question.** 2L/4L layer table, microstrip Z₀ estimate (**49.3 Ω** for 50 Ω target at 0.3 mm trace) and ampacity reference with explicit assumptions. |
+
+| PCB Studio 2.0 — grouped BOM & cost | Make Studio 2.0 — preflight |
+|---|---|
+| ![PCB Studio 2.0 grouped BOM with cost overrides](assets/screenshots/v030-pcb-bom.jpg) | ![Make Studio 2.0 preflight for the sample terrain showing 100/A and G-code safety](assets/screenshots/v030-make-preflight.jpg) |
+| **BOM with a working estimate, not a quote.** 10 lines / 11 parts / **$7.07** for the smartwatch fixture; edit unit-cost overrides, download CSV; assembly, test, shipping and taxes excluded. | **Preflight before the printer.** The synthetic `sample_terrain` scores **100/A**: watertight, 1,696 triangles, 8.9 g / $0.18 estimate, G-code safety review and auto-pack — labelled ESTIMATE until a real slicer runs. |
+
+#### Voice Lab 2.0
+
+Choose a voice with evidence. **Audition** runs 2–4 candidates (Windows SAPI, GPT-SoVITS when
+running) blind — identities are masked until Reveal — with per-candidate audio, duration, TTS
+latency, RMS/peak/clipping and 1–5 stars + notes. **Clarity** runs local TTS → local Whisper and
+reports real WER, word accuracy, WPM, TTS/STT latency, transcript and expected-vs-heard diff.
+**Profiles** (seeded + custom, explicit Apply), **Lexicon** (word → say-as; simple substitution,
+not IPA/SSML), **Leaderboard/History** (ratings, wins, latency, clarity; unrevealed holds
+excluded; MD/JSON/CSV exports) and **Diagnostics** round it out. Local only — no cloud TTS, no
+mock voices, no AI.
+
+| Voice Lab 2.0 — blind audition revealed | Voice Lab 2.0 — clarity test (local Whisper) |
+|---|---|
+| ![Voice Lab 2.0 audition results comparing Windows SAPI Zira and David with ratings](assets/screenshots/v030-voice-lab-audition.jpg) | ![Voice Lab 2.0 clarity result showing WER 0.0 percent and 100 percent word accuracy](assets/screenshots/v030-voice-lab-clarity.jpg) |
+| **Blind, then revealed.** SAPI Zira vs David on identical text; ratings and notes were entered before identities were revealed, then compared side by side. | **A measurable clarity check.** “The quick brown fox jumps over the lazy dog.” → **WER 0.0 % · 100 % word accuracy · 9/9 words · 162.2 WPM** through local Whisper — small-sample, Whisper-dependent, honestly caveated. |
+
+#### Co-Play Studio 2.0 & Us 2.0
+
+A calmer way to spend time together: **Tonight** turns mood / energy / time / mode into four
+deterministic plan suggestions, an editable plan with steps and a timer, step check-off and a
+recap draft. **Queue** is a shared watch/play/read list; **Rituals** use honest local-date streak
+math; **Recaps** compile what actually happened; **Us Book** binds your local Us records into
+Markdown / JSON / printable HTML. Everything is local, template-honest and read-only toward Us:
+no AI-invented memories, no background notifications, nothing leaves the PC unless you export.
+
+| Co-Play Studio 2.0 — plan editor | Co-Play Studio 2.0 — Tonight suggestions |
+|---|---|
+| ![Co-Play Studio 2.0 editable evening plan with steps and timer fields](assets/screenshots/v030-coplay-plan.jpg) | ![Co-Play Studio 2.0 Tonight suggestions based on mood, energy and time](assets/screenshots/v030-coplay-tonight.jpg) |
+| **A plan is a prompt, not a script.** Edit the title, steps, minutes, mood and mode; save it locally; start it and tick steps off — a recap draft follows. | **“What are we doing tonight?”** Pick mood / energy / time / mode; deterministic suggestions give you a starting point, not a prescription. |
+
+| Co-Play Studio 2.0 — recap from a plan | Us 2.0 — Us Book |
+|---|---|
+| ![Co-Play Studio 2.0 recap compiled from a completed plan](assets/screenshots/v030-coplay-recap.jpg) | ![Us Book compiled from local Us records into Markdown, JSON and printable HTML](assets/screenshots/v030-us-book.jpg) |
+| **Keep what actually happened.** Finish a plan and a recap draft is saved from recorded steps, queue items, rituals and moments — template text, no AI-written memories; download MD/JSON. | **Your story, bound from what you actually kept.** Us Book compiles plans, queue, rituals, recaps and keepsakes into MD/JSON/HTML — template text only, never AI-written memories. |
+
+#### Memory & Data 2.0
+
+A new **DATA STEWARD** tab inside Memory Browser: **Overview** (storage map over 21 areas, counts,
+largest items, warnings, scan time/caps), **Memory Health** (unified read-only rows with
+provenance, exact + near-duplicate groups, stale/short/pinned, non-destructive keep/review/
+archive/protected flags in a separate overlay, search/filter, MD/JSON digest export), **Backups**
+(read-only integrity verify: modern/legacy/CRC/tampered/missing — not a restore test), and
+**Caches** (allowlisted preview → dry-run → explicit confirm; never memory, chats, cases,
+uploads, backups, config or source). Real memory DBs are read through temp snapshots; flags
+never edit memory.
+
+![Memory & Data 2.0 — Data Steward overview with storage map, memory health counters and read-only warnings](assets/screenshots/v030-memory-steward.jpg)
+
+*Data Steward: measured storage map over 21 areas, memory-health counters and warnings — flags are a separate overlay, cache cleanup only touches allowlisted caches, and memory is never auto-deleted.*
+
+#### Ideas 2.0 & Coach 2.0
+
+- **Ideas validation board** — a ranked, editable overlay over the read-only 46-idea catalog.
+  Deterministic score `100 × (0.35·impact + 0.25·confidence + 0.20·strategic_fit + 0.10·(1−effort)
+  + 0.10·(1−risk))` on normalized 1–5 inputs; status, assumptions, evidence (http(s) links only),
+  next experiment, decision note; MD/JSON/CSV export with formula-injection guard. “A score is a
+  structured opinion, not evidence.”
+- **Coach study plan** — a new Studio Plan window: 7 tracks / 30 milestones linked to real
+  Academy lesson IDs, plan snapshot (goal, weekly minutes, target date), milestone toggles,
+  progress/next step, practice log, honest streak, MD/JSON export. Self-reported practice; not a
+  course or certification.
+
+| Ideas 2.0 — validation board | Coach 2.0 — study plan |
+|---|---|
+| ![Ideas validation board with ranked ideas, scores, assumptions and evidence](assets/screenshots/v030-ideas-board.jpg) | ![Coach 2.0 study plan with milestones, progress and practice log](assets/screenshots/v030-coach-plan.jpg) |
+| **A board for deciding, not daydreaming.** Ranked scores with explicit assumptions, evidence and next experiments; the catalog stays read-only and your overlay is separate. | **A study plan that shows its work.** 7 tracks linked to Academy lessons, milestone check-offs, self-reported practice log and honest streaks — no AI grading, no certification claims. |
+
+#### Performance Center & measured optimization
+
+A real optimization pass you can inspect, plus a **Performance Center** window (topbar gauge,
+Ctrl+K, or `#perf-open`) with browser/load, backend latency/compression/TTL cache, storage &
+caches, notes, copy report and local history. Measured on this machine against the v0.30
+pre-release baseline:
+
+| Measure | Baseline | v0.30 | Change |
+|---|---|---|---|
+| Eager JS chunks | 34 | **4** (App, index, AnimeAvatar, vendor-icons) | **−88.2 %** |
+| Eager JS raw | 1,674,883 B | **1,159,301 B** | **−30.8 %** |
+| Eager JS wire (gzip) | 526,191 B | **347,374 B** | **−34.0 %** |
+| Eager JS wire (brotli) | — | **320,323 B** | **−39.1 %** vs baseline gzip |
+| Showcase first viewport | 8 posters (1.70 MB) + 8 videos | **2 posters (426 KB) + 2 videos** | **−75 %** first viewport |
+| Hot read endpoints (wire) | identity | scan **−67 %**, report **−78 %**, forensics **−62 %**, detection overview **−68 %**, PWA index JS **−70 %** | backend gzip |
+| TTL cache hits | — | scan **1.4–2.3 ms**, report **2.2–3.4 ms**, overview **5.1–5.4 ms**, voice catalog **1.9 ms** | short TTL, invalidated on mutations |
+
+**Honest non-win:** boot-to-FAB did not materially improve (parse, avatar and backend readiness
+dominate) and boot transfer is noisy — not claimed. Benchmarks are local wall-clock
+measurements; caches are short-TTL and never cache user-state writes; no CDN or paid service.
+
+![Performance Center showing measured before/after browser load and backend numbers](assets/screenshots/v030-perf-center.jpg)
+
+*Performance Center: eager graph 34 → 4 chunks, −30.6 % raw / −38.9 % brotli wire on this run, live navigation timings and cache status.*
+
+#### Academy 2.2, the 15-film reel & verification
+
+- **Academy 2.2** — **30 lessons** (19 kept + 11 new for the v0.30 tools), **Tool Atlas 82**,
+  **Glossary 78**, 31 shortcuts + 9 gestures, a 10-step guided tour, annotated real UI media and
+  14 silent walkthrough videos.
+- **15-film showcase** — 7 new v0.30 films (CAD Studio 2.0, PCB Studio 2.0, Make Studio 2.0,
+  Voice Lab 2.0, Co-Play & Us 2.0, Performance Center, Memory & Data 2.0) + 8 v0.29 films, all
+  captured from the real local apps with synthetic/demo data labelled. **[Watch the reel →](https://eylon-showcase.netlify.app/#demos)**
+  · [runbook](https://eylon-showcase.netlify.app/runbook.md).
+- **Verification (current v0.31 tree)** — full backend suite: **3,020 passed, 7 expected guard
+  failures, 4 skipped** in 376 s; v0.31 adds **87 new backend tests**; independent QA: qa-v4
+  **224/224**, iPhone live **41/41**, PWA/SW v8 **9/9**, Android v15 **57/57**, APK audits
+  **29/29**; v0.30 UI smokes incl. CAD/Make 110/110, Voice Lab 104/104, Memory/Data 64/64,
+  Co-Play/Us 79/79, Ideas/Coach 91/91, Academy 180/180, Perf 52/52, Gallery 23/23. The 7 failures
+  are the 7 expected guard tests, not product failures — **0 non-guard failures**.
+- **Honest limits** — heuristics are not FEA or certification; estimates are not quotes;
+  KiCad/PrusaSlicer are real only when installed and run; Voice Lab ratings are subjective,
+  WER depends on Whisper and was verified on English; Ideas scores are local heuristics;
+  practice is self-reported; recaps/Us Book are template compilations; storage totals may be
+  budgeted; boot-to-FAB was not improved.
+
+---
+
+## Try it now
+
+The phone apps are in **public beta**, free, no signup:
+
+| | Link | Notes |
+|---|---|---|
+| **iPhone PWA v4.0.0** | <https://eylon-iphone.netlify.app> | Open in Safari → **Add to Home Screen**. Installable PWA; no Apple fee, no App Store. |
+| **Android APK v0.15.0** | <https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk> | Signed beta · 7,075,931 B · SHA-256 `e2362b60c05670f5963c5ed7d8edc200c91c0dcfbd76fab890113cf1c11a8279`. Install manually. |
+| **15-film demo reel** | <https://eylon-showcase.netlify.app/#demos> | v0.30 + v0.29 films, release filters, honest source labels, runbook, APK download. |
+| **Theme lab & GitHub Pages** | <https://godwinkat.github.io/eylon-showcase/> | Click through the HUD themes, watch the ad, read the v0.31/v0.30 tour, join the PC waitlist. |
+| **Phone upgrade notes** | <https://eylon-showcase.netlify.app/phone-upgrade.md> | v0.31 feature list, API summary and limits. |
+
+**The PC desktop build is still in private beta** — it is not publicly downloadable yet. The
+v0.30 and v0.31 features above are in the PC HUD / local backend used for the demo captures. To
+get a PC invite and release updates, [join the founder waitlist](https://godwinkat.github.io/eylon-showcase/#join)
+(no payment, no spam, leave anytime).
+
+---
+
+## Also in the cockpit
+
+### Bring your own key, guided
+
+Online AI is optional and yours. **Keys → Get online AI** walks through choosing a provider —
+**DeepSeek** (best value; Flash from $0.15/$0.60 per 1M tokens off-peak, 1M context, tools and
+vision), **Gemini** (free tier to start), **OpenRouter** (one key, many models), **OpenAI**
+(flagship GPT models) or **Local GPU** (no key, no bill) — then direct links to the provider's
+own sign-up, top-up and API-key pages, a pricing snapshot, pasting the key (saved only to this
+PC's `.env`, never returned to the UI), a real test (model list + balance where exposed), model
+selection and a test message. E.Y.L.O.N takes no cut and never sees the card or the key. Prices
+checked 14 Dec 2026 — providers change them.
 
 ### 3D printing, end to end
 
-- **Make / Print Studio** - the same pipeline as a HUD window: terrain presets, preview render, plate composer,
-  real slicer estimate, job history and open-folder.
-- **Plate composer** - packs several parts on one bed, rotates parts that only fit sideways, reports
-  anything left over instead of dropping it, and passes the plate to PrusaSlicer.
-- **Blender headless** - terrain generation (hills, mountains, dunes, canyon, islands), model renders,
-  and a guarded script runner, all offline on the local GPU.
-- **Make-and-print** - one sentence becomes a generated mesh, a preview, a composed plate and a real
-  print estimate. Failed stages report themselves; a failed slice keeps the plate.
+- **Make / Print Studio 2.0** — terrain presets, preview render, plate composer, real slicer
+  estimate when PrusaSlicer runs, preflight, G-code safety review, auto-pack and job history.
+- **Plate composer** — packs several parts on one bed, rotates parts that only fit sideways,
+  reports anything left over, and passes the plate to the slicer.
+- **Blender headless** — terrain generation (hills, mountains, dunes, canyon, islands), model
+  renders and a guarded script runner, all offline on the local GPU.
+- **Make-and-print** — one sentence becomes a generated mesh, a preview, a composed plate and a
+  print estimate. Failed stages report themselves; a failed slice keeps the plate. E.Y.L.O.N
+  never starts a print.
 
 ### Autonomy, with a budget and an undo
 
-A night shift may climb one rung per run: observe, suggest, or prepare a reversible artifact (a plan
-or a terrain study). It is capped by a daily budget and a per-goal cooldown, reports in the morning
-brief, and every prepared action carries an undo id. There is no setting that lets it act
-irreversibly, message people, or change config on its own.
+A night shift may climb one rung per run: observe, suggest, or prepare a reversible artifact (a
+plan or a terrain study). It is capped by a daily budget and a per-goal cooldown, reports in the
+morning brief, and every prepared action carries an undo id. There is no setting that lets it
+act irreversibly, message people, or change config on its own.
 
 ### Privacy and security, enforced
 
 - The local API binds to **loopback only** unless phone access is explicitly enabled.
 - Model traffic is checked against a fixed **destination allowlist** before a request is built.
 - Sensitive stores are **DPAPI-encrypted** at rest; screenshots and logs have a retention sweep.
-- A launch PIN, an audit trail, and a release checker that refuses a package still carrying private
-  configuration or data.
+- A launch PIN, an audit trail, and a release checker that refuses a package still carrying
+  private configuration or data.
+- Phone pairing uses your own connection; phone features require the PC to be paired and awake;
+  edges are opt-in; the Gemini browser agent is not exposed to phones.
+- **No offensive tooling**: Blue-Team work is detection-only, market tools are paper-only, and
+  nothing auto-trades, auto-prints, auto-orders or auto-uploads.
 - No API keys, `.env` files, personal profiles or app data are published in this repository.
 
-### A voice that performs
+### A voice that performs — and is measured
 
 Local Kokoro speech with expression-aware pacing, word-boundary breaths, close-mic delivery for
-optional modes, loudness normalisation, and per-persona expressiveness that learns from which lines
-you replay or interrupt - offline, no cloud TTS.
+optional modes, loudness normalisation and per-persona expressiveness. **Voice Lab 2.0** adds
+blind auditions, local Whisper clarity metrics, profiles, a lexicon and a leaderboard; **v0.31**
+streams the PC's real voice pipeline to iPhone and Android with per-voice previews and a native
+offline fallback. No cloud TTS by default; Edge Cantonese is the only online voice and is
+explicit, labelled and opt-in.
 
+---
 
 ## What it is
 
 Most AI apps are a chat box that sends your work to someone else's cloud.
 
-E.Y.L.O.N is a desktop cockpit for people who actually use their machine:
+E.Y.L.O.N is a desktop cockpit for people who actually use their machine — with a phone that
+extends it:
 
-- **Local-first chat** — run local models with Ollama, or bring your own cloud API keys. A guided setup (**Keys → Get online AI**) walks through buying provider credit, creating a key, testing it and switching; DeepSeek is the best value, Gemini has a free tier, and nothing is uploaded unless you configure and use that provider.
-- **Offline knowledge that answers** — ask installed Wikipedia/Wikivoyage/medical archives and get an answer with **numbered sources**.
-- **Trip & study modes** — build a cited Wikivoyage itinerary, or turn reference material into study cards.
-- **Phone companion** — pair the PWA and approve sensitive desktop actions from your phone.
-- **A real cockpit** — command bar, CAD/3D, security and privacy tools, camera/motion, smart home, automation, world briefs.
+- **Local-first chat** — run local models with Ollama, or bring your own cloud API keys. A
+  guided setup (**Keys → Get online AI**) walks through buying provider credit, creating a key,
+  testing it and switching; nothing is uploaded unless you configure and use that provider.
+- **Offline knowledge that answers** — ask installed Wikipedia/Wikivoyage/medical archives and
+  get an answer with **numbered sources**.
+- **Trip & study modes** — build a cited Wikivoyage itinerary, or turn reference material into
+  study cards.
+- **Phone companion, upgraded** — iPhone PWA v4 and Android v0.15 stream PC-quality voices,
+  search + safely read the web, run curated PC tools, and approve sensitive desktop actions.
+- **A real cockpit** — command bar, CAD/PCB/Make review, Voice Lab, Co-Play & Us, a local data
+  steward, security and privacy tools, camera/motion, smart home, automation, world briefs, a
+  3D map.
 - **Calm by default** — a quiet home screen for daily use; the tactical HUD is optional.
 
 ## See it
@@ -132,14 +449,16 @@ E.Y.L.O.N is a desktop cockpit for people who actually use their machine:
 |---|---|
 | ![command bar](assets/screenshots/command-bar.png) | ![first run](assets/screenshots/first-run.png) |
 
-The GIF above is a **static product tour** built from real screenshots of the current private beta.
+*Earlier cockpit captures (v0.29): the daily workflows that sit alongside the v0.30 review tools.
+The product-tour GIF above is a static tour built from real screenshots of an earlier build; the
+v0.30/v0.31 captures in “What's new” are current.*
 
 ## Theme gallery
 
 The HUD is not one fixed look. Switch between tactical amber, frosted glass, a light control
-room, pink pixel-glass and a green terminal without changing how the app works. Aero,
-Cyber-Doll and Pixel OS live in Settings too - every theme is available to every profile,
-independent of companion mode.
+room, pink pixel-glass and a green terminal without changing how the app works. Aero, Cyber-Doll
+and Pixel OS live in Settings too — every theme is available to every profile, independent of
+companion mode.
 
 | Obsidian | Aurora | Daylight |
 |---|---|---|
@@ -154,7 +473,7 @@ independent of companion mode.
 ![HUD theme showcase](assets/theme-lab.gif)
 
 **Theme tour:** the [32-second ad](assets/eylon-ad.mp4) cycles through the HUD themes with the
-synthesized soundtrack. The live theme switcher is on the waitlist site.
+synthesized soundtrack. The live theme switcher is on the [theme lab](https://godwinkat.github.io/eylon-showcase/).
 
 ## A 3D world, not a flat map
 
@@ -165,8 +484,7 @@ buildings and routes.
 |---|---|
 | ![3D globe with flights and day/night](assets/screenshots/map-3d-daynight.png) | ![Satellite ground view with 3D buildings](assets/screenshots/map-3d-satellite.png) |
 
-*Map imagery © Esri, Maxar, Earthstar Geographics; labels © CARTO / OpenStreetMap
-contributors. Layers shown from the private beta.*
+*Map imagery © Esri, Maxar, Earthstar Geographics; labels © CARTO / OpenStreetMap contributors. Layers shown from the current beta.*
 
 ## More from the cockpit
 
@@ -181,88 +499,115 @@ citations, plan a trip, study cards.
 ## What makes it different
 
 ### Local-first, not cloud-first
-Chats, memory, projects, archives and activity logs live on your disk. Phone pairing uses
-your own connection. Cloud AI is optional and uses your own keys.
+Chats, memory, projects, archives and activity logs live on your disk. Phone pairing uses your
+own connection. Cloud AI is optional and uses your own keys.
 
 ### Answers you can check
 The offline library does not just search: it answers from installed archives and cites the
 article. If the installed archive cannot support an answer, it says so instead of guessing.
+Review tools follow the same rule: heuristics are labelled, real slicer/KiCad runs are marked,
+and estimates are never shown as measurements.
 
-### Your phone can approve
-When the desktop asks permission for a sensitive action, the paired phone shows the tool
-call and lets you approve or deny. No vendor push account required while the PWA is open.
+### Your phone can approve — and now do more
+When the desktop asks permission for a sensitive action, the paired phone shows the tool call
+and lets you approve or deny. v0.31 adds PC-quality voice, a safe web reader, curated PC tools
+and streaming chat — still local-first, still honest about what needs the PC awake.
 
 ### Built for inspection
-A profile consent surface ("what Eylon knows about you"), a local activity log and clear
-privacy controls. You can see, edit or forget what it remembers.
+A profile consent surface (“what Eylon knows about you”), a local activity log, a Data Steward
+for storage/memory health, and clear privacy controls. You can see, edit or forget what it
+remembers.
 
 ## What it is not (yet)
 
-- **Not on sale.** The commercial edition is not available; the build and legal paperwork are
-  still being cleaned up.
 - **Not open source.** This repo is a showcase; the app source is private.
 - **Not a cloud service.** There is no account, no subscription and no hosted data store.
-- **Not finished.** Some advanced integrations are being rebuilt. Features shown may change
-  before the beta.
-- **Windows first.** The phone companion is a PWA.
+- **Not on sale.** The commercial edition is not available; the build and legal paperwork are
+  still being cleaned up. The phone apps are a free public beta, not a paid product.
+- **Not finished.** The Windows desktop build is still in private beta; some advanced
+  integrations are being rebuilt. Features shown may change before the commercial release.
+- **Not a fab, broker or print service.** CAD/PCB/Make tools review locally and never order,
+  upload, print or certify; market tools are paper-only; Blue-Team is detection-only.
+- **No physical-phone QA yet.** v0.31 phone QA is browser/Playwright plus desktop phone
+  viewports; real-device testing is pending. **Windows first**; the phone companion is a PWA and
+  a signed Android beta APK.
 
 ## Privacy
 
 - Local-first by default.
-- Bring your own API keys; no keys are included in this repository.
+- Bring your own API keys; no keys are included in this repository or in backups.
 - No ads, no data broker, no vendor cloud account required to start.
-- Local data controls: profile memory, activity log, reset/purge.
+- Local data controls: profile memory, activity log, reset/purge, Data Steward read-only
+  inspection.
+- Phone features call the paired PC; tokens stay in headers, never in URLs/logs/backups; Edge
+  neural voice is the only online TTS and only when explicitly selected.
 
 ## Current status
 
 | Area | State |
 |---|---|
-| Desktop HUD | private beta |
-| Local chat / Ollama | working |
+| iPhone PWA | **public beta — v4.0.0 live** (free, Safari install, no Apple fee) |
+| Android app | **public beta — v0.15.0 signed beta APK live** (free, manual install) |
+| 15-film demo reel | **live** at [eylon-showcase.netlify.app](https://eylon-showcase.netlify.app/#demos) (v0.30 + v0.29) |
+| Theme lab / GitHub Pages | **live** at [godwinkat.github.io/eylon-showcase](https://godwinkat.github.io/eylon-showcase/) |
+| PC desktop HUD (v0.30 + v0.31 phone API) | private beta — not publicly downloadable; waitlist for invites |
+| Local chat / Ollama / BYO keys | working |
 | Offline wiki Q&A + citations | working |
 | Trip / study modes | working |
-| Phone approvals | working |
-| 3D printing pipeline (plate composer + Blender) | working in this beta |
-| Approval-gated autonomy + goals | working in this beta |
-| Privacy/security hardening | working in this beta |
-| Voice engine | working in this beta |
+| CAD / PCB / Make review 2.0 | working in v0.30 |
+| Voice Lab 2.0 + PC-to-phone voice streaming | working in v0.30 / v0.31 |
+| Co-Play & Us 2.0 | working in v0.30 |
+| Memory & Data Steward / Ideas board / Coach plan | working in v0.30 |
+| Performance Center + measured optimization | working in v0.30 |
+| Academy 2.2 (30 lessons) + showcase | working in v0.30 |
+| Backend suite | 3,020 passing / 7 expected guard tests / 4 skipped |
 | Commercial edition | in progress |
-| Public download | not yet |
+| Public PC download | not yet |
 
-## Join the beta
+## Get updates + PC waitlist
 
-The first cohort is invite-only. The waitlist is live now — free to join, no payment:
+The **phone apps are live now** — no waitlist needed for iPhone PWA v4 or Android APK v0.15.
+The founder waitlist is for **PC desktop invites and release updates**: free to join, no
+payment, no spam, leave anytime.
 
-**[Join the founder waitlist →](https://godwinkat.github.io/eylon-showcase/)**
+**[Join the founder waitlist →](https://godwinkat.github.io/eylon-showcase/#join)**
 
-1. Join the waitlist.
-2. Watch for an invite email.
-3. Try it, break it, tell me what is missing.
+1. Try the [iPhone PWA](https://eylon-iphone.netlify.app) or [Android APK](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)
+   and the [15-film reel](https://eylon-showcase.netlify.app/#demos).
+2. Join the waitlist for PC desktop invites.
+3. Tell me what is missing — [Discussions](https://github.com/GodwinKat/eylon-showcase/discussions).
 
 Product invitations are separate from any optional support.
 
 ## Support the build (optional)
 
 Donation links are not live yet. When they are, support will be voluntary and **will not buy
-the product, a licence or early access**. Nothing on this page is a paid offer.
+the product, a licence, early access or the current build**. Nothing on this page is a paid
+offer.
 
 ## Security
 
 - No API keys, `.env` files, personal profiles, chat history or app data are published here.
-- Please do not open a public issue for a security report; use GitHub's **Security →
-  Report a vulnerability** (private advisory).
-- The screenshots are from the current build and use demo/synthetic data where relevant.
+- Please do not open a public issue for a security report; use GitHub's **Security → Report a
+  vulnerability** (private advisory).
+- The screenshots are real UI captures from the QA runs; fixtures, demo records and test
+  phrases are synthetic/demo data, and no real memories, chats, Us records, cases, backups, keys
+  or tokens appear. The Android APK is a signed beta build; the signing key and keystore are not
+  in this repository.
+- App source and binaries remain proprietary; only the showcase text, images and the published
+  phone beta builds are distributed here.
 
 ## Repository contents
 
-```
+```text
 README.md               this page
 SECURITY.md             how to report vulnerabilities
 LICENSE                 showcase content licence
 PUBLISHING.md           how to publish this repo safely
-assets/demo.gif         product tour
+assets/demo.gif         earlier product tour
+assets/eylon-ad.mp4     32-second ad (with poster + preview GIF)
 assets/social-preview.png
-assets/screenshots/     real app screenshots (including printing previews)
+assets/screenshots/     real app captures: v0.30 desktop, v0.31 phones, themes, maps, cockpit
 ```
 
 ## Credits
@@ -279,6 +624,8 @@ assets/screenshots/     real app screenshots (including printing previews)
 
 ## Contact
 
-- [Join the founder waitlist](https://godwinkat.github.io/eylon-showcase/).
+- Try the [iPhone PWA v4](https://eylon-iphone.netlify.app), [Android APK v0.15](https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk)
+  and the [15-film reel](https://eylon-showcase.netlify.app/#demos).
+- [Theme lab / founder waitlist](https://godwinkat.github.io/eylon-showcase/).
 - Use **Discussions** for product questions or feedback.
 - Security reports: GitHub **Security → Report a vulnerability** only.
