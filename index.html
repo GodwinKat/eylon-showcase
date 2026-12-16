@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
-<meta name="description" content="E.Y.L.O.N is a private, local-first AI cockpit for your PC: offline knowledge with citations, local chat, CAD, 3D printing from a sentence, approval-gated automation, security tools and a phone companion. Join the founder waitlist.">
+<meta name="description" content="E.Y.L.O.N is a private, local-first AI cockpit for your PC — and now your phone. Public beta: iPhone PWA v4.0.0, Android APK v0.15.0, 15-film demo reel, CAD/PCB/Make review, Voice Lab, Co-Play &amp; Us and a measured performance pass.">
 <link rel="icon" href="assets/app-icon.png">
-<title>E.Y.L.O.N — private AI cockpit · founder waitlist</title>
+<title>E.Y.L.O.N — private AI cockpit · public beta · iPhone PWA v4 + Android APK v0.15</title>
 <style>
   :root{
     --bg:#05080f;--panel:#0a1220;--panel2:#0d1728;--line:#1b2940;--line2:#2a3b56;
@@ -29,8 +29,8 @@
   .nav img{width:22px;height:22px;image-rendering:pixelated;flex:0 0 22px}
   .brand{color:var(--amber);font-weight:800;letter-spacing:.26em;font-size:13px;text-decoration:none;white-space:nowrap}
   .nav .tag{color:var(--dim);font-size:10px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-  .nav-links{display:flex;gap:18px;margin-left:auto;font-size:12px;color:var(--muted)}
-  .nav-links a{text-decoration:none}
+  .nav-links{display:flex;gap:16px;margin-left:auto;font-size:12px;color:var(--muted)}
+  .nav-links a{text-decoration:none;white-space:nowrap}
   .nav-links a:hover{color:var(--text)}
   .nav .cta{background:rgba(var(--site-accent-rgb),.12);border:1px solid rgba(var(--site-accent-rgb),.5);color:var(--amber2);border-radius:8px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
   .hero{display:grid;grid-template-columns:1.03fr .97fr;gap:44px;align-items:center;padding:64px 0 46px}
@@ -44,6 +44,7 @@
   .button.primary{background:linear-gradient(180deg,var(--site-accent-2),var(--site-accent));color:#1b1203;border-color:var(--site-accent-2);box-shadow:0 10px 30px rgba(var(--site-accent-rgb),.22)}
   .button.ghost{border-color:#2b3d56;color:#d4dfed;background:#0a1321}
   .button.ghost:hover{border-color:#3b5273;color:#fff}
+  .button.small{padding:9px 13px;font-size:10.5px}
   .micro{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;color:var(--dim);font-size:11px}
   .micro span{display:inline-flex;gap:6px;align-items:center}
   .micro i{width:5px;height:5px;border-radius:50%;background:var(--green);font-style:normal}
@@ -56,17 +57,18 @@
   .browser img{display:block;width:100%;height:auto}
   .phone{position:absolute;right:-8px;bottom:-22px;width:196px;border:8px solid #131d2c;border-radius:32px;overflow:hidden;background:#070d17;box-shadow:0 28px 60px rgba(0,0,0,.65),0 0 0 1px #2a3c56;transform:rotate(3deg)}
   .phone img{display:block;width:100%;height:auto}
-  .floatchip{position:absolute;left:-14px;top:28px;background:#0b1422;border:1px solid rgba(61,220,151,.45);color:#b9f5d8;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .floatchip{position:absolute;left:-14px;top:-16px;background:#0b1422;border:1px solid rgba(61,220,151,.45);color:#b9f5d8;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 30px rgba(0,0,0,.4)}
   .floatchip strong{display:block;color:var(--green);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
   .ribbon{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:14px 0;color:var(--dim);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
   .ribbon b{color:#a7b7cc;font-weight:600}
 
   section{padding:54px 0}
-  .section-head{max-width:720px;margin-bottom:24px}
+  .section-head{max-width:820px;margin-bottom:24px}
   .section-head .kicker{color:var(--amber);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
   h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em;line-height:1.12;margin:8px 0 8px;font-weight:750}
   h3{font-size:14px;margin:0 0 4px}
   .section-head p{color:var(--muted);font-size:14px;margin:0}
+  .section-head p strong{color:#c7d5e8;font-weight:600}
 
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .gallery.themes{grid-template-columns:repeat(4,1fr);gap:12px}
@@ -84,23 +86,68 @@
   .shot .txt{padding:11px 13px 13px}
   .shot .txt b{display:block;font-size:12px;color:#e3ecf8}
   .shot .txt span{display:block;font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.45}
-  .shot .tag{position:absolute;left:9px;top:9px;background:rgba(5,8,15,.75);border:1px solid #2a3b50;border-radius:5px;padding:3px 6px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#9db0c7;backdrop-filter:blur(5px)}
+  .shot .tag{position:absolute;left:9px;top:9px;background:rgba(5,8,15,.75);border:1px solid #2a3b50;border-radius:5px;padding:3px 6px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#9db0c7;backdrop-filter:blur(5px);z-index:2}
   .shot.wide{grid-column:span 2}
   .shot.wide .img{aspect-ratio:1.32/1}
   .lightbox{position:fixed;inset:0;background:rgba(2,5,10,.93);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
   .lightbox.open{display:flex}
   .lightbox .inner{max-width:min(94vw,1400px);max-height:92vh;position:relative}
-  .lightbox img{max-width:100%;max-height:88vh;border:1px solid #2b3d55;border-radius:10px;box-shadow:0 40px 100px rgba(0,0,0,.7);display:block}
+  .lightbox img{max-width:100%;max-height:88vh;border:1px solid #2b3d55;border-radius:10px;box-shadow:0 40px 100px rgba(0,0,0,.7);display:block;margin:0 auto}
   .lightbox .cap{color:#9fb0c6;font-size:11px;margin-top:8px;text-align:center}
   .lightbox .close{position:absolute;right:-6px;top:-34px;background:#0b1422;border:1px solid #2b3d55;color:#dbe6f4;width:28px;height:28px;border-radius:8px;font-size:15px;cursor:pointer}
   .hint{color:#5b6c83;font-size:10px;margin-top:9px}
+  .hint a{color:#8194ab;text-decoration:none}.hint a:hover{color:var(--text);text-decoration:underline}
+
+  /* v0.30 desktop captures: 2-up, full 16:10 frame, no crop */
+  .gallery.desktop{grid-template-columns:repeat(2,1fr);gap:14px}
+  .gallery.desktop .shot .img{aspect-ratio:16/10}
+  .gallery.desktop .shot.banner{grid-column:span 2}
+  .gallery.desktop .shot.banner .img{aspect-ratio:3.6/1}
+  .gallery.desktop .shot.banner .txt{max-width:760px}
+  /* v0.31 phone captures: 4-up portrait, no crop */
+  .gallery.phones{grid-template-columns:repeat(4,1fr);gap:12px}
+  .gallery.phones .shot .img{aspect-ratio:9/19.4}
+  .gallery.phones .shot .img img{object-fit:cover;object-position:top}
+  .gallery.phones .shot .txt b{font-size:12px}
+  .gallery.phones .shot .txt span{font-size:10.5px}
+  .gallery.phones .shot .tag{font-size:7.5px}
+  .gallery.phones .shot .ptag{display:block;font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
 
   .split{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .feature{background:linear-gradient(180deg,#0d1728,#0a1220);border:1px solid var(--line);border-radius:13px;padding:18px}
   .feature .icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--site-accent-rgb),.1);border:1px solid rgba(var(--site-accent-rgb),.35);color:var(--amber);font-size:14px;margin-bottom:11px}
   .feature b{display:block;font-size:13px;margin-bottom:4px}
   .feature p{margin:0;color:var(--muted);font-size:11.5px}
+  .feature p + p{margin-top:7px}
   .feature .proof{display:inline-block;margin-top:10px;color:#6f8198;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* CTA / download cards */
+  .getgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .getcard{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#0e182a,#0a1220);border:1px solid var(--line);border-radius:15px;padding:20px}
+  .getcard.featured{border-color:rgba(var(--site-accent-rgb),.5);box-shadow:0 22px 60px rgba(0,0,0,.3)}
+  .getcard .gkick{color:var(--amber);font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+  .getcard h3{font-size:17px;letter-spacing:-.01em;margin:0 0 6px}
+  .getcard p{color:var(--muted);font-size:11.5px;margin:0 0 10px}
+  .getcard p strong{color:#c9d6e6;font-weight:600}
+  .getcard ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:11px;color:#b9c8db}
+  .getcard li{display:flex;gap:7px}
+  .getcard li i{color:var(--green);font-style:normal}
+  .getcard .go{margin-top:auto}
+  .getcard .button{width:100%}
+  .hashbox{margin-top:14px;border:1px solid var(--line);background:#070d17;border-radius:12px;padding:13px 15px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;color:#93a5ba;line-height:1.7;word-break:break-all}
+  .hashbox b{color:#c9d6e6;font-weight:700}
+  .hashbox .sha{color:var(--amber2)}
+  .callout{border:1px solid #3b2f17;background:rgba(var(--site-accent-rgb),.06);color:#d8c79e;border-radius:12px;padding:13px 15px;font-size:11.5px;margin-top:16px;line-height:1.6}
+  .callout b{color:#f0d8a6}
+  .callout.green{border-color:rgba(61,220,151,.28);background:rgba(61,220,151,.05);color:#9db7b0}
+  .callout.green b{color:#c9f6e3}
+  .quickjump{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .quickcard{display:flex;flex-direction:column;gap:4px;text-align:left;background:linear-gradient(180deg,#0d1728,#0a1220);border:1px solid var(--line);border-radius:13px;padding:16px 18px;text-decoration:none;color:inherit;transition:border-color .2s ease,transform .2s ease}
+  .quickcard:hover{border-color:#3d5675;transform:translateY(-2px)}
+  .quickcard .qk{color:var(--amber);font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .quickcard b{font-size:15px;letter-spacing:-.01em}
+  .quickcard span{color:var(--muted);font-size:11.5px}
+  .quickcard em{color:var(--green);font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
 
   .more{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -150,22 +197,40 @@
   .foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:20px 0 34px;color:#5e7088;font-size:10px}
   .foot a{color:#8194ab;text-decoration:none}.foot a:hover{color:var(--text)}
 
+  @media(max-width:1120px){.nav-links{gap:12px}.nav .tag{display:none}}
   @media(max-width:980px){
     .hero{grid-template-columns:1fr;gap:34px;padding-top:44px}.hero-visual{min-height:0;max-width:720px}
     .phone{width:150px;right:0;bottom:-14px}.floatchip{left:0}
     .gallery{grid-template-columns:1fr 1fr}.shot.wide{grid-column:span 2}.split{grid-template-columns:1fr}.more{grid-template-columns:1fr}.privacy-grid{grid-template-columns:1fr}.who{grid-template-columns:1fr}.join{grid-template-columns:1fr}.nav-links{display:none}
     .gallery.themes{grid-template-columns:1fr 1fr}.gallery.maps{grid-template-columns:1fr}
+    .gallery.desktop{grid-template-columns:1fr 1fr}
+    .gallery.phones{grid-template-columns:repeat(2,1fr)}
+    .getgrid{grid-template-columns:1fr}
+    .quickjump{grid-template-columns:1fr}
     .ribbon{justify-content:flex-start;gap:10px 16px}
   }
   @media(max-width:560px){
-    .wrap{padding:0 16px}.gallery{grid-template-columns:1fr}.shot.wide{grid-column:span 1}.checks{grid-template-columns:1fr}.browser{transform:none}.phone{position:relative;width:180px;margin:-10px 0 0 auto;right:0;bottom:0}.hero-visual{padding-bottom:8px}.nav .tag{display:none}.nav .cta{padding:7px 9px}.shot .img{aspect-ratio:1.35/1}.gallery.themes{grid-template-columns:1fr}
+    .wrap{padding:0 16px}.gallery{grid-template-columns:1fr}.shot.wide{grid-column:span 1}.checks{grid-template-columns:1fr}.browser{transform:none}.phone{position:relative;width:180px;margin:-10px 0 0 auto;right:0;bottom:0}.hero-visual{padding-bottom:8px}.nav .cta{padding:7px 9px}.shot .img{aspect-ratio:1.35/1}
+    .gallery.themes{grid-template-columns:1fr}
+    .gallery.desktop{grid-template-columns:1fr}
+    .gallery.desktop .shot.banner{grid-column:span 1}
+    .gallery.desktop .shot.banner .img{aspect-ratio:3.6/1}
+    .gallery.phones{grid-template-columns:repeat(2,1fr);gap:10px}
+    .gallery.phones .shot .img{aspect-ratio:9/19.4}
+    .gallery.phones .shot .txt{padding:9px 9px 11px}
+    .gallery.phones .shot .txt b{font-size:11px}
+    .gallery.phones .shot .txt span{font-size:9.5px}
   }
 </style>
 <link rel="stylesheet" href="site-theme.css">
-<meta property="og:title" content="E.Y.L.O.N — a private AI cockpit for your PC">
-<meta property="og:description" content="Local chat, offline knowledge with citations, a 3D world map, 3D printing from a sentence, and approval-gated automation. Private beta — join the waitlist.">
+<meta property="og:title" content="E.Y.L.O.N — v0.31 Phone Upgrade + v0.30 Craft & Speed">
+<meta property="og:description" content="Public beta: iPhone PWA v4.0.0, Android APK v0.15.0, 15-film demo reel. A local-first AI cockpit with CAD/PCB/Make review, Voice Lab, Co-Play &amp; Us and a phone companion.">
 <meta property="og:image" content="https://godwinkat.github.io/eylon-showcase/assets/social-preview.png">
+<meta property="og:url" content="https://godwinkat.github.io/eylon-showcase/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="E.Y.L.O.N — v0.31 Phone Upgrade + v0.30 Craft & Speed">
+<meta name="twitter:description" content="Public beta: iPhone PWA v4.0.0, Android APK v0.15.0 and a 15-film demo reel. Local-first AI cockpit for your PC and your phone.">
+<meta name="twitter:image" content="https://godwinkat.github.io/eylon-showcase/assets/social-preview.png">
 </head>
 <body>
 
@@ -173,61 +238,64 @@
   <nav class="nav" aria-label="Main">
     <img src="assets/mascot-cat.png" alt="">
     <a class="brand" href="#">E.Y.L.O.N</a>
-    <span class="tag">PRIVATE AI COCKPIT</span>
+    <span class="tag">PUBLIC BETA</span>
     <div class="nav-links">
       <a href="#film">Ad</a>
-      <a href="#new">New</a>
-      <a href="#interface">Interface</a>
-      <a href="#see">See it</a>
-      <a href="#features">Features</a>
+      <a href="#whatsnew">What's new</a>
+      <a href="#phone">Phone</a>
+      <a href="#craft">Craft &amp; Speed</a>
+      <a href="#reel">Reel</a>
+      <a href="#interface">Cockpit</a>
       <a href="#themes">Themes</a>
       <a href="#map">3D map</a>
       <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="cta" href="#join">Join waitlist</a>
+    <a class="cta" href="#get">Get the apps</a>
   </nav>
 
   <header class="hero">
     <div>
-      <div class="eyebrow">Private beta · December update · founder invites</div>
+      <div class="eyebrow">Public beta · 16 December 2026 · v0.31 Phone Upgrade + v0.30 Craft &amp; Speed</div>
       <h1>Your computer,<br>finally <span>smart.</span><br>No cloud required.</h1>
-      <p class="lede">E.Y.L.O.N is a private AI cockpit for people who actually use their machine. <strong>Local chat, offline knowledge that answers with citations, CAD, security tools and a phone companion</strong> — one place, on your PC.</p>
+      <p class="lede">E.Y.L.O.N is a private AI cockpit for people who actually use their machine. <strong>The phone apps are live: iPhone PWA v4.0.0 and Android v0.15.0</strong> bring PC-quality voices, safe web search &amp; reader and curated PC tools — on top of <strong>CAD / PCB / Make review, Voice Lab, Co-Play &amp; Us and a measured performance pass</strong> on your PC.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#join">Join the founder waitlist →</a>
-        <a class="button ghost" href="#see">See the cockpit ↓</a>
+        <a class="button primary" href="https://eylon-iphone.netlify.app" target="_blank" rel="noopener">Try iPhone PWA v4 →</a>
+        <a class="button ghost" href="https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk" target="_blank" rel="noopener">Get Android APK v0.15 ↓</a>
+        <a class="button ghost" href="https://eylon-showcase.netlify.app/#demos" target="_blank" rel="noopener">Watch the 15-film reel ↗</a>
       </div>
       <div class="micro">
-        <span><i></i> No payment now</span>
-        <span><i></i> Windows desktop + phone PWA</span>
-        <span><i></i> No spam, leave anytime</span>
+        <span><i></i> Free public beta · no signup</span>
+        <span><i></i> iPhone PWA + signed Android beta</span>
+        <span><i></i> PC desktop in private beta</span>
+        <span><i></i> Your keys stay yours</span>
       </div>
     </div>
 
-    <div class="hero-visual" aria-label="E.Y.L.O.N app screenshot">
+    <div class="hero-visual" aria-label="E.Y.L.O.N app screenshots">
       <div class="browser">
-        <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">offline library / ask this library</span></div>
-        <img src="screenshots/waitlist-wiki-answer.png" alt="E.Y.L.O.N offline library answering a question with numbered Wikipedia citations" />
+        <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">CAD Studio 2.0 // design review — sample bracket 88/B</span></div>
+        <img src="screenshots/v030-cad-review.jpg" alt="E.Y.L.O.N CAD Studio 2.0 design review for the sample bracket, scoring 88/B" />
       </div>
-      <div class="floatchip"><strong>Sources included</strong>Every answer cites the archive.</div>
-      <div class="phone"><img src="screenshots/waitlist-phone.png" alt="Phone companion showing an approval request from Eylon" /></div>
+      <div class="floatchip"><strong>v0.30 + v0.31</strong>Review on PC. Voices &amp; tools on your phone.</div>
+      <div class="phone"><img src="screenshots/v031-iphone-voice-studio.jpg" alt="iPhone PWA v4 Voice Studio with 26 PC voices loaded" /></div>
     </div>
   </header>
 </div>
 
 <div class="ribbon">
-  <span><b>LOCAL-FIRST</b></span>
-  <span><b>OFFLINE KNOWLEDGE</b> · 3,600+ titles</span>
-  <span><b>BYO KEYS</b> · or local models</span>
-  <span><b>WINDOWS</b> + phone companion</span>
+  <span><b>PUBLIC BETA</b></span>
+  <span><b>iPHONE PWA v4</b> + <b>ANDROID APK v0.15</b></span>
+  <span><b>15-FILM REEL</b> · v0.30 + v0.29</span>
+  <span><b>LOCAL-FIRST</b> · BYO KEYS</span>
 </div>
 
 <div class="wrap">
   <div class="site-stats">
-    <div><b data-count="3600" data-suffix="+">3,600+</b><span>offline titles</span></div>
-    <div><b data-count="13">13</b><span>HUD styles</span></div>
-    <div><b>0</b><span>cloud accounts for local</span></div>
-    <div><b>1</b><span>PC · your data</span></div>
+    <div><b data-count="15">15</b><span>demo films</span></div>
+    <div><b data-count="30">30</b><span>Academy lessons</span></div>
+    <div><b data-count="42">42</b><span>PC actions on phones</span></div>
+    <div><b data-count="3020">3,020</b><span>backend tests passing</span></div>
   </div>
 </div>
 
@@ -245,63 +313,296 @@
         Your browser does not support the E.Y.L.O.N ad video.
       </video>
     </div>
-    <div class="film-meta"><span><b>32s</b> // 1080p // music only</span><a href="assets/eylon-ad.mp4" target="_blank" rel="noopener">↗ Open MP4</a></div>
+    <div class="film-meta"><span><b>32s</b> // 1080p // music only</span><a href="assets/eylon-ad.mp4" target="_blank" rel="noopener">↗ Open MP4</a> · <a href="https://eylon-showcase.netlify.app/#demos" target="_blank" rel="noopener">▶ 15-film reel</a></div>
   </section>
 
-  <section id="new">
+  <section id="whatsnew">
     <div class="section-head">
-      <div class="kicker">Shipped this cycle · private beta</div>
-      <h2>What's new.</h2>
-      <p>Printing that starts from a sentence, automation you can undo, and privacy controls that are enforced in code rather than promised in a policy.</p>
+      <div class="kicker">Shipped 16 December 2026 · public beta</div>
+      <h2>Two releases. One upgrade.</h2>
+      <p><strong>v0.31 “Phone Upgrade”</strong> brings the PC to iPhone and Android;
+        <strong>v0.30 “Craft &amp; Speed”</strong> turns the PC cockpit into a review desk, a voice lab,
+        a co-play planner, a local-data steward and a performance center. v0.31 added <strong>no new demo
+        films</strong> — the 15-film reel is the v0.30 + v0.29 story.</p>
     </div>
-    <div class="gallery">
-      <button class="shot wide" data-full="screenshots/feature-terrain.png" data-cap="A terrain generated by Eylon in Blender, exported as a solid printable STL.">
-        <div class="img"><span class="tag">3D printing</span><img src="screenshots/feature-terrain.png" alt="Printable mountain terrain generated in Blender" loading="lazy"></div>
-        <div class="txt"><b>Ask for an object, get a printable file.</b><span>"Make me a mountain terrain for my shelf" generates the mesh, renders a preview, composes the plate and slices it locally. No cloud render farm.</span></div>
-      </button>
-      <button class="shot wide" data-full="screenshots/feature-plate.png" data-cap="Plate composer: two parts, one print bed, rotation to fit, real slicer handoff.">
-        <div class="img"><span class="tag">Print prep</span><img src="screenshots/feature-plate.png" alt="Two terrain parts composed on one print bed" loading="lazy"></div>
-        <div class="txt"><b>One plate, not one part at a time.</b><span>Packs multiple parts on one bed, rotates parts that would not fit, reports what is left over, then hands the plate to the slicer. The example above sliced to 2h 02m · 52.5 g · 99 layers.</span></div>
-      </button>
+    <div class="quickjump">
+      <a class="quickcard" href="#phone">
+        <span class="qk">v0.31 · Phone Upgrade</span>
+        <b>Your PC, in your pocket.</b>
+        <span>iPhone PWA v4.0.0 + Android v0.15.0: PC-quality voices, safe Web/Reader, PC Tools hub, streaming chat.</span>
+        <em>Jump to phones ↓</em>
+      </a>
+      <a class="quickcard" href="#craft">
+        <span class="qk">v0.30 · Craft &amp; Speed</span>
+        <b>Review before you make. Measure before you claim.</b>
+        <span>CAD/PCB/Make 2.0, Voice Lab 2.0, Co-Play &amp; Us 2.0, Data Steward, Ideas &amp; Coach 2.0, Performance Center.</span>
+        <em>Jump to the PC upgrade ↓</em>
+      </a>
     </div>
+  </section>
+
+  <section id="phone">
+    <div class="section-head">
+      <div class="kicker">v0.31 · Phone Upgrade</div>
+      <h2>Your PC, in your pocket.</h2>
+      <p>iPhone PWA <strong>v4.0.0</strong> and Android <strong>v0.15.0</strong> now use the PC's real voice
+        pipeline, a safe web reader, a curated PC tools hub and streaming chat. Phone captures below are real
+        UI captures with temp/synthetic demo data; no real memories, Us records, keys or tokens appear. The
+        PC-brain socket remains Android-only; the PC Gemini browser agent is not exposed to phones.</p>
+    </div>
+    <div class="hero-actions" style="margin:-6px 0 22px">
+      <a class="button primary" href="https://eylon-iphone.netlify.app" target="_blank" rel="noopener">Try iPhone PWA v4 →</a>
+      <a class="button ghost" href="https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk" target="_blank" rel="noopener">Get Android APK v0.15 ↓</a>
+      <a class="button ghost" href="https://eylon-showcase.netlify.app/phone-upgrade.md" target="_blank" rel="noopener">Phone upgrade notes ↗</a>
+    </div>
+
     <div class="split">
-      <div class="feature"><div class="icon">*</div><b>Autonomy with a budget</b><p>A night shift can prepare a plan or a terrain study while you sleep - one action at a time, inside a daily budget, with an undo id in the morning brief. Nothing irreversible happens on its own.</p><span class="proof">Observe / suggest / prepare</span></div>
-      <div class="feature"><div class="icon">*</div><b>Goals that come from you</b><p>Say "I need to fix the printer" in chat and Eylon offers it as a goal. Keep it and it joins the Mind panel; dismiss it and it is gone. You never get goals invented on your behalf.</p><span class="proof">Accept or dismiss</span></div>
-      <div class="feature"><div class="icon">*</div><b>Privacy enforced in code</b><p>The local API listens on loopback only unless you opt into phone access. Model traffic is checked against a fixed destination allowlist. Sensitive stores are DPAPI-encrypted, screenshots age out, and the release checker refuses a package that still carries private config or data.</p><span class="proof">Loopback by default</span></div>
-      <div class="feature"><div class="icon">*</div><b>A voice that performs</b><p>Local Kokoro speech with expression-aware pacing, breath handling, loudness normalisation and per-persona delivery that learns from your feedback. Offline, on your GPU.</p><span class="proof">Local neural speech</span></div>
+      <div class="feature"><div class="icon">♪</div><b>Voices as good as the PC</b><p>Phones call the PC's actual voice pipeline: delivery shaping, persona/style, lexicon, and the PC's effective rate/pitch <strong>including overclock ≈ 1.4948 / 1.1286</strong>. GPT-SoVITS, SAPI, Kokoro/Piper, Voice Lab profiles and opt-in Edge Cantonese — with previews and native fallback.</p><span class="proof">Streamed sentence chunks · prefetch · Sin-ji / native TTS fallback</span></div>
+      <div class="feature"><div class="icon">⌕</div><b>Real web on your phone</b><p>Search via the PC (DuckDuckGo → Bing RSS → Wikipedia) and read it in a safe Reader: public http(s) only, redirect hops validated, plain text, size/time caps. Open in browser, copy/share, Ask Eylon, save to Memory.</p><span class="proof">Search + reader + open — no browser agent</span></div>
+      <div class="feature"><div class="icon">⌘</div><b>PC Tools hub</b><p><strong>42 curated PC actions</strong> (allowlist only), an offline 10-tool toolbox, read-only PC Memory/Data, Ideas board, Coach plans, Voice Lab, Fab review jobs + packs, and a searchable read-only <strong>556-tool catalog</strong>.</p><span class="proof">Nothing prints, orders, trades or touches keys</span></div>
+      <div class="feature"><div class="icon">◈</div><b>iPhone PWA v4.0.0</b><p>SSE streaming chat with Stop and linkified URLs; refreshed visual system; Voice Studio, Web/Reader and Tools; <strong>service worker v8</strong> (app shell only); <strong>Learn 12</strong> lessons; 3 locales; backup excludes tokens.</p><span class="proof">Safari → Add to Home Screen · no Apple fee</span></div>
+      <div class="feature"><div class="icon">▤</div><b>Android v0.15.0</b><p>Native TTS plugin upgraded to language / rate / pitch / voice with a <code>zh-HK</code> guard; Voice Studio with PC stream + fallback; Web; PC Tools hub; 4 themes; reduced motion; 44 px targets; <strong>Learn 13</strong> lessons.</p><span class="proof">Signed beta APK · 7,075,931 B</span></div>
+      <div class="feature"><div class="icon">!</div><b>What's not here (honest)</b><p>No new demo films for v0.31. PC features need the PC awake, paired and reachable. Pro surfaces are read-only on phones. Edge Cantonese needs internet and is opt-in. iPhone's full PC-brain socket is a v0.32 follow-up. Physical-device QA is pending.</p><span class="proof">Local-first, with honest limits</span></div>
+    </div>
+
+    <div class="gallery phones" style="margin-top:22px">
+      <button class="shot" data-full="screenshots/v031-iphone-voice-studio.jpg" data-cap="iPhone PWA v4 Voice Studio — 26 PC voices loaded live, overclock note, per-voice preview and Sin-ji fallback.">
+        <div class="img"><img src="screenshots/v031-iphone-voice-studio.jpg" alt="iPhone PWA v4 Voice Studio with 26 PC voices loaded" loading="lazy"></div>
+        <div class="txt"><span class="ptag">iPhone v4 · Voice Studio</span><b>Voices as good as the PC</b><span>26 PC voices loaded live, the overclock note in plain language, per-voice preview and the honest Sin-ji fallback.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v031-iphone-chat.jpg" data-cap="iPhone PWA v4 streaming chat reply with a linkified URL and copy / remember / share / retry / read-aloud actions.">
+        <div class="img"><img src="screenshots/v031-iphone-chat.jpg" alt="iPhone PWA v4 streaming chat reply with a linkified URL and actions" loading="lazy"></div>
+        <div class="txt"><span class="ptag">iPhone v4 · Streaming chat</span><b>Streaming chat</b><span>SSE deltas render as they arrive, links are tappable, and copy / remember / share / retry / read-aloud stay one tap away.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v031-iphone-web.jpg" data-cap="iPhone PWA v4 Web search results: PC-backed results with Read, open, bookmark and Ask Eylon; the safe Reader returns plain text.">
+        <div class="img"><img src="screenshots/v031-iphone-web.jpg" alt="iPhone PWA v4 Web search results with safe reader actions" loading="lazy"></div>
+        <div class="txt"><span class="ptag">iPhone v4 · Web &amp; Reader</span><b>Search → read → ask → save</b><span>PC-backed results with Read, open, bookmark and “Ask Eylon”; the safe Reader returns plain text.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v031-iphone-tools.jpg" data-cap="iPhone PWA v4 Tools hub: offline toolbox, PC Actions and read-only PC data cards.">
+        <div class="img"><img src="screenshots/v031-iphone-tools.jpg" alt="iPhone PWA v4 Tools hub with offline toolbox and read-only PC cards" loading="lazy"></div>
+        <div class="txt"><span class="ptag">iPhone v4 · Tools hub</span><b>PC tools + offline toolbox</b><span>Curated PC actions, read-only PC data cards and a calculator that never leaves the phone.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v031-android-voice-studio.jpg" data-cap="Android v0.15 Voice Studio: PC profiles with effective rate/pitch, Edge online labels and native TTS fallback.">
+        <div class="img"><img src="screenshots/v031-android-voice-studio.jpg" alt="Android v0.15 Voice Studio showing PC profiles with effective rate and pitch" loading="lazy"></div>
+        <div class="txt"><span class="ptag">Android v0.15 · Voice Studio</span><b>PC-effective values, per-voice preview</b><span>GPT-SoVITS, SAPI, Kokoro/Piper, Voice Lab and opt-in Edge profiles, with native TTS fallback.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v031-android-web.jpg" data-cap="Android v0.15 Web: PC-powered search results with Read here, Ask in chat, share, copy and open; history stays on the phone.">
+        <div class="img"><img src="screenshots/v031-android-web.jpg" alt="Android v0.15 Web search with PC-powered results" loading="lazy"></div>
+        <div class="txt"><span class="ptag">Android v0.15 · Web</span><b>Real search results, safe Reader</b><span>DuckDuckGo/Bing/Wikipedia via the PC; Read here, Ask in chat, share, copy, open; history stays on the phone.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v031-android-pc-tools.jpg" data-cap="Android v0.15 PC Tools hub: Actions, Memory &amp; Data, Ideas, Coach and other read-only PC cards.">
+        <div class="img"><img src="screenshots/v031-android-pc-tools.jpg" alt="Android v0.15 PC Tools hub with read-only Ideas board" loading="lazy"></div>
+        <div class="txt"><span class="ptag">Android v0.15 · PC Tools</span><b>Read-only PC data</b><span>Actions, Memory &amp; Data, Ideas, Coach and more — the phone never writes keys, config, caches, trades, cases or fab state.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v031-android-toolbox.jpg" data-cap="Android v0.15 Toolbox hub linking Voice Studio, Web, PC Tools and Learn 13.">
+        <div class="img"><img src="screenshots/v031-android-toolbox.jpg" alt="Android v0.15 Toolbox hub linking Voice Studio, Web, PC Tools and Learn" loading="lazy"></div>
+        <div class="txt"><span class="ptag">Android v0.15 · Toolbox hub</span><b>One hub for the new tools</b><span>Voice Studio, Web, PC Tools and Learn 13 in one place — plus the offline toolbox that needs no PC.</span></div>
+      </button>
+    </div>
+    <div class="hint">Real UI captures of iPhone PWA v4.0.0 (shown in its Traditional Chinese <code>zh-HK</code> locale — one of three shipped languages) and Android v0.15.0. QA/temp stores and synthetic demo data; Android QA uses browser capture, not a hardware device.</div>
+
+    <div class="callout">
+      <b>Honest limits (v0.31):</b> PC features need the PC awake, paired and reachable; read-only Pro surfaces on
+      phones; Edge Cantonese is online, opt-in and labelled; iPhone's full PC-brain socket (556-tool execution) and
+      the Gemini browser agent are not in v0.31; the Reader is text-only with 4 redirect hops and size/time caps;
+      physical iPhone/Android hardware testing is device-pending. Tester's own AI provider key stays on the
+      device; backups exclude secrets. No Apple fee, no App Store submission; the APK is a signed beta install.
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="section-head">
+      <div class="kicker">v0.30 · Craft &amp; Speed · the PC upgrade</div>
+      <h2>Review before you make. Measure before you claim.</h2>
+      <p>v0.30 turns the PC cockpit into a review desk, a voice lab, a co-play planner, a local-data steward
+        and a performance center — and cuts the boot graph from 34 eager JS chunks to 4. Every review surface is
+        deterministic and local; heuristics are labelled, and nothing is ordered, printed, uploaded or certified.</p>
+    </div>
+
+    <div class="split">
+      <div class="feature"><div class="icon">◈</div><b>Fabrication Suite 2.0</b><p><strong>CAD Studio 2.0</strong> adds mesh/DFM review, mass &amp; cost, an A3 engineering drawing and an export pack. <strong>PCB Studio 2.0</strong> adds real KiCad DRC where installed, stackup, BOM, pick &amp; place, Gerber pack and panelisation. <strong>Make Studio 2.0</strong> adds preflight, G-code safety review, auto-pack and print packs.</p><span class="proof">Review / drawing / export · estimate vs real slice</span></div>
+      <div class="feature"><div class="icon">♪</div><b>Voice Lab 2.0</b><p>Blind A/B/C/D auditions, 1–5 ratings before reveal, local TTS → local Whisper clarity (WER, accuracy, WPM, latency), profiles, pronunciation lexicon, leaderboard/history and diagnostics. Local only; no cloud TTS, no mocks.</p><span class="proof">Real SAPI + local Whisper · subjective ratings labelled</span></div>
+      <div class="feature"><div class="icon">◎</div><b>Co-Play &amp; Us 2.0</b><p>Tonight's plan → shared queue → rituals &amp; honest streaks → template recap → Us Book (MD/JSON/HTML). Plans are prompts, not scripts; recaps are compiled from what you recorded — no AI-invented memories.</p><span class="proof">No background notifications · nothing leaves the PC</span></div>
+      <div class="feature"><div class="icon">▤</div><b>Memory &amp; Data 2.0</b><p>A new Data Steward: measured storage map, read-only memory health (duplicates, stale, short, pinned), non-destructive flags in an overlay, backup verify, digest export and allowlisted cache preview → confirm → clean. Memory is never auto-deleted.</p><span class="proof">Flags never edit memory · only safe caches cleanable</span></div>
+      <div class="feature"><div class="icon">◇</div><b>Ideas 2.0 &amp; Coach 2.0</b><p>An Ideas validation board with deterministic scores, assumptions, evidence and next experiments; and a Coach Study Plan window with 7 tracks / 30 milestones linked to Academy lessons, self-reported practice and honest streaks. Scores are opinions, not evidence.</p><span class="proof">Local heuristics · self-reported practice</span></div>
+      <div class="feature"><div class="icon">⚡</div><b>Performance Center</b><p>Boot graph <strong>34 → 4</strong> eager JS chunks; raw <strong>−30.8 %</strong>, gzip wire <strong>−34.0 %</strong>, brotli <strong>−39.1 %</strong>; backend gzip (−52…−78 % wire on hot reads); short-TTL caches with live invalidation; showcase first viewport 8 → 2 posters. Boot-to-FAB unchanged — not claimed.</p><span class="proof">Measured on this machine · baseline recorded</span></div>
+    </div>
+
+    <div class="gallery desktop" style="margin-top:22px">
+      <button class="shot" data-full="screenshots/v030-cad-review.jpg" data-cap="CAD Studio 2.0 review deck: mesh checks, mass &amp; cost matrix, DFM findings and score/grade — synthetic bracket fixture scores 88/B.">
+        <div class="img"><span class="tag">CAD · Review</span><img src="screenshots/v030-cad-review.jpg" alt="CAD Studio 2.0 design review dashboard for the sample bracket" loading="lazy"></div>
+        <div class="txt"><b>CAD Studio 2.0 — review before you make</b><span>Mesh checks, mass &amp; material cost, DFM findings and a score/grade. The synthetic bracket fixture scores 88/B with an 11.3 % overhang area warning. Heuristics, not FEA or certification.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-cad-drawing.jpg" data-cap="CAD Studio 2.0 A3 engineering drawing: third-angle views, isometric HLR, dimensions, title block and 'not for manufacture without review' watermark.">
+        <div class="img"><span class="tag">CAD · Drawing</span><img src="screenshots/v030-cad-drawing.jpg" alt="CAD Studio 2.0 A3 engineering drawing sheet with title block and watermark" loading="lazy"></div>
+        <div class="txt"><b>A3 engineering drawing, watermarked</b><span>Third-angle front/top/right views, isometric HLR, nominal dimensions, title block and export to SVG/PDF/DXF. “Not for manufacture without review.”</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-pcb-review.jpg" data-cap="PCB Studio 2.0 design review for the smartwatch fixture: 100/A, real KiCad DRC clean, checks grouped by category.">
+        <div class="img"><span class="tag">PCB · Review</span><img src="screenshots/v030-pcb-review.jpg" alt="PCB Studio 2.0 design review overview for the smartwatch board" loading="lazy"></div>
+        <div class="txt"><b>PCB Studio 2.0 — score, then dig in</b><span>The synthetic smartwatch fixture scores 100/A with real KiCad DRC clean. Checks are grouped by Electrical / Geometry / Manufacturing / BOM; readiness is not a fab sign-off.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-pcb-stackup.jpg" data-cap="PCB Studio 2.0 2-layer stackup estimate and controlled-impedance microstrip heuristic (49.3 Ω for a 50 Ω target).">
+        <div class="img"><span class="tag">PCB · Stackup</span><img src="screenshots/v030-pcb-stackup.jpg" alt="PCB Studio 2.0 2-layer stackup table with controlled-impedance microstrip estimate" loading="lazy"></div>
+        <div class="txt"><b>Stackup &amp; microstrip estimate</b><span>2L/4L layer table, controlled-impedance heuristic (49.3 Ω for a 50 Ω target at 0.3 mm trace) and ampacity reference — with explicit assumptions and a “not a fab-controlled stackup” warning.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-pcb-bom.jpg" data-cap="PCB Studio 2.0 grouped BOM: 10 lines / 11 parts / $7.07 estimate for the smartwatch fixture, with cost overrides and CSV export.">
+        <div class="img"><span class="tag">PCB · BOM</span><img src="screenshots/v030-pcb-bom.jpg" alt="PCB Studio 2.0 grouped BOM with cost overrides" loading="lazy"></div>
+        <div class="txt"><b>Grouped BOM, a working estimate — not a quote</b><span>10 lines / 11 parts / $7.07 for the smartwatch fixture. Edit unit-cost overrides, download CSV; assembly, test, shipping and taxes excluded.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-make-preflight.jpg" data-cap="Make Studio 2.0 preflight for the sample terrain: 100/A, mesh &amp; bed checks, estimate, G-code safety and auto-pack.">
+        <div class="img"><span class="tag">Make · Preflight</span><img src="screenshots/v030-make-preflight.jpg" alt="Make Studio 2.0 preflight for the sample terrain showing 100/A and G-code safety" loading="lazy"></div>
+        <div class="txt"><b>Make Studio 2.0 — preflight before the printer</b><span>The synthetic sample_terrain scores 100/A: watertight, 1,696 triangles, 8.9 g / $0.18 estimate, G-code safety review and auto-pack — labelled ESTIMATE until a real slicer runs.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-voice-lab-audition.jpg" data-cap="Voice Lab 2.0 blind audition revealed: Windows SAPI Zira vs David, ratings and notes compared side by side.">
+        <div class="img"><span class="tag">Voice Lab · Audition</span><img src="screenshots/v030-voice-lab-audition.jpg" alt="Voice Lab 2.0 audition results comparing Windows SAPI Zira and David with ratings" loading="lazy"></div>
+        <div class="txt"><b>Blind audition, then reveal</b><span>Windows SAPI Zira vs David on identical text; 1–5 ratings and notes entered before identities were revealed, then compared side by side. Ratings are subjective; small-sample.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-voice-lab-clarity.jpg" data-cap="Voice Lab 2.0 clarity test through local Whisper: WER 0.0 %, 100 % word accuracy, 9/9 words, 162.2 WPM.">
+        <div class="img"><span class="tag">Voice Lab · Clarity</span><img src="screenshots/v030-voice-lab-clarity.jpg" alt="Voice Lab 2.0 clarity result showing WER 0.0 percent and 100 percent word accuracy" loading="lazy"></div>
+        <div class="txt"><b>A measurable clarity check</b><span>“The quick brown fox jumps over the lazy dog.” → WER 0.0 % · 100 % word accuracy · 9/9 words · 162.2 WPM through local Whisper. Whisper errors are not automatically TTS errors.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-coplay-plan.jpg" data-cap="Co-Play Studio 2.0 plan editor: editable title, steps, minutes, mood and mode; saved locally.">
+        <div class="img"><span class="tag">Co-Play · Plan</span><img src="screenshots/v030-coplay-plan.jpg" alt="Co-Play Studio 2.0 editable evening plan with steps and timer fields" loading="lazy"></div>
+        <div class="txt"><b>Tonight → an editable plan</b><span>A plan is a prompt, not a script. Edit the title, steps, minutes, mood and mode; save it locally; start it and tick steps off — a recap draft follows.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-coplay-tonight.jpg" data-cap="Co-Play Studio 2.0 Tonight: mood, energy, time and mode produce four deterministic plan suggestions.">
+        <div class="img"><span class="tag">Co-Play · Tonight</span><img src="screenshots/v030-coplay-tonight.jpg" alt="Co-Play Studio 2.0 Tonight suggestions based on mood, energy and time" loading="lazy"></div>
+        <div class="txt"><b>“What are we doing tonight?”</b><span>Pick mood / energy / time / mode; deterministic local suggestions give you a starting point, not a prescription. No AI call, no network.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-coplay-recap.jpg" data-cap="Co-Play Studio 2.0 recap compiled from a completed plan: template text from local records, MD/JSON export.">
+        <div class="img"><span class="tag">Co-Play · Recap</span><img src="screenshots/v030-coplay-recap.jpg" alt="Co-Play Studio 2.0 recap compiled from a completed plan" loading="lazy"></div>
+        <div class="txt"><b>Keep what actually happened</b><span>Finish a plan and a recap draft is saved from recorded steps, queue items, rituals and moments — template text, no AI-written memories; download MD/JSON.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-us-book.jpg" data-cap="Us 2.0 Us Book: compiled locally from records into Markdown, JSON and printable HTML; template-honest.">
+        <div class="img"><span class="tag">Us · Book</span><img src="screenshots/v030-us-book.jpg" alt="Us Book compiled from local Us records into Markdown, JSON and printable HTML" loading="lazy"></div>
+        <div class="txt"><b>Us Book — your story, bound from what you kept</b><span>Compiles plans, queue, rituals, recaps and keepsakes into MD/JSON/HTML — template text only, never AI-written memories; nothing leaves the PC unless you export.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-memory-steward.jpg" data-cap="Memory &amp; Data 2.0 Data Steward: measured storage map over 21 areas, read-only memory health and warnings.">
+        <div class="img"><span class="tag">Memory · Steward</span><img src="screenshots/v030-memory-steward.jpg" alt="Memory Data Steward overview with storage map and memory health counters" loading="lazy"></div>
+        <div class="txt"><b>Data Steward — own your local data</b><span>Measured storage map, read-only memory health (duplicates/stale/short/pinned), non-destructive flags, backup verify and allowlisted cache preview → confirm → clean. Memory is never auto-deleted.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-ideas-board.jpg" data-cap="Ideas 2.0 validation board: ranked scores with assumptions, evidence and next experiments; catalog stays read-only.">
+        <div class="img"><span class="tag">Ideas · Board</span><img src="screenshots/v030-ideas-board.jpg" alt="Ideas validation board with ranked ideas, scores, assumptions and evidence" loading="lazy"></div>
+        <div class="txt"><b>Ideas 2.0 — a board for deciding</b><span>Ranked deterministic scores with explicit assumptions, evidence, next experiments and a decision note; the 46-idea catalog stays read-only and your overlay is separate. A score is a structured opinion.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-coach-plan.jpg" data-cap="Coach 2.0 study plan: 7 tracks, milestones linked to Academy lessons, self-reported practice log and honest streaks.">
+        <div class="img"><span class="tag">Coach · Plan</span><img src="screenshots/v030-coach-plan.jpg" alt="Coach 2.0 study plan with milestones, progress and practice log" loading="lazy"></div>
+        <div class="txt"><b>Coach 2.0 — a study plan that shows its work</b><span>7 tracks / 30 milestones linked to Academy lessons, milestone check-offs, self-reported practice log and honest streaks — no AI grading, no certification claims.</span></div>
+      </button>
+      <button class="shot" data-full="screenshots/v030-perf-center.jpg" data-cap="Performance Center: measured before/after eager graph, navigation timings, backend latency/compression and TTL caches.">
+        <div class="img"><span class="tag">Perf · Center</span><img src="screenshots/v030-perf-center.jpg" alt="Performance Center showing measured before/after browser load and backend numbers" loading="lazy"></div>
+        <div class="txt"><b>Performance Center — measure, don't guess</b><span>Eager graph 34 → 4 chunks, −30.6 % raw / −38.9 % brotli wire on this run, live navigation timings and cache status — all from the running build. Boot-to-FAB is honestly not claimed.</span></div>
+      </button>
+    </div>
+    <div class="hint">Real UI captures from v0.30 QA runs. Fixtures are synthetic demo parts (bracket, enclosure_lid, sample_terrain, smartwatch, usb_buck, rp2040, demo_sensor); Voice Lab uses public test phrases with real local SAPI + Whisper; Co-Play/Us and memory use fresh temp stores + seeded demo records. Nothing was manufactured, printed, ordered or traded.</div>
+
+    <div class="callout green">
+      <b>Also in v0.30:</b> <strong>Academy 2.2</strong> (30 lessons, Tool Atlas 82, Glossary 78, 10-step tour,
+      14 silent walkthrough videos), the <strong>15-film showcase</strong> (7 v0.30 + 8 v0.29 films), and a
+      verified backend suite — <strong>3,020 tests passing, 7 expected guard failures, 4 skipped</strong>
+      (v0.31 tree; 0 non-guard failures) plus independent QA on the v0.30 smokes and v0.31 phone builds.
+    </div>
+  </section>
+
+  <section id="reel">
+    <div class="section-head">
+      <div class="kicker">The 15-film showcase</div>
+      <h2>Watch it work.</h2>
+      <p>Seven v0.30 films (CAD Studio 2.0, PCB Studio 2.0, Make Studio 2.0, Voice Lab 2.0, Co-Play &amp; Us 2.0,
+        Performance Center, Memory &amp; Data 2.0) plus eight v0.29 films — every film rendered from real UI
+        capture with a local narration voice, release filters and honest source labels. <strong>v0.31 added
+        phones, not films.</strong></p>
+    </div>
+    <div class="hero-actions">
+      <a class="button primary" href="https://eylon-showcase.netlify.app/#demos" target="_blank" rel="noopener">▶ Watch the 15-film reel ↗</a>
+      <a class="button ghost" href="https://eylon-showcase.netlify.app/runbook.md" target="_blank" rel="noopener">Demo runbook ↗</a>
+    </div>
+    <div class="hint">The reel lives at <a href="https://eylon-showcase.netlify.app/" target="_blank" rel="noopener">eylon-showcase.netlify.app</a> — in-page player, release filters, MP4 manifest, runbook and the Android APK. The films are real captures with synthetic/demo data; nothing was manufactured, printed or traded.</div>
+  </section>
+
+  <section id="get">
+    <div class="section-head">
+      <div class="kicker">Try it now · public beta</div>
+      <h2>Three ways in.</h2>
+      <p>The phone apps are live and free — no waitlist needed. The PC desktop build is in private beta:
+        the captures above come from the PC HUD and local backend; the waitlist is for PC invites and release
+        updates.</p>
+    </div>
+    <div class="getgrid">
+      <div class="getcard featured">
+        <div class="gkick">iPhone · PWA v4.0.0</div>
+        <h3>Open it in Safari</h3>
+        <p>Installable PWA — <strong>no Apple developer fee, no App Store</strong>. Add to Home Screen and it behaves like an app.</p>
+        <ul>
+          <li><i>✓</i> PC-quality voices, Web/Reader, PC Tools hub</li>
+          <li><i>✓</i> SSE streaming chat with Stop</li>
+          <li><i>✓</i> SW v8 · 3 locales · Learn 12 · backup excludes tokens</li>
+        </ul>
+        <div class="go"><a class="button primary" href="https://eylon-iphone.netlify.app" target="_blank" rel="noopener">Try iPhone PWA v4 →</a></div>
+      </div>
+      <div class="getcard">
+        <div class="gkick">Android · v0.15.0</div>
+        <h3>Signed beta APK</h3>
+        <p><strong>Eylon-Mobile-v0.15.0-android-beta.apk</strong> · 7,075,931 B. Install manually as a beta; same signing key as v0.7–v0.14; permissions identical to v0.14.</p>
+        <ul>
+          <li><i>✓</i> Native TTS language / rate / pitch / voice</li>
+          <li><i>✓</i> Voice Studio, Web, PC Tools hub, 4 themes</li>
+          <li><i>✓</i> Learn 13 · reduced motion · 44 px targets</li>
+        </ul>
+        <div class="go"><a class="button primary" href="https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk" target="_blank" rel="noopener">Download Android APK v0.15 ↓</a></div>
+        <div class="hint"><a href="https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.14.0-android-beta.apk" target="_blank" rel="noopener">v0.14 archive ↗</a></div>
+      </div>
+      <div class="getcard">
+        <div class="gkick">Demo reel · 15 films</div>
+        <h3>See it in motion</h3>
+        <p>v0.30 + v0.29 films captured from the real local apps, with release filters, honest capture labels and a runbook.</p>
+        <ul>
+          <li><i>✓</i> CAD/PCB/Make review · Voice Lab · Co-Play/Us</li>
+          <li><i>✓</i> Performance Center · Memory &amp; Data</li>
+          <li><i>✓</i> 8 v0.29 films kept for the full story</li>
+        </ul>
+        <div class="go"><a class="button ghost" href="https://eylon-showcase.netlify.app/#demos" target="_blank" rel="noopener">Watch the reel ↗</a></div>
+        <div class="hint"><a href="https://eylon-showcase.netlify.app/runbook.md" target="_blank" rel="noopener">Demo runbook ↗</a> · <a href="https://eylon-showcase.netlify.app/phone-upgrade.md" target="_blank" rel="noopener">v0.31 notes ↗</a></div>
+      </div>
+    </div>
+    <div class="hashbox">
+      <b>Android APK v0.15.0</b> · 7,075,931 B · <b>SHA-256</b><br><span class="sha">e2362b60c05670f5963c5ed7d8edc200c91c0dcfbd76fab890113cf1c11a8279</span><br>
+      Signed with the existing keystore (APK Signature Scheme v2 + v3) · versionCode 15 / versionName 0.15.0 · minSdk 24 / targetSdk 36 · allowBackup=false · no keys, keystore or source maps in the APK.
+    </div>
+    <div class="callout">
+      <b>PC desktop build:</b> v0.30 + the v0.31 phone API is in <strong>private beta</strong> and not publicly
+      downloadable yet. It runs against your own local backend — no cloud account, no paid API. Join the
+      <a href="#join" style="color:var(--amber2)">PC waitlist</a> for invites and release updates.
     </div>
   </section>
 
   <section id="interface">
     <div class="section-head">
-      <div class="kicker">Inside the update</div>
-      <h2>Make it, plan it, undo it - in the cockpit.</h2>
-      <p>New surfaces from this cycle: the Make / Print Studio turn a sentence into a sliced plate, the Mind window holds goals and the autonomy ladder, and the Dawn Brief lets you run the night shift or undo what it prepared.</p>
+      <div class="kicker">Still here, still working</div>
+      <h2>The rest of the cockpit.</h2>
+      <p>Offline knowledge, the 3D world, Make/Print Studio build &amp; plate, goals and the autonomy ladder,
+        the Dawn Brief, security/memory controls and 13 HUD themes — all preserved and extended in v0.30.</p>
     </div>
-    <div class="gallery">
-      <button class="shot wide" data-full="screenshots/interface-make.png" data-cap="Make / Print Studio: terrain build, preview render, print estimate and job folder.">
+    <div class="gallery desktop">
+      <button class="shot" data-full="screenshots/interface-make.png" data-cap="Make / Print Studio build: generated terrain, preview render, print estimate and job folder (earlier capture).">
         <div class="img"><span class="tag">Make studio</span><img src="screenshots/interface-make.png" alt="E.Y.L.O.N Make / Print Studio with a generated mountain terrain and slicer estimate" loading="lazy"></div>
-        <div class="txt"><b>From a sentence to a printable build.</b><span>Describe a terrain or pick a preset; the studio runs Blender, renders a preview, composes the plate and asks PrusaSlicer for a real estimate - 42m 40s, 17.9 g, 89 layers for this 80 mm mountain.</span></div>
+        <div class="txt"><b>From a sentence to a printable build</b><span>Describe a terrain or pick a preset; the studio runs Blender, renders a preview, composes the plate and asks PrusaSlicer for a real estimate — now extended with Make Studio 2.0 preflight, G-code safety and auto-pack.</span></div>
       </button>
-      <button class="shot wide" data-full="screenshots/interface-make-plate.png" data-cap="Plate composer: two parts on one bed, 139 x 80 x 18 mm, 1h 56m / 50.6 g / 89 layers.">
+      <button class="shot" data-full="screenshots/interface-make-plate.png" data-cap="Plate composer: two parts on one bed, 139 x 80 x 18 mm, 1h 56m / 50.6 g / 89 layers (earlier capture).">
         <div class="img"><span class="tag">Plate composer</span><img src="screenshots/interface-make-plate.png" alt="E.Y.L.O.N Make studio plate tab with a two-part plate and print estimate" loading="lazy"></div>
-        <div class="txt"><b>Two parts, one bed, one estimate.</b><span>Select generated parts, set the bed, compose and slice once. Rotation-to-fit and overflow are reported honestly; this plate packed a mountain and dunes at 1h 56m · 50.6 g · 89 layers.</span></div>
+        <div class="txt"><b>Two parts, one bed, one estimate</b><span>Select generated parts, set the bed, compose and slice once. Rotation-to-fit and overflow are reported honestly; v0.30's auto-pack plans across plates.</span></div>
       </button>
-      <button class="shot wide" data-full="screenshots/interface-mind.png" data-cap="Mind window: goals and the autonomy ladder, with undo on prepared actions.">
+      <button class="shot" data-full="screenshots/interface-mind.png" data-cap="Mind window: goals and the autonomy ladder, with undo on prepared actions (earlier capture).">
         <div class="img"><span class="tag">Goals &amp; autonomy</span><img src="screenshots/interface-mind.png" alt="E.Y.L.O.N Mind window with goals and autonomy actions" loading="lazy"></div>
-        <div class="txt"><b>Goals, and what she did on her own.</b><span>The Mind window holds your goals, lets you edit the next step, mark one done or delete it, and shows every action the night shift prepared - each with an undo button.</span></div>
+        <div class="txt"><b>Goals, and what she did on her own</b><span>The Mind window holds your goals, lets you edit the next step, mark one done or delete it, and shows every action the night shift prepared — each with an undo button.</span></div>
       </button>
-      <button class="shot wide" data-full="screenshots/interface-dawn.png" data-cap="Dawn Brief: what happened while you slept, including prepared actions and undo ids.">
-        <div class="img"><span class="tag">Dawn Brief</span><img src="screenshots/interface-dawn.png" alt="E.Y.L.O.N Dawn Brief listing what happened while you slept" loading="lazy"></div>
-        <div class="txt"><b>What happened while you slept.</b><span>One short brief with the night's events; run the shift on demand and undo anything it prepared with one click. Nothing irreversible runs without you.</span></div>
-      </button>
-      <button class="shot" data-full="screenshots/interface-settings.png" data-cap="Security &amp; memory: launch PIN, consent records and data controls.">
+      <button class="shot" data-full="screenshots/interface-settings.png" data-cap="Security &amp; memory: launch PIN, consent records and data controls (earlier capture).">
         <div class="img"><span class="tag">Security</span><img src="screenshots/interface-settings.png" alt="E.Y.L.O.N security and memory settings" loading="lazy"></div>
-        <div class="txt"><b>Security and memory controls</b><span>Launch PIN, consent records, encrypted stores and retention - in one place.</span></div>
+        <div class="txt"><b>Security and memory controls</b><span>Launch PIN, consent records, encrypted stores and retention — in one place. v0.30 adds the read-only Data Steward inside Memory.</span></div>
       </button>
-      <button class="shot" data-full="screenshots/interface-themes.gif" data-cap="13 HUD themes available to every profile - Obsidian, Aurora, Sakura and Cyber-Doll shown.">
-        <div class="img"><span class="tag">Themes</span><img src="screenshots/interface-themes.gif" alt="E.Y.L.O.N HUD theme cycle: Obsidian, Aurora, Sakura, Cyber-Doll" loading="lazy"></div>
-        <div class="txt"><b>13 HUD styles, all available</b><span>Obsidian, Aurora, Sakura and Cyber-Doll shown above. Themes are independent of companion mode.</span></div>
+      <button class="shot banner" data-full="screenshots/interface-dawn.png" data-cap="Dawn Brief: what happened while you slept, including prepared actions and undo ids (earlier capture).">
+        <div class="img"><span class="tag">Dawn Brief</span><img src="screenshots/interface-dawn.png" alt="E.Y.L.O.N Dawn Brief listing what happened while you slept" loading="lazy"></div>
+        <div class="txt"><b>What happened while you slept</b><span>One short brief with the night's events; run the shift on demand and undo anything it prepared with one click. Nothing irreversible runs without you.</span></div>
       </button>
     </div>
   </section>
@@ -325,9 +626,9 @@
         <div class="img"><span class="tag">Study mode</span><img src="screenshots/waitlist-study.png" alt="Study flashcards generated from offline encyclopedia" loading="lazy"></div>
         <div class="txt"><b>Study from your archive</b><span>Turn reference material into click-to-reveal cards.</span></div>
       </button>
-      <button class="shot" data-full="screenshots/waitlist-phone.png" data-cap="Phone companion: approve or deny a desktop action from the paired PWA.">
+      <button class="shot" data-full="screenshots/waitlist-phone.png" data-cap="Phone companion: approve or deny a desktop action from the paired PWA (earlier capture).">
         <div class="img"><span class="tag">Phone companion</span><img src="screenshots/waitlist-phone.png" alt="Phone companion approval card" loading="lazy" style="object-position:center bottom"></div>
-        <div class="txt"><b>Approve from your phone</b><span>When the desktop asks permission, the phone shows the tool call. Approve or deny.</span></div>
+        <div class="txt"><b>Approve from your phone</b><span>When the desktop asks permission, the phone shows the tool call. Approve or deny — and in v0.31 the phone does much more.</span></div>
       </button>
       <button class="shot" data-full="screenshots/command-palette-actions.png" data-cap="One command bar for the whole cockpit.">
         <div class="img"><span class="tag">Command bar</span><img src="screenshots/command-palette-actions.png" alt="E.Y.L.O.N command palette with actions" loading="lazy" style="object-position:center center"></div>
@@ -350,22 +651,22 @@
         <div class="txt"><b>One offline library</b><span>Browse, ask with citations, plan a trip and build study cards — no connection required.</span></div>
       </button>
     </div>
-    <div class="hint">Screens include Wikipedia content © Wikimedia contributors (CC BY-SA). Map imagery © Esri, Maxar, Earthstar Geographics; labels © OpenStreetMap contributors. UI from the current private beta.</div>
+    <div class="hint">Screens include Wikipedia content © Wikimedia contributors (CC BY-SA). Map imagery © Esri, Maxar, Earthstar Geographics; labels © OpenStreetMap contributors. Some captures are from earlier builds; the v0.30/v0.31 captures above are current.</div>
   </section>
 
   <section id="features">
     <div class="section-head">
       <div class="kicker">Why it feels different</div>
       <h2>It knows your machine. Not a random chat window.</h2>
-      <p>Most AI apps are a text box with your data going somewhere else. E.Y.L.O.N is a desktop cockpit that can actually use the computer — with local-first defaults.</p>
+      <p>Most AI apps are a text box with your data going somewhere else. E.Y.L.O.N is a desktop cockpit that can actually use the computer — with local-first defaults and a phone that extends it.</p>
     </div>
     <div class="split">
       <div class="feature"><div class="icon">◈</div><b>Local-first, not cloud-first</b><p>Run local models with Ollama. Keep memory, chats and archives on your disk. Cloud AI is optional and uses your own keys.</p><span class="proof">No vendor account required</span></div>
       <div class="feature"><div class="icon">▤</div><b>Answers with sources</b><p>The offline library answers from installed ZIM archives and cites the exact article. If it can't find it, it says so.</p><span class="proof">Read / ask / trip / study</span></div>
-      <div class="feature"><div class="icon">⌁</div><b>A phone that can approve</b><p>Pair the PWA and approve sensitive desktop actions from your phone — no push-service account required.</p><span class="proof">Works with the app open</span></div>
+      <div class="feature"><div class="icon">⌁</div><b>A phone that can do more</b><p>Approve sensitive desktop actions from your phone — and in v0.31 use PC-quality voices, safe web search/reader and curated PC tools. No push-service account required.</p><span class="proof">iPhone PWA v4 · Android v0.15</span></div>
       <div class="feature"><div class="icon">⌘</div><b>One command bar</b><p>Ctrl+K opens everything: maps, CAD, security, media, settings, routes, reminders, tools.</p><span class="proof">Keyboard-first</span></div>
       <div class="feature"><div class="icon">⌂</div><b>Calm mode for daily use</b><p>Live weather, headlines, PC state and clear actions on a quiet home screen. The heavy HUD is optional.</p><span class="proof">Less dizzy, more useful</span></div>
-      <div class="feature"><div class="icon">◇</div><b>Designed to be inspected</b><p>Profile memory, activity log and clear privacy controls. You can see, edit or forget what it knows.</p><span class="proof">Your data, your controls</span></div>
+      <div class="feature"><div class="icon">◇</div><b>Designed to be inspected</b><p>Profile memory, activity log, Data Steward and clear privacy controls. You can see, edit or forget what it knows.</p><span class="proof">Your data, your controls</span></div>
     </div>
   </section>
 
@@ -393,11 +694,11 @@
         <div class="txt"><b>CRT</b><span>Green terminal wireframe with scanlines and a globe.</span></div>
       </button>
       <button class="shot" data-full="screenshots/theme-cyberdoll.png" data-cap="Cyber-Doll — neon pink HUD with hard shadows, available to every profile.">
-        <div class="img"><span class="tag">New</span><img src="screenshots/theme-cyberdoll.png" alt="Cyber-Doll neon pink HUD theme" loading="lazy"></div>
+        <div class="img"><span class="tag">Style</span><img src="screenshots/theme-cyberdoll.png" alt="Cyber-Doll neon pink HUD theme" loading="lazy"></div>
         <div class="txt"><b>Cyber-Doll</b><span>Neon pink with hard shadows and overdrive accents. Available without companion mode.</span></div>
       </button>
     </div>
-    <div class="hint">UI shown from the current private beta. Theme names are ours; no third-party theme assets.</div>
+    <div class="hint">UI shown from the public beta. Theme names are ours; no third-party theme assets.</div>
     <a class="theme-film-link" href="#film">▶ Watch the 32-second ad</a>
   </section>
 
@@ -410,20 +711,23 @@
           <p>Power features for people who outgrow a chat box:</p>
         </div>
         <div class="chips">
-          <span class="chip"><em>◈</em> 3D / CAD &amp; print prep</span>
-          <span class="chip"><em>▣</em> File manager</span>
+          <span class="chip"><em>◈</em> CAD / PCB / Make review</span>
+          <span class="chip"><em>♪</em> Voice Lab &amp; PC-quality phone voices</span>
+          <span class="chip"><em>◎</em> Co-Play &amp; Us</span>
+          <span class="chip"><em>▤</em> Memory &amp; Data Steward</span>
+          <span class="chip"><em>◇</em> Ideas &amp; Coach</span>
+          <span class="chip"><em>⚡</em> Performance Center</span>
+          <span class="chip"><em>⌂</em> Home dashboard</span>
           <span class="chip"><em>◉</em> Camera &amp; motion</span>
           <span class="chip"><em>⌁</em> Smart home</span>
           <span class="chip"><em>⌘</em> Automation</span>
           <span class="chip"><em>◫</em> World brief &amp; news</span>
-          <span class="chip"><em>⌂</em> Home dashboard</span>
-          <span class="chip"><em>◇</em> Security &amp; privacy</span>
           <span class="chip"><em>◎</em> Maps &amp; routes</span>
           <span class="chip"><em>▤</em> Offline library</span>
         </div>
-        <p style="margin-top:14px">Some advanced integrations are being rebuilt for the commercial release. The waitlist gets the clean, focused edition first.</p>
+        <p style="margin-top:14px">The phone apps are in public beta now; the PC desktop build is in private beta, and the commercial edition is being cleaned up for licensing, support and reliability. The <a href="#join" style="color:var(--amber2)">waitlist</a> is for PC invites and release updates.</p>
       </div>
-      <div class="frame"><img src="screenshots/command-palette-actions.png" alt="E.Y.L.O.N command palette over the tactical HUD" loading="lazy"></div>
+      <div class="frame"><img src="screenshots/v030-perf-center.jpg" alt="E.Y.L.O.N Performance Center over the tactical HUD" loading="lazy"></div>
     </div>
   </section>
 
@@ -443,7 +747,7 @@
         <div class="txt"><b>Satellite ground view</b><span>Search any place, then move from orbit to streets and 3D buildings.</span></div>
       </button>
     </div>
-    <div class="hint">Map imagery © Esri, Maxar, Earthstar Geographics; labels © CARTO / OpenStreetMap contributors. Layers shown are from the private beta.</div>
+    <div class="hint">Map imagery © Esri, Maxar, Earthstar Geographics; labels © CARTO / OpenStreetMap contributors. Layers shown are from the current beta.</div>
   </section>
 
   <section id="privacy">
@@ -452,9 +756,9 @@
       <h2 style="margin-top:7px">Your work stays yours.</h2>
       <p style="color:#9db7b0;font-size:13px;margin:0">Local by default. Explicit about the cloud. Built for people who read the fine print.</p>
       <div class="privacy-grid">
-        <div><b>On your disk</b><p>Chats, memory, projects, archives and activity stay in local files you can inspect or delete.</p></div>
-        <div><b>No account to start</b><p>Use offline knowledge and local models without signing up. Phone pairing uses your own connection.</p></div>
-        <div><b>You choose the cloud</b><p>Bring your own Gemini, DeepSeek, OpenRouter or OpenAI keys. The app’s guided setup walks you through buying credit, creating a key, testing it and switching — DeepSeek is the best-value paid option, Gemini has a free tier, and local models need no key. Nothing is uploaded unless you configure and use that provider.</p></div>
+        <div><b>On your disk</b><p>Chats, memory, projects, archives and activity stay in local files you can inspect or delete. Phone features call the paired PC; tokens stay in headers, never URLs, logs or backups.</p></div>
+        <div><b>No account to start</b><p>Use offline knowledge and local models without signing up. Phone pairing uses your own connection. No ads, no data broker, no vendor cloud account required.</p></div>
+        <div><b>You choose the cloud</b><p>Bring your own Gemini, DeepSeek, OpenRouter or OpenAI keys. The app’s guided setup walks you through buying credit, creating a key, testing it and switching — DeepSeek is the best-value paid option, Gemini has a free tier, and local models need no key. Edge Cantonese is the only online voice and is explicit, labelled and opt-in. Nothing is uploaded unless you configure and use it.</p></div>
       </div>
     </div>
   </section>
@@ -466,34 +770,39 @@
     </div>
     <div class="who">
       <div><b>Developers &amp; consultants</b><p>Private notes, local models, command bar, research and automation without sending client work to a vendor cloud.</p></div>
-      <div><b>Researchers &amp; students</b><p>Offline reference libraries with citations, study cards and trip planning that work without a connection.</p></div>
-      <div><b>Privacy-conscious operators</b><p>Clear data controls, local activity logs, phone approvals and a no-account starting point.</p></div>
+      <div><b>Researchers &amp; students</b><p>Offline reference libraries with citations, study cards, trip planning and Coach study plans that work without a connection.</p></div>
+      <div><b>Makers &amp; privacy-conscious operators</b><p>CAD / PCB / Make review, a safe web reader, clear data controls, local activity logs, phone approvals and a no-account starting point.</p></div>
     </div>
   </section>
 
   <section id="join">
     <div class="join">
       <div class="offer">
-        <div class="kicker" style="color:var(--amber);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase">Founder cohort</div>
-        <h2>Get in before the public beta.</h2>
-        <p>I'm inviting a small first cohort to use E.Y.L.O.N, break it, and shape the commercial release. Join the list and I'll send one email when a slot opens.</p>
+        <div class="kicker" style="color:var(--amber);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase">PC desktop + updates · founder cohort</div>
+        <h2>The phone apps are live. The PC is next.</h2>
+        <p>iPhone PWA v4.0.0 and Android APK v0.15.0 are a free public beta — <strong>no waitlist needed</strong>. The Windows desktop build is still in private beta: join the list for a PC invite and release updates, and I'll send one email when a slot opens.</p>
         <ul class="offerlist">
-          <li><i>✓</i> First access to the founder build</li>
-          <li><i>✓</i> Founder pricing locked before public pricing</li>
-          <li><i>✓</i> Direct feedback line to me</li>
+          <li><i>✓</i> Try the phone apps now — no invite needed</li>
+          <li><i>✓</i> PC desktop invites go out in waves</li>
+          <li><i>✓</i> Founder pricing locked before public pricing (future commercial PC edition)</li>
           <li><i>✓</i> No payment now — this page is a waitlist, not a checkout</li>
         </ul>
-        <div class="limited">Small first batch · invites go out in waves</div>
+        <div class="limited">Phone apps: live now · PC: small first batch, invites in waves</div>
+        <div class="hero-actions" style="margin-top:16px">
+          <a class="button ghost small" href="https://eylon-iphone.netlify.app" target="_blank" rel="noopener">Try iPhone PWA v4 ↗</a>
+          <a class="button ghost small" href="https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk" target="_blank" rel="noopener">Get Android APK v0.15 ↗</a>
+          <a class="button ghost small" href="https://eylon-showcase.netlify.app/#demos" target="_blank" rel="noopener">15-film reel ↗</a>
+        </div>
       </div>
 
       <section class="card">
-        <h2>Join the waitlist</h2>
-        <p class="hint2">One email when a beta slot opens. No spam.</p>
+        <h2>Join the PC waitlist</h2>
+        <p class="hint2">One email when a PC beta slot opens or a release ships. No spam.</p>
         <form id="waitlist-form" novalidate>
           <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 
-          <label for="price">What would you expect to pay?</label>
+          <label for="price">What would you expect to pay for the PC edition?</label>
           <select id="price" name="price_expectation">
             <option value="">Not sure yet</option>
             <option value="0">Free only</option>
@@ -508,15 +817,15 @@
             <label><input type="checkbox" name="interest" value="offline"> Offline knowledge</label>
             <label><input type="checkbox" name="interest" value="chat"> Local AI chat</label>
             <label><input type="checkbox" name="interest" value="phone"> Phone companion</label>
-            <label><input type="checkbox" name="interest" value="cad"> CAD / 3D</label>
+            <label><input type="checkbox" name="interest" value="cad"> CAD / 3D / PCB</label>
             <label><input type="checkbox" name="interest" value="security"> Security tools</label>
             <label><input type="checkbox" name="interest" value="automation"> Automation</label>
           </div>
 
           <label class="consent"><input type="checkbox" id="consent" required> I agree to receive one waitlist email and accept the privacy policy. I can unsubscribe at any time.</label>
-          <button type="submit" id="submit">REQUEST AN INVITE</button>
+          <button type="submit" id="submit">REQUEST A PC INVITE</button>
           <div id="status" class="status" role="status" aria-live="polite"></div>
-          <div class="money">No card, no payment, no product delivered now. This is an invitation waitlist.</div>
+          <div class="money">No card, no payment, no product delivered now. The phone apps are already live and free; this form is for the PC desktop waitlist.</div>
         </form>
       </section>
     </div>
@@ -528,18 +837,20 @@
       <h2>Before you join.</h2>
     </div>
     <faq>
-      <details open><summary>Is this cloud AI?</summary><p>No, not by default. Local models and offline archives run on your PC. If you add a cloud provider like Gemini or DeepSeek, it uses your own API key and only when you choose it.</p></details>
-      <details><summary>Do I need a subscription?</summary><p>No. The planned model is a one-time licence with optional paid updates after the included period. The waitlist itself costs nothing.</p></details>
-      <details><summary>Do I need to be technical to use it?</summary><p>The daily surface is calm: ask, open a panel, join the phone. The deep tools are there if you want them. If you can install an app and run a local model, you're the target user.</p></details>
+      <details open><summary>What's new in this update?</summary><p><strong>v0.31 “Phone Upgrade”</strong>: iPhone PWA v4.0.0 and Android v0.15.0 now use the PC's real voice pipeline, a safe web reader, a curated PC tools hub and streaming chat. <strong>v0.30 “Craft &amp; Speed”</strong>: CAD/PCB/Make Studio 2.0, Voice Lab 2.0, Co-Play &amp; Us 2.0, Memory &amp; Data 2.0, Ideas &amp; Coach 2.0, a Performance Center with measured optimization, Academy 2.2 and a 15-film showcase. v0.31 added no new demo films.</p></details>
+      <details><summary>Is this cloud AI?</summary><p>No, not by default. Local models and offline archives run on your PC. If you add a cloud provider like Gemini or DeepSeek, it uses your own API key and only when you choose it. On phones, PC features run on your paired PC; Edge Cantonese is the only online voice and is opt-in and labelled.</p></details>
+      <details><summary>What does it cost?</summary><p>The phone apps are a free public beta — iPhone PWA v4 and Android APK v0.15, no payment, no subscription. The planned model for the future commercial PC edition is a one-time licence with optional paid updates after the included period. The waitlist itself costs nothing.</p></details>
+      <details><summary>Do I need to be technical to use it?</summary><p>The daily surface is calm: ask, open a panel, use the phone. The deep tools — CAD/PCB/Make review, Voice Lab, Co-Play &amp; Us — are there if you want them. If you can install an app and run a local model, you're the target user.</p></details>
       <details><summary>Does the offline knowledge need 50 GB?</summary><p>No. You choose archives individually — from small medical/travel packs to full Wikipedia. Nothing downloads until you pick it.</p></details>
-      <details><summary>What happens after I join?</summary><p>You get occasional build updates and an invite when a slot opens. No payment is requested on this page, and there is no product download here.</p></details>
-      <details><summary>Is it available now?</summary><p>Not as a public product. The private beta comes first. The commercial edition is being cleaned up for licensing, support and reliability before it is sold.</p></details>
+      <details><summary>Do the phones need the PC?</summary><p>For PC features — PC-quality voices, web search/reader, curated PC actions and read-only PC cards — yes: the PC must be awake, paired and reachable. When it is off, iPhone falls back to Sin-ji and Wikipedia/Safari search, and Android uses native TTS and standalone search. Chat still uses your own provider key or the paired PC.</p></details>
+      <details><summary>What happens after I join the waitlist?</summary><p>You get occasional build updates and a PC desktop invite when a slot opens. The phone apps are already live — no waitlist needed for them. No payment is requested on this page.</p></details>
+      <details><summary>Is it available now?</summary><p>Yes in public beta: iPhone PWA v4.0.0 and Android APK v0.15.0 are live and free. The Windows desktop build is in private beta; the commercial edition is being cleaned up for licensing, support and reliability before it is sold.</p></details>
     </faq>
   </section>
 
   <footer class="foot">
-    <span>E.Y.L.O.N · private AI cockpit · founder waitlist concept</span>
-    <span><a href="privacy.html">Privacy</a> · <a href="donate.html">Support the build</a> · <a href="pricing.html">Pricing preview</a> · No payment collected</span>
+    <span>E.Y.L.O.N · private AI cockpit · public beta · v0.31 Phone Upgrade + v0.30 Craft &amp; Speed</span>
+    <span><a href="https://eylon-iphone.netlify.app" target="_blank" rel="noopener">iPhone PWA</a> · <a href="https://eylon-showcase.netlify.app/downloads/Eylon-Mobile-v0.15.0-android-beta.apk" target="_blank" rel="noopener">Android APK</a> · <a href="https://eylon-showcase.netlify.app/#demos" target="_blank" rel="noopener">15-film reel</a> · <a href="https://github.com/GodwinKat/eylon-showcase" target="_blank" rel="noopener">GitHub</a> · <a href="privacy.html">Privacy</a> · <a href="donate.html">Support the build</a> · <a href="pricing.html">Pricing preview</a></span>
   </footer>
 </main>
 
@@ -572,8 +883,8 @@ form.addEventListener('submit', async (event) => {
     const data = new FormData(form); data.append('source', 'waitlist-page');
     const response = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    form.reset(); setStatus('You are on the list. Watch your inbox for an invite.', 'ok');
-  } catch (error) { setStatus('Could not send right now. Please try again, or email us directly.', 'err'); }
+    form.reset(); setStatus('You are on the list. Watch your inbox for a PC invite or update.', 'ok');
+  } catch (error) { setStatus('Could not send right now. Please try again, or reach out on GitHub.', 'err'); }
   finally { button.disabled = false; }
 });
 
