@@ -221,15 +221,29 @@
     .gallery.phones .shot .txt b{font-size:11px}
     .gallery.phones .shot .txt span{font-size:9.5px}
   }
+
+  /* voices */
+  .voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .voice-card{position:relative;padding:18px 18px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.018));box-shadow:0 20px 55px rgba(0,0,0,.32)}
+  .voice-card.caretaker{border-color:rgba(245,182,66,.55);box-shadow:0 0 0 1px rgba(245,182,66,.08),0 20px 55px rgba(0,0,0,.35)}
+  .vhead{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .vdot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 12px currentColor;background:currentColor;flex:0 0 8px}
+  .vname{font-size:20px;letter-spacing:.12em;font-weight:800}
+  .vtag{margin-left:auto;font-family:'Cascadia Mono',Consolas,monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 7px;white-space:nowrap}
+  .vdesc{margin:0 0 12px;font-family:'Segoe UI',sans-serif;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .vq{margin:0 0 12px;font-family:'Segoe UI',sans-serif;font-size:12px;line-height:1.5;color:rgba(232,239,249,.82);font-style:italic}
+  .voice-card audio{width:100%;height:34px;filter:invert(.92) hue-rotate(180deg) saturate(.85)}
+  .v-note{margin-top:14px;font-family:'Segoe UI',sans-serif;font-size:11.5px;line-height:1.55;color:var(--dim)}
+  @media(max-width:760px){.voice-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="site-theme.css">
-<meta property="og:title" content="E.Y.L.O.N — v0.31 Phone Upgrade + v0.30 Craft & Speed">
-<meta property="og:description" content="Private, local-first AI cockpit for PC and phone. Closed beta showcase: 32-second ad, real UI captures, CAD/PCB/Make review, Voice Lab, Co-Play &amp; Us. No public downloads.">
+<meta property="og:title" content="E.Y.L.O.N — closed beta showcase · voices, 32s ad, captures">>
+<meta property="og:description" content="Private, local-first AI cockpit for PC and phone. Closed beta showcase: hear CARETAKER, VELVET, YANDERE &amp; TSUNDERE, watch the 32-second ad, see real UI captures. App builds invite-only — no public downloads.">>
 <meta property="og:image" content="https://godwinkat.github.io/eylon-showcase/assets/social-preview.png">
 <meta property="og:url" content="https://godwinkat.github.io/eylon-showcase/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="E.Y.L.O.N — v0.31 Phone Upgrade + v0.30 Craft & Speed">
-<meta name="twitter:description" content="Private, local-first AI cockpit for PC and phone. Closed beta showcase: 32-second ad and real UI captures. No public downloads.">
+<meta name="twitter:title" content="E.Y.L.O.N — closed beta showcase · voices, 32s ad, captures">>
+<meta name="twitter:description" content="Closed beta showcase: hear the four GPT-SoVITS voices, watch the 32s ad, see real UI captures. App builds invite-only; no public downloads.">>
 <meta name="twitter:image" content="https://godwinkat.github.io/eylon-showcase/assets/social-preview.png">
 </head>
 <body>
@@ -256,13 +270,13 @@
 
   <header class="hero">
     <div>
-      <div class="eyebrow">Closed beta showcase · 16 December 2026 · v0.31 Phone Upgrade + v0.30 Craft &amp; Speed</div>
+      <div class="eyebrow">Closed beta showcase · 16 Dec 2026 · HD Voices + v0.31 Phone Upgrade + v0.30 Craft &amp; Speed</div>
       <h1>Your computer,<br>finally <span>smart.</span><br>No cloud required.</h1>
       <p class="lede">E.Y.L.O.N is a private AI cockpit for people who actually use their machine. <strong>It is in private closed beta:</strong> this site is the public showcase — the new 32-second ad, real captures and feature notes. The app builds themselves are shared only with invited testers; there are no public downloads.</p>
       <div class="hero-actions">
         <a class="button primary" href="#film">Watch the 32s ad →</a>
+        <a class="button ghost" href="#voices">Hear the voices</a>
         <a class="button ghost" href="#phone">See the phone showcase</a>
-        <a class="button ghost" href="#craft">Craft &amp; Speed showcase</a>
       </div>
       <div class="micro">
         <span><i></i> Private closed beta · invite only</span>
@@ -303,7 +317,7 @@
 
   <section id="film" class="film">
     <div class="section-head">
-      <div class="kicker">The new 32-second ad · v0.31 cut</div>
+      <div class="kicker">The 32-second ad · updated 17 Dec (closed-beta end card)</div>
       <h2>Your PC. Your pocket. 32 seconds.</h2>
       <p>Sound on. A cinematic cut from the running apps: PC HUD and phone in one frame, kinetic type and an original synthesized score. No paid TTS, no licensed audio, no cloud.</p>
     </div>
@@ -314,6 +328,44 @@
       </video>
     </div>
     <div class="film-meta"><span><b>NEW</b> · 32s // 1080p // original synth score // real UI captures + kinetic type</span><a href="assets/eylon-ad.mp4" target="_blank" rel="noopener">↗ Open MP4</a> · <a href="#reel">▶ 15-film showcase</a></div>
+  </section>
+
+
+  <section id="voices">
+    <div class="section-head">
+      <div class="kicker">The voices · GPT-SoVITS clones</div>
+      <h2>Hear the voices.</h2>
+      <p>CARETAKER, VELVET, YANDERE and TSUNDERE — rendered live from the real clones on the owner's PC.
+        No cloud TTS, no paid voices, no licensed audio. <strong>CARETAKER is the new default</strong>; the optional
+        HD Voices pack runs the same engine locally in the closed-beta PC demo.</p>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card caretaker">
+        <div class="vhead"><i class="vdot" style="color:#f5b642"></i><span class="vname" style="color:#ffcf74">CARETAKER</span><span class="vtag">new default</span></div>
+        <p class="vdesc">Warm · unhurried · the voice that says “sit down, breathe” and means it.</p>
+        <p class="vq">“Hey, come here. You've been pushing all day. Sit down, breathe — let me take care of the rest for a minute.”</p>
+        <audio controls preload="metadata" src="assets/voices/caretaker.mp3"></audio>
+      </div>
+      <div class="voice-card">
+        <div class="vhead"><i class="vdot" style="color:#ff5fa8"></i><span class="vname" style="color:#ff8fc0">VELVET</span><span class="vtag">smooth · low</span></div>
+        <p class="vdesc">Smooth · low · teasing — the original VELVET persona voice.</p>
+        <p class="vq">“Mm, look at you — all busy and important. Close the laptop for a second. I want your attention on me.”</p>
+        <audio controls preload="metadata" src="assets/voices/velvet.mp3"></audio>
+      </div>
+      <div class="voice-card">
+        <div class="vhead"><i class="vdot" style="color:#ff5b7a"></i><span class="vname" style="color:#ff7b93">YANDERE</span><span class="vtag">intense · devoted</span></div>
+        <p class="vdesc">Intense · devoted · playful — sweet with an edge.</p>
+        <p class="vq">“You're mine, you know that? I don't share your attention with anyone else... but I'll be good, if you stay a little longer.”</p>
+        <audio controls preload="metadata" src="assets/voices/yandere.mp3"></audio>
+      </div>
+      <div class="voice-card">
+        <div class="vhead"><i class="vdot" style="color:#63e8ff"></i><span class="vname" style="color:#63e8ff">TSUNDERE</span><span class="vtag">flustered · sharp</span></div>
+        <p class="vdesc">Flustered · sharp · soft underneath — the classic TSUNDERE.</p>
+        <p class="vq">“I-it's not like I was waiting for you or anything! I just... had nothing better to do, okay? Don't get the wrong idea.”</p>
+        <audio controls preload="metadata" src="assets/voices/tsundere.mp3"></audio>
+      </div>
+    </div>
+    <div class="v-note">Samples rendered 16 Dec 2026 from the app's own reference clips (MP3 192 kbps, WAV masters in the demo's Voice Showcase). The optional HD Voices pack needs an NVIDIA GPU for fast live speech; CPU fallback works but is slower. Closed beta — app builds are invite-only.</div>
   </section>
 
   <section id="whatsnew">
