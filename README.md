@@ -12,6 +12,7 @@
 
 **Closed beta showcase — public now; app builds are invite-only:**
 [32-second ad](#watch-the-new-32-second-ad) ·
+[hear the voices](#hear-the-voices) ·
 [what's new](#whats-new) ·
 [theme lab](https://godwinkat.github.io/eylon-showcase/) ·
 [waitlist](https://godwinkat.github.io/eylon-showcase/#join)
@@ -43,7 +44,24 @@
 
 **[▶ Watch with sound →](assets/eylon-ad.mp4)** · 32s · 1080p · original synthesized score · kinetic type over real UI captures from the running apps. No paid TTS, no licensed audio, no cloud.
 
-*New for v0.31: a faster, more cinematic cut — your PC and your pocket on one screen, from “one mind, two screens” to “all yours.”*
+*Updated 17 Dec 2026: the first 28 s are unchanged; the end card now points to the **closed-beta showcase and the voices** — app builds are invite-only, no public downloads.*
+
+---
+
+## Hear the voices
+
+Four GPT-SoVITS clones rendered live on the PC — the new default **CARETAKER** and the persona voices:
+
+| Voice | Listen | Character |
+|---|---|---|
+| **CARETAKER** · new default | [caretaker.mp3](assets/voices/caretaker.mp3) · 8.4 s | warm, unhurried |
+| **VELVET** | [velvet.mp3](assets/voices/velvet.mp3) · 11.4 s | smooth, low, teasing |
+| **YANDERE** | [yandere.mp3](assets/voices/yandere.mp3) · 10.1 s | intense, devoted |
+| **TSUNDERE** | [tsundere.mp3](assets/voices/tsundere.mp3) · 7.7 s | flustered, sharp |
+
+▶ **Audio players:** [godwinkat.github.io/eylon-showcase/#voices](https://godwinkat.github.io/eylon-showcase/#voices)
+
+Rendered from the app's real reference clips with the local GPT-SoVITS bridge — no cloud TTS, no paid voices. The portable closed-beta PC demo can install the same engine live through the optional **HD Voices pack**; the [Voice Showcase page](https://godwinkat.github.io/eylon-showcase/#voices) also carries the 32-second ad and current captures.
 
 ---
 
@@ -601,6 +619,7 @@ PUBLISHING.md           how to publish this repo safely
 assets/demo.gif         earlier product tour
 assets/eylon-ad.mp4     new 32-second ad (v0.31 cut; poster + preview GIF; original synth score)
 assets/social-preview.png
+assets/voices/          rendered GPT-SoVITS voice samples: CARETAKER, VELVET, YANDERE, TSUNDERE
 assets/screenshots/     real app captures: v0.30 desktop, v0.31 phones, themes, maps, cockpit
                         (no app binaries: no APK, installer, ZIP or PWA bundle is published here)
 ```
