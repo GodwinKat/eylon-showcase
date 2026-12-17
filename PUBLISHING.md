@@ -66,13 +66,14 @@ the private app, API keys or personal data.
 
 ## After publishing
 
-- Set the **social preview** to `assets/social-preview.png` (repository Settings → General).
+- Set the **social preview** to `assets/social-preview.png` (repository Settings → General). **Repo social preview is a manual upload** — the Pages/README/meta images update automatically from `assets/social-preview.png`; re-upload it in Settings after replacing the file (17 Dec 2026: closed-beta + voices card).
 - Add repository **topics**: `local-first`, `local-ai`, `offline`, `privacy`, `electron`,
   `knowledge-base`, `personal-ai`, `windows`, `pwa`.
 - Edit the **About** description:
   “A private, local-first AI cockpit for your PC and phone. Closed beta showcase: 32s ad, real
   UI captures, CAD/PCB/Make review, Voice Lab, Co-Play & Us. App builds invite-only; source private.”
 - Turn on **Discussions** if you want suggestions without noisy issues.
+- The Public showcase now includes a **Hear the voices** section (`#voices`) with rendered samples in `assets/voices/`; keep audio links to the showcase, never to app builds/downloads.
 - Add a GitHub Sponsors link in Settings → Sponsors (optional; secondary to the waitlist).
 - Do **not** enable “Source code” expectations: README says source is private; keep the
   repository a showcase.
