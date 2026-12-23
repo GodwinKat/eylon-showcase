@@ -1,0 +1,143 @@
+{
+  "built_at": "2026-12-23 18:56:27",
+  "ad": "E.Y.L.O.N — v0.32 · the 23 December upgrade · 32s showcase film",
+  "video": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 32.0,
+    "size_bytes": 15523824,
+    "bit_rate": 3880956,
+    "video_codec": "h264",
+    "profile": "High",
+    "level": 42,
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "nb_frames": 960,
+    "color_range": "tv",
+    "color_space": "bt709",
+    "audio_codec": "aac",
+    "audio_profile": "LC",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "audio_bit_rate": 255924,
+    "audio_duration_s": 32.0
+  },
+  "audio_metrics": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "samples": 1536000,
+    "duration_s": 32.0,
+    "sample_peak_dbfs": -2.334924796932781,
+    "true_peak_dbtp": -1.060219120324386,
+    "rms_dbfs": -16.309392005892573,
+    "integrated_lufs": -13.978837001982164,
+    "short_term_max_lufs": -11.861884379477113,
+    "lra_lu": 3.5635829118323965,
+    "clipped_samples": 0,
+    "stereo_correlation": 0.8243533829092751,
+    "source": "release/ads/v0.31/eylon-ad-v31.wav (byte-identical copy; see wav sha256)"
+  },
+  "chapters": [
+    {
+      "t0": 0,
+      "t1": 4,
+      "name": "01 At your service — Quick Actions (real v0.32 capture)"
+    },
+    {
+      "t0": 4,
+      "t1": 8,
+      "name": "02 Clipboard Butler — motion mockup"
+    },
+    {
+      "t0": 8,
+      "t1": 12,
+      "name": "03 Screenshot Translate (Scan) — motion mockup"
+    },
+    {
+      "t0": 12,
+      "t1": 16,
+      "name": "04 Focus Soundscapes — motion mockup"
+    },
+    {
+      "t0": 16,
+      "t1": 20,
+      "name": "05 Quick Translate + Daily Flow translation — motion mockup"
+    },
+    {
+      "t0": 20,
+      "t1": 24,
+      "name": "06 Notification Centre upgraded — motion mockup"
+    },
+    {
+      "t0": 24,
+      "t1": 26,
+      "name": "07 Phone Quick Translate — motion mockup"
+    },
+    {
+      "t0": 26,
+      "t1": 28,
+      "name": "08 ELYON Workshop (hosted) — motion mockup"
+    },
+    {
+      "t0": 28,
+      "t1": 32,
+      "name": "09 End card — Closed beta · GitHub showcase · Godwinkat Pages · QR"
+    }
+  ],
+  "render": {
+    "frames_from": 0,
+    "frames_to": 960,
+    "fps": 30,
+    "seconds": 203.4821412563324,
+    "errors": []
+  },
+  "art": {
+    "new_generation_attempts": 0,
+    "reused_original_elyon_art": [
+      "scripts/ad-v32/assets/themes/sakura.png (scenes 1, 8)",
+      "scripts/ad-v32/assets/themes/aurora.png (scene 4)",
+      "scripts/ad-v32/assets/themes/gotham.png (scene 6)"
+    ],
+    "origin": "ELYON premium theme backdrops — Gemini 3 Pro Image on the free-trial project enylon; already paid from welcome credit (docs/ELYON_PREMIUM_ART_20261223.md), reused as cinematic backdrops, no new API calls."
+  },
+  "capture_sources": {
+    "quick_actions": "scripts/ad-v32/assets/quick-actions-capture.png (952x672) — crop of the real v0.32 QA capture 10-deck-final-recents.png supplied by the github-card-v32 agent; real running-app UI, not a mockup",
+    "other_utility_panels": "motion-graphics mockups built inside the ad from the real v0.32 component labels/testids (Clipboard Butler, Screenshot Translate, Focus Soundscapes, Quick Translate, Daily Flow, Notification Centre, Phone Quick Translate, Mod Studio Workshop). Labelled 'Motion mockup' on screen and in the end-card footnote. Synthetic example data only."
+  },
+  "assets": {
+    "icon": "scripts/ad-v32/assets/icon.png (from scripts/ad-v31/assets/icon.png)",
+    "qr": "scripts/ad-v32/assets/qr-pages.png (from scripts/ad-v31/assets/qr-pages.png; decodes to https://godwinkat.github.io/eylon-showcase/)"
+  },
+  "files": {
+    "eylon-ad-v32-256.mp3": {
+      "bytes": 1026290,
+      "sha256": "4f53a0d8cdd2f08e661361daa61fb0d5c22fc03d57e984827213d7af8a2a70d9"
+    },
+    "eylon-ad-v32-contact-sheet.jpg": {
+      "bytes": 426085,
+      "sha256": "e308cc19c54f75c88dadbc85f17083b3f77ff78cca050b63f590577dddef74f0"
+    },
+    "eylon-ad-v32-poster.png": {
+      "bytes": 1598549,
+      "sha256": "7d28dcb170c8fd44bb026f2f1427cbc6437b2fbeb5f26c2bc330cc24768d398d"
+    },
+    "eylon-ad-v32-stats.json": {
+      "bytes": 9548,
+      "sha256": "352a47d23d9eafb10590674f9d1f52eb0685542354b37eedac66dba3933f842d"
+    },
+    "eylon-ad-v32.mp4": {
+      "bytes": 15523824,
+      "sha256": "4628e9943c0e03bb600783f0e70ae6b289335d57d3da85b60e905fa1fcc65ab5"
+    },
+    "eylon-ad-v32.wav": {
+      "bytes": 6144044,
+      "sha256": "7358ea261a45606241c684b4a4be5ff8296fc261412062c15df47211a28f1cb8"
+    },
+    "ad-preview.gif": {
+      "bytes": 2029316,
+      "sha256": "4551de2a6428b499ea83749e1fa43a9b355e0d72b886de1261f6078c020b79e5"
+    }
+  }
+}

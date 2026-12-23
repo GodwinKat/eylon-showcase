@@ -73,6 +73,7 @@ Rendered from the app's real reference clips with the local GPT-SoVITS bridge �
 
 > **Showcase only.** These are feature notes — no app source, installer, APK/PWA link, demo account or public live demo is published here. ELYON remains a private closed beta; request a PC invite through the [waitlist](https://godwinkat.github.io/eylon-showcase/#join).
 
+- **Fresh GitHub card + v0.32 ad** — a new 1200×630 social preview (real Quick Actions capture + utility vignettes) and a new 32s film with nine chapters covering this refresh. The old painted-portrait showcase was removed.
 - **Quick Actions** — Alt+Q or Ctrl+K → `/quick` opens a searchable command deck: Daily Flow, Focus 25 / Break 5, Voice Studio, Quick Translate, Appearance, Mods, Guest Mode and Clipboard Butler. Real panel-open checks and timers with honest success/error feedback.
 - **Clipboard Butler** — `Clip` pill reads your clipboard on click, then clean/sort/dedupe/title-case, extract links or emails, pretty-print JSON, copy, send to Translate or read aloud with the local caretaker voice. Recents are opt-in and stay on your PC.
 - **Screenshot Translate** — `Scan` pill / Ctrl+K → `/scan`: choose, paste or drop a screenshot; Cloud Vision extracts text and Cloud Translation translates up to 4,000 characters into nine languages. Images are sent only on request and are not stored by ELYON.
@@ -378,7 +379,7 @@ v0.15.0 are shared only with invited testers. There are **no public downloads or
 
 | What | Where | Notes |
 |---|---|---|
-| **32-second ad** | [assets/eylon-ad.mp4](assets/eylon-ad.mp4) | Latest cut; poster and preview GIF above. |
+| **32-second ad** | [assets/eylon-ad.mp4](assets/eylon-ad.mp4) | **v0.32 cut (23 Dec 2026)**; poster and preview GIF above. |
 | **Showcase site / theme lab** | <https://godwinkat.github.io/eylon-showcase/> | Screenshots, HUD themes, feature tour, ad and waitlist. |
 | **Founder waitlist** | <https://godwinkat.github.io/eylon-showcase/#join> | Invites and release updates for PC, iPhone PWA and Android. Free, no payment, no spam. |
 | **Screenshots** | [`assets/screenshots/`](assets/screenshots/) | Real UI captures for v0.30 desktop and v0.31 phones. |
@@ -633,7 +634,7 @@ SECURITY.md             how to report vulnerabilities
 LICENSE                 showcase content licence
 PUBLISHING.md           how to publish this repo safely
 assets/demo.gif         earlier product tour
-assets/eylon-ad.mp4     new 32-second ad (v0.31 cut; poster + preview GIF; original synth score)
+assets/eylon-ad.mp4     new 32-second ad (v0.32 cut; poster + preview GIF + contact sheet; original synth score)
 assets/social-preview.png
 assets/voices/          rendered GPT-SoVITS voice samples: CARETAKER, VELVET, YANDERE, TSUNDERE
 assets/screenshots/     real app captures: v0.30 desktop, v0.31 phones, themes, maps, cockpit
