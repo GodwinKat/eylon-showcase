@@ -8,7 +8,7 @@
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%2B%20iPhone%20PWA%20%2B%20Android-0ea5e9?style=flat-square)
 ![local-first](https://img.shields.io/badge/local--first-yes-3ddc97?style=flat-square)
 ![source](https://img.shields.io/badge/source-private-64748b?style=flat-square)
-![latest](https://img.shields.io/badge/fresh-23%20Dec%202026%20upgrades-f5b642?style=flat-square)
+![latest](https://img.shields.io/badge/fresh-23%20Dec%202026%20cockpit%20refresh-f5b642?style=flat-square)
 
 **Closed beta showcase — public now; app builds are invite-only:**
 [32-second ad](#watch-the-new-32-second-ad) ·
@@ -67,18 +67,11 @@ Rendered from the app's real reference clips with the local GPT-SoVITS bridge �
 
 ## What's new
 
-### 23 December 2026 — Five painted companions + cockpit refresh (showcase notes only)
+### 23 December 2026 — Cockpit refresh (showcase notes only)
 
-**Meet Nova, Ivy, Ren, Mira and Kai** — five original painted companions created with the free-credit studio and brought into ELYON as animated holo-portrait rigs. They have breathing float, voice-reactive glow, expression veils, floating particles, a live state ribbon and the existing poke/pat/tickle reactions, caretaker voice lines and achievements. Pick them in **Avatar Studio**; existing Classic, Rose and 3D rigs are untouched.
+**A practical everyday upgrade** — quicker actions, clipboard tools, local focus soundscapes, screenshot translation and translated phone tools, without changing ELYON's original Classic, Rose or 3D avatars.
 
-| Companion | | Companion | |
-|---|---|---|---|
-| <img src="assets/avatars/nova.webp" alt="Nova (Astral)" width="210"> **Nova · Astral**<br>Celestial archivist — lavender-silver hair, cyan eyes, midnight constellation cloak. | <img src="assets/avatars/ivy.webp" alt="Ivy (Atrium)" width="210"> **Ivy · Atrium**<br>Botanical caretaker — mint hair with blossoms, moss/cream garden dress and brass watering can. | <img src="assets/avatars/ren.webp" alt="Ren (Butler)" width="210"> **Ren · Butler**<br>Silver-haired butler — charcoal tailcoat, gold waistcoat, white gloves and tea tray. | <img src="assets/avatars/mira.webp" alt="Mira (Detective)" width="210"> **Mira · Detective**<br>Neo-noir private detective — violet-streaked bob, trench coat and brass magnifier. |
-| <img src="assets/avatars/kai.webp" alt="Kai (Sky Courier)" width="210"> **Kai · Sky Courier**<br>Sky-mail courier — teal flight jacket, brass buckles, letter satchel and sunset harbor. | | | |
-
-> **Showcase only.** These are original showcase artwork and feature notes — no app source, installer, APK/PWA link, demo account or public live demo is published here. ELYON remains a private closed beta; request a PC invite through the [waitlist](https://godwinkat.github.io/eylon-showcase/#join).
-
-**Also new this refresh**
+> **Showcase only.** These are feature notes — no app source, installer, APK/PWA link, demo account or public live demo is published here. ELYON remains a private closed beta; request a PC invite through the [waitlist](https://godwinkat.github.io/eylon-showcase/#join).
 
 - **Quick Actions** — Alt+Q or Ctrl+K → `/quick` opens a searchable command deck: Daily Flow, Focus 25 / Break 5, Voice Studio, Quick Translate, Appearance, Mods, Guest Mode and Clipboard Butler. Real panel-open checks and timers with honest success/error feedback.
 - **Clipboard Butler** — `Clip` pill reads your clipboard on click, then clean/sort/dedupe/title-case, extract links or emails, pretty-print JSON, copy, send to Translate or read aloud with the local caretaker voice. Recents are opt-in and stay on your PC.
