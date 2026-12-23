@@ -235,6 +235,22 @@
   .voice-card audio{width:100%;height:34px;filter:invert(.92) hue-rotate(180deg) saturate(.85)}
   .v-note{margin-top:14px;font-family:'Segoe UI',sans-serif;font-size:11.5px;line-height:1.55;color:var(--dim)}
   @media(max-width:760px){.voice-grid{grid-template-columns:1fr}}
+
+  /* 23 Dec 2026 · Fresh upgrades showcase */
+  .gallery.avatars{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .gallery.avatars .shot .img{aspect-ratio:9/16}
+  .gallery.avatars .shot .img img{object-position:top center}
+  .gallery.avatars .shot .tag{display:none}
+  .gallery.avatars .shot .txt b{font-size:12px}
+  .gallery.avatars .shot .txt span{font-size:10px}
+  .fresh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  .fresh-card{background:linear-gradient(180deg,#0d1728,#0a1220);border:1px solid var(--line);border-radius:13px;padding:16px}
+  .fresh-card .fk{color:var(--amber);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .fresh-card b{display:block;font-size:13px;margin:4px 0 4px}
+  .fresh-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+  .fresh-note{margin-top:14px;color:var(--dim);font-size:10.5px;line-height:1.6}
+  @media(max-width:900px){.gallery.avatars{grid-template-columns:repeat(3,minmax(0,1fr))}.fresh-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.gallery.avatars{grid-template-columns:repeat(2,minmax(0,1fr))}.fresh-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="site-theme.css">
 <meta property="og:title" content="E.Y.L.O.N — closed beta showcase · voices, 32s ad, captures">>
@@ -256,6 +272,7 @@
     <div class="nav-links">
       <a href="#film">Ad</a>
       <a href="#whatsnew">What's new</a>
+      <a href="#fresh">Fresh upgrades</a>
       <a href="#phone">Phone</a>
       <a href="#craft">Craft &amp; Speed</a>
       <a href="#reel">Reel</a>
@@ -270,9 +287,9 @@
 
   <header class="hero">
     <div>
-      <div class="eyebrow">Closed beta showcase · 16 Dec 2026 · HD Voices + v0.31 Phone Upgrade + v0.30 Craft &amp; Speed</div>
+      <div class="eyebrow">Closed beta showcase · updated 23 Dec 2026 · Five painted companions + a faster everyday cockpit</div>
       <h1>Your computer,<br>finally <span>smart.</span><br>No cloud required.</h1>
-      <p class="lede">E.Y.L.O.N is a private AI cockpit for people who actually use their machine. <strong>It is in private closed beta:</strong> this site is the public showcase — the new 32-second ad, real captures and feature notes. The app builds themselves are shared only with invited testers; there are no public downloads.</p>
+      <p class="lede">E.Y.L.O.N is a private AI cockpit for people who actually use their machine. <strong>It is in private closed beta:</strong> this site is the public showcase — the new painted companions, the 32-second ad, real captures and feature notes. The app builds themselves are shared only with invited testers; there are no public downloads, demo accounts or public demo.</p>
       <div class="hero-actions">
         <a class="button primary" href="#film">Watch the 32s ad →</a>
         <a class="button ghost" href="#voices">Hear the voices</a>
@@ -391,6 +408,46 @@
         <em>Jump to the PC upgrade ↓</em>
       </a>
     </div>
+  </section>
+
+
+  <section id="fresh">
+    <div class="section-head">
+      <div class="kicker">Fresh upgrades · 23 December 2026 · showcase only</div>
+      <h2>Five new companions. A cockpit that feels faster.</h2>
+      <p><strong>Meet Nova, Ivy, Ren, Mira and Kai</strong> — original painted avatars created with the free-credit studio and brought to life with breathing holo-portrait rigs, voice-reactive glow, expression veils, floating particles and the same reactions, caretaker voice and achievements as the rest of ELYON. This update also brings quick tools that remove daily friction across desktop and phone.</p>
+    </div>
+    <div class="gallery avatars" aria-label="Five new painted companions">
+      <button class="shot" type="button" data-full="assets/avatars/nova.webp" data-cap="Nova · Astral — Celestial archivist. Lavender-silver hair, cyan eyes, midnight cloak mapped with gold constellations.">
+        <div class="img"><img src="assets/avatars/nova.webp" alt="Nova (Astral) — celestial archivist painted companion" loading="lazy"></div>
+        <div class="txt"><b>Nova · Astral</b><span>Celestial archivist. Lavender-silver hair, cyan eyes, midnight cloak mapped with gold constellations.</span></div>
+      </button>
+      <button class="shot" type="button" data-full="assets/avatars/ivy.webp" data-cap="Ivy · Atrium — Botanical caretaker. Mint hair with blossoms, moss-and-cream garden dress, brass watering can in a sunlit conservatory.">
+        <div class="img"><img src="assets/avatars/ivy.webp" alt="Ivy (Atrium) — botanical caretaker painted companion" loading="lazy"></div>
+        <div class="txt"><b>Ivy · Atrium</b><span>Botanical caretaker. Mint hair with blossoms, moss-and-cream garden dress, brass watering can in a sunlit conservatory.</span></div>
+      </button>
+      <button class="shot" type="button" data-full="assets/avatars/ren.webp" data-cap="Ren · Butler — Immaculate silver-haired butler. Charcoal tailcoat, gold waistcoat, white gloves and a silver tea tray in a constellation study.">
+        <div class="img"><img src="assets/avatars/ren.webp" alt="Ren (Butler) — silver-haired butler painted companion" loading="lazy"></div>
+        <div class="txt"><b>Ren · Butler</b><span>Immaculate silver-haired butler. Charcoal tailcoat, gold waistcoat, white gloves and a silver tea tray in a constellation study.</span></div>
+      </button>
+      <button class="shot" type="button" data-full="assets/avatars/mira.webp" data-cap="Mira · Detective — Neo-noir private detective. Violet-streaked bob, charcoal trench and brass magnifier, rain-neon city behind her.">
+        <div class="img"><img src="assets/avatars/mira.webp" alt="Mira (Detective) — neo-noir detective painted companion" loading="lazy"></div>
+        <div class="txt"><b>Mira · Detective</b><span>Neo-noir private detective. Violet-streaked bob, charcoal trench and brass magnifier, rain-neon city behind her.</span></div>
+      </button>
+      <button class="shot" type="button" data-full="assets/avatars/kai.webp" data-cap="Kai · Sky Courier — Sky-mail courier. Teal-dark hair, cobalt flight jacket, brass buckles and a letter satchel above the sunset harbor.">
+        <div class="img"><img src="assets/avatars/kai.webp" alt="Kai (Sky Courier) — sky courier painted companion" loading="lazy"></div>
+        <div class="txt"><b>Kai · Sky Courier</b><span>Sky-mail courier. Teal-dark hair, cobalt flight jacket, brass buckles and a letter satchel above the sunset harbor.</span></div>
+      </button>
+    </div>
+    <div class="fresh-grid">
+      <div class="fresh-card"><div class="fk">Alt+Q / Ctrl+K</div><b>Quick Actions</b><p>One searchable command deck for Daily Flow, focus and break timers, Voice Studio, Translate, Appearance, Mods, Guest Mode and Clipboard — with real success feedback.</p></div>
+      <div class="fresh-card"><div class="fk">Clip pill</div><b>Clipboard Butler</b><p>Read a clip, clean it, sort or dedupe lines, extract links/emails, pretty-print JSON, copy it, send it to Translate or read it with the local caretaker voice. Recents stay on your PC.</p></div>
+      <div class="fresh-card"><div class="fk">Scan pill</div><b>Screenshot Translate</b><p>Paste or drop a screenshot, extract its text with Cloud Vision, then translate into nine languages. Images are processed only on request and are not stored by ELYON.</p></div>
+      <div class="fresh-card"><div class="fk">Sounds pill</div><b>Focus Soundscapes</b><p>Five procedurally generated local soundscapes — rain, forest, ocean, fireplace and night café — plus Silence, volume and a 15/30/60-minute sleep timer with fade-out. No audio downloads.</p></div>
+      <div class="fresh-card"><div class="fk">Translate pill</div><b>Quick Translate + Daily Flow</b><p>Nine languages, auto-detect, swap, copy and local recent history. Daily Flow can translate its actual briefing narrative on demand without re-sending on every toggle.</p></div>
+      <div class="fresh-card"><div class="fk">Live in the cockpit</div><b>Upgraded Notifications + Phone Translate</b><p>Notification search, urgency-first sorting, relative timestamps, copy, keyboard navigation and optional chime. The paired phone can now reach Quick Translate from its Tools screen.</p></div>
+    </div>
+    <p class="fresh-note"><strong>Showcase only.</strong> These are feature notes and sanitized/original showcase artwork — no app source, installer, APK/PWA link, demo account or public live demo is published here. ELYON remains a private closed beta; PC invites are requested through the waitlist below.</p>
   </section>
 
   <section id="phone">
